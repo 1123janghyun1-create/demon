@@ -75,7 +75,7 @@ async function generateRssFeed() {
 
   // 2. Builders as RSS Items
   builders.forEach((b) => {
-    const bUrl = `${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`;
+    const bUrl = `${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`;
     rss += `    <item>
       <title>빌더 프로필: ${escapeXml(b.name)} (${escapeXml(b.role || '인디 메이커')})</title>
       <link>${escapeXml(bUrl)}</link>

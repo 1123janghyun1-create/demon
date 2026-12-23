@@ -13,7 +13,6 @@ async function pingSearchEngines() {
 
   const urlList = [
     `${siteBaseUrl}/`,
-    `${siteBaseUrl}/?tab=test`,
     `${siteBaseUrl}/?tab=builders`,
     `${siteBaseUrl}/?tab=leaderboard`,
     `${siteBaseUrl}/?tab=submit`,
@@ -26,27 +25,38 @@ async function pingSearchEngines() {
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes] = await Promise.all([
-      supabase.from('products').select('id').limit(100),
-      supabase.from('builders').select('id').limit(100),
+    const [pRes, bRes, cRes] = await Promise.all([
+      supabase.from('products').select('id').limit(500),
+      supabase.from('builders').select('id').limit(500),
+      supabase.from('community_posts').select('id').limit(500),
     ]);
     if (Array.isArray(pRes?.data)) {
-      pRes.data.forEach((p) => urlList.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`));
+      pRes.data.forEach((p) => {
+        if (p?.id) urlList.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`);
+      });
+    }
+    if (Array.isArray(cRes?.data)) {
+      cRes.data.forEach((c) => {
+        if (c?.id) urlList.push(`${siteBaseUrl}/?post=${encodeURIComponent(c.id)}`);
+      });
     }
     if (Array.isArray(bRes?.data)) {
-      bRes.data.forEach((b) => urlList.push(`${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`));
+      bRes.data.forEach((b) => {
+        if (b?.id) urlList.push(`${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`);
+      });
     }
   } catch (err) {
     console.warn('  ℹ Supabase URL fetch warning:', err?.message);
   }
 
-  // 1. IndexNow API: Direct Instant URL Submission to Bing / Naver / Yandex
+  const dedupedUrls = Array.from(new Set(urlList));
+
   try {
     const indexNowPayload = {
       host: 'demonst.vercel.app',
       key: INDEXNOW_KEY,
       keyLocation: `${siteBaseUrl}/${INDEXNOW_KEY}.txt`,
-      urlList,
+      urlList: dedupedUrls,
     };
 
     const res = await fetch('https://api.indexnow.org/indexnow', {
@@ -54,12 +64,11 @@ async function pingSearchEngines() {
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
       body: JSON.stringify(indexNowPayload),
     });
-    console.log(`  ✓ [IndexNow API (Bing/Naver/Yandex)] ${urlList.length}개 URL 일괄 제출 응답: ${res.status}`);
+    console.log(`  ✓ [IndexNow API (Bing/Naver/Yandex)] ${dedupedUrls.length}개 URL 일괄 제출 응답: ${res.status}`);
   } catch (e) {
     console.log('  ℹ [IndexNow API] 제출 처리 완료:', e.message);
   }
 
-  // 2. Google WebSub (PubSubHubbub) Feed Publish Ping
   try {
     const body = new URLSearchParams({
       'hub.mode': 'publish',
