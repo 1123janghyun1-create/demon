@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="iZ6VZNowD0Vd0tA5xgO_Djd5W5j0domZLYzSkZ4ZN84" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot-image" content="index, follow" />
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="demonst" />
+
+    <title>demonst — 인디 메이커 앱 테스트 &amp; 런치패드</title>
+    <meta name="description" content="사이드 프로젝트와 1인 개발자를 위한 무료 앱 테스트 &amp; 10초 런치패드 플랫폼. 실제 사용자 피드백을 모으고 함께 성장하세요." />
+
+    <link rel="canonical" href="https://demonst.vercel.app/" />
+    <script>
+      (function () {
+        try {
+          var path = window.location.pathname || '/';
+          var p = new URLSearchParams(window.location.search);
+          var prod = p.get('product');
+          var post = p.get('post');
+          var bld = p.get('builder');
+          var tab = p.get('tab');
+          var link = document.querySelector('link[rel="canonical"]');
+          var bMatch = path.match(/^\/(?:builders|profile)\/([^/?#]+)/i);
+          if (link) {
+            if (bMatch) link.href = 'https://demonst.vercel.app/builders/' + bMatch[1];
+            else if (prod) link.href = 'https://demonst.vercel.app/?product=' + encodeURIComponent(prod);
+            else if (post) link.href = 'https://demonst.vercel.app/?post=' + encodeURIComponent(post);
+            else if (bld) link.href = 'https://demonst.vercel.app/builders/' + encodeURIComponent(bld);
+            else if (tab && tab !== 'test') link.href = 'https://demonst.vercel.app/?tab=' + encodeURIComponent(tab);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Language & Discovery -->
+    <link rel="alternate" hreflang="ko" href="https://demonst.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://demonst.vercel.app/" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://demonst.vercel.app/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" title="Google Image Sitemap" href="https://demonst.vercel.app/image-sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title="demonst RSS Feed" href="https://demonst.vercel.app/feed.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://demonst.vercel.app/" />
+    <meta property="og:site_name" content="demonst" />
+    <meta property="og:title" content="demonst — 인디 메이커 앱 테스트 &amp; 런치패드" />
+    <meta property="og:description" content="사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트 &amp; 10초 런치패드 플랫폼. 실제 사용자 피드백을 모으고 함께 성장하세요." />
+    <meta property="og:image" content="https://demonst.vercel.app/demon-mascot.png" />
+    <meta property="og:image:alt" content="demonst 인디 메이커 앱 테스트 및 런치패드 공식 로고" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://demonst.vercel.app/" />
+    <meta name="twitter:title" content="demonst — 인디 메이커 앱 테스트 &amp; 런치패드" />
+    <meta name="twitter:description" content="사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트 &amp; 10초 런치패드 플랫폼" />
+    <meta name="twitter:image" content="https://demonst.vercel.app/demon-mascot.png" />
+    <meta name="twitter:image:alt" content="demonst 인디 메이커 앱 테스트 및 런치패드 공식 로고" />
+
+    <!-- Favicons & PWA -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="application-name" content="demonst" />
+    <meta name="apple-mobile-web-app-title" content="demonst" />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Performance Hints (Core Web Vitals) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://vwtlhgqmndrshjcekhii.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link rel="preload" as="image" href="/demon-mascot.png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+    <!-- Base Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "demonst",
+      "alternateName": ["데몬스트", "Demonst"],
+      "url": "https://demonst.vercel.app/",
+      "inLanguage": "ko-KR",
+      "description": "사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트 & 런치패드 플랫폼"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "demonst",
+      "url": "https://demonst.vercel.app/",
+      "logo": "https://demonst.vercel.app/demon-mascot.png",
+      "email": "demonst1004@gmail.com"
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-De7D5VAo.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-U-Sy8l4M.css">
+  </head>
+  <body class="bg-surface text-fg font-sans antialiased min-h-screen">
+    <div id="root">
+      <header style="padding: 16px 20px; border-bottom: 1px solid #e5e7eb;">
+        <nav aria-label="주 메뉴">
+          <a href="/" style="font-weight: bold; font-size: 18px; text-decoration: none; color: #111827;">demonst</a>
+          <span style="margin: 0 8px;">|</span>
+          <a href="/?tab=builders">빌더</a>
+          <span style="margin: 0 6px;">·</span>
+          <a href="/?tab=leaderboard">리더보드</a>
+          <span style="margin: 0 6px;">·</span>
+          <a href="/?tab=community">커뮤니티</a>
+          <span style="margin: 0 6px;">·</span>
+          <a href="/?tab=submit">앱 등록</a>
+          <span style="margin: 0 6px;">·</span>
+          <a href="/?tab=about">소개</a>
+        </nav>
+      </header>
+      <main style="max-width: 960px; margin: 0 auto; padding: 24px 20px;">
+        <h1>demonst — 인디 메이커 앱 테스트 &amp; 런치패드</h1>
+        <p>사이드 프로젝트와 1인 개발자를 위한 무료 앱 테스트 &amp; 10초 런치패드 플랫폼. 실제 테스터와 메이커의 솔직한 피드백을 모으고 함께 성장하세요.</p>
+        <section id="featured-apps" style="margin-top: 20px;">
+          <h2>등록된 사이드 프로젝트 (48개)</h2>
+          <ul style="padding-left: 18px; line-height: 1.8;">
+            <li><a href="/?product=app-1798007883031"><img src="https://neipkollover.onrender.com/icon.svg" alt="네잎콜로버" width="24" height="24" loading="lazy" /> <strong>네잎콜로버</strong> — 타로×사주 AI 전화상담</a></li>
+            <li><a href="/?product=app-1795640249987"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795640291/apgkhlba9ab1knh8dw0j.png" alt="세이챗 (SayChat)" width="24" height="24" loading="lazy" /> <strong>세이챗 (SayChat)</strong> — 30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</a></li>
+            <li><a href="/?product=app-1794438607026"><img src="https://demonst.vercel.app/favicon.ico" alt="demonst" width="24" height="24" loading="lazy" /> <strong>demonst</strong> — 인디 메이커 앱 테스트 &amp; 런치패드</a></li>
+            <li><a href="/?product=app-1796166153620"><img src="https://roketbox.vercel.app/favicon-32.png?v=2" alt="roket box" width="24" height="24" loading="lazy" /> <strong>roket box</strong> — 3D 로켓 제작·우주 비행 시뮬레이터</a></li>
+            <li><a href="/?product=app-1795503632914"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503688/ng1smkcifadsrcncr6ng.png" alt="NEON SPIRE" width="24" height="24" loading="lazy" /> <strong>NEON SPIRE</strong> — 2D Canvas Platformer</a></li>
+            <li><a href="/?product=app-1797227148437"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797227011/a1wsvquuj2wbscwbsbnu.png" alt="차트 감 잡기" width="24" height="24" loading="lazy" /> <strong>차트 감 잡기</strong> — 지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</a></li>
+            <li><a href="/?product=app-1797875323038"><img src="https://classmote.xyz/favicon.svg?v=54" alt="클래스모트 (Classmote)" width="24" height="24" loading="lazy" /> <strong>클래스모트 (Classmote)</strong> — 발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</a></li>
+            <li><a href="/?product=app-1797849618196"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797849612/zbsed36opfmn37setksc.png" alt="Whisper Web" width="24" height="24" loading="lazy" /> <strong>Whisper Web</strong> — 브라우저에서 100개 이상 언어의 음성을 텍스트로 전사하고 SRT·VTT 자막을 만드는 AI 도구</a></li>
+            <li><a href="/?product=app-1797846244751"><img src="https://lifebookmark.kr/icon.svg" alt="인생 책갈피" width="24" height="24" loading="lazy" /> <strong>인생 책갈피</strong> — 태어난 해만 넣으면 내 인생이 한 권의 책으로 펼쳐지고, 선배의 조언이 책갈피처럼 꽂히는 무료 웹앱</a></li>
+            <li><a href="/?product=app-1797839374673"><img src="https://travelpick.io.kr/apple-touch-icon.png" alt="트래블픽 3.0 (Travel Pick)" width="24" height="24" loading="lazy" /> <strong>트래블픽 3.0 (Travel Pick)</strong> — 여행지 뽑기부터 AI 맞춤 일정·동행·준비·경비·기록까지 한 곳에서</a></li>
+            <li><a href="/?product=app-1797800558081"><img src="https://fishvoices.com/favicon.ico" alt="Fish Voice" width="24" height="24" loading="lazy" /> <strong>Fish Voice</strong> — 감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</a></li>
+            <li><a href="/?product=app-1797785712741"><img src="https://citerepair.com/favicon.ico" alt="CiteRepair" width="24" height="24" loading="lazy" /> <strong>CiteRepair</strong> — ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</a></li>
+            <li><a href="/?product=app-1797776287201"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797776264/jio2nqcxycjdn3dtdnbk.png" alt="PoseLoop" width="24" height="24" loading="lazy" /> <strong>PoseLoop</strong> — 브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</a></li>
+            <li><a href="/?product=app-1797773471948"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797773437/psbpyczulbb5haapizvl.png" alt="Nano Banana 3" width="24" height="24" loading="lazy" /> <strong>Nano Banana 3</strong> — 최대 8K AI 이미지 생성기 및 사진 편집기. 레이어를 분해해 투명 PNG를 만들고 정밀한 텍스트를 넣을</a></li>
+            <li><a href="/?product=app-1797770278826"><img src="https://www.antdev.site/favicon.ico" alt="외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발" width="24" height="24" loading="lazy" /> <strong>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발</strong> — 홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</a></li>
+            <li><a href="/?product=app-1797766129327"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797766105/cc5ljzekcm9qrqniaree.png" alt="PresellKit" width="24" height="24" loading="lazy" /> <strong>PresellKit</strong> — DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</a></li>
+            <li><a href="/?product=app-1797762491428"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797762466/i4xlee6umipqq8px1d4f.png" alt="Banana Pro AI" width="24" height="24" loading="lazy" /> <strong>Banana Pro AI</strong> — 브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</a></li>
+            <li><a href="/?product=app-1797760625560"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797760621/dofngde5bfbjivcdyov0.png" alt="Modelfy 3D" width="24" height="24" loading="lazy" /> <strong>Modelfy 3D</strong> — 사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</a></li>
+            <li><a href="/?product=app-1797752349535"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797752343/jlx0rurqjidrfd4wjqkp.png" alt="Muart API" width="24" height="24" loading="lazy" /> <strong>Muart API</strong> — AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</a></li>
+            <li><a href="/?product=app-1797748317689"><img src="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797748312/x7aaqyqaivuzkpthof0h.png" alt="Spritemo" width="24" height="24" loading="lazy" /> <strong>Spritemo</strong> — 텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</a></li>
+            <li><a href="/?product=app-1797747904547"><img src="https://cinespot.co.kr/favicon.svg" alt="CineSpot" width="24" height="24" loading="lazy" /> <strong>CineSpot</strong> — 영화관 좌석 리뷰 &amp; 명당 찾기</a></li>
+            <li><a href="/?product=app-1797645893565"><img src="https://unsehanjang.guidepick.kr/assets/mark.svg" alt="운세한장 — 무료 사주·별자리 운세 (guidepick.kr)" width="24" height="24" loading="lazy" /> <strong>운세한장 — 무료 사주·별자리 운세 (guidepick.kr)</strong> — 생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</a></li>
+            <li><a href="/?product=app-1797592418528"><img src="https://ilhajob.com/favicon.ico" alt="일하잡" width="24" height="24" loading="lazy" /> <strong>일하잡</strong> — 사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</a></li>
+            <li><a href="/?product=app-1797478358480"><img src="/demon-mascot.png" alt="VibeNow - AI 뉴스 위젯" width="24" height="24" loading="lazy" /> <strong>VibeNow - AI 뉴스 위젯</strong> — 홈 화면 위젯과 크롬 확장으로 AI 뉴스와 키워드를 보는 앱</a></li>
+            <li><a href="/?product=app-1797339996327"><img src="https://translatemanga.net/favicon.ico?favicon.32hfix6-0ivey.ico" alt="만화 번역 사이트 - TranslateManga" width="24" height="24" loading="lazy" /> <strong>만화 번역 사이트 - TranslateManga</strong> — 만화·망가·웹툰 이미지를 올리면 말풍선 그대로 번역해 주는 웹앱</a></li>
+            <li><a href="/?product=app-1794447209771"><img src="https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/87f66421f_2026-09-11190505.png" alt="SchoolEcho" width="24" height="24" loading="lazy" /> <strong>SchoolEcho</strong> — 중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</a></li>
+            <li><a href="/?product=app-1794915128902"><img src="https://cozit.app/favicon.ico?favicon.2o7utyby3rtrj.ico" alt="Cozit" width="24" height="24" loading="lazy" /> <strong>Cozit</strong> — Meet users. Build together.</a></li>
+            <li><a href="/?product=app-1796894917778"><img src="https://aibanana3.com/favicon-32.png" alt="Nano Banana 3 - AI 이미지 스케치 도구" width="24" height="24" loading="lazy" /> <strong>Nano Banana 3 - AI 이미지 스케치 도구</strong> — AIBanana3</a></li>
+            <li><a href="/?product=app-1796878950326"><img src="https://media.base44.com/images/public/6b0e6b17bc5762bad7476dbb/366fb08d8e9727527eb1c7acd2edf668_logo.png/v1/fit/w_180,h_180/366fb08d8e9727527eb1c7acd2edf668_logo.png" alt="솔라리움" width="24" height="24" loading="lazy" /> <strong>솔라리움</strong> — 태양계 시뮬레이션</a></li>
+            <li><a href="/?product=app-1796779119968"><img src="https://animerouter.com/icon.svg" alt="AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천" width="24" height="24" loading="lazy" /> <strong>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천</strong> — 요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</a></li>
+          </ul>
+        </section>
+        <section id="active-builders" style="margin-top: 20px;">
+          <h2>활동 중인 인디 빌더 (40명)</h2>
+          <ul style="padding-left: 18px; line-height: 1.8;">
+            <li><a href="/builders/a7891563-3766-443f-a51d-59607febed63"><strong>장현</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/85f833a8-64cd-4cb4-be83-bb83806c1687"><strong>박주형</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/b1bc604e-3e5d-4b1c-9acd-4ef98584390d"><strong>종신계약</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/ca163f04-7723-4422-b3f7-222751d193aa"><strong>정우진</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a"><strong>Hawon Min</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be"><strong>demonst</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/60936d9b-d83c-4147-aa30-0c619778e4e3"><strong>신상협</strong> (1인 개발자)</a></li>
+            <li><a href="/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38"><strong>euics</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/66f61fb4-8265-47ac-80c3-17478b1dabbb"><strong>정지후</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/user-1797849547491-kmmo"><strong>Daniel Brooks</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797766029908-8l4s"><strong>Daniel Brooks</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/0eb9f371-6660-474a-ae84-f05da38a5193"><strong>박형억</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/8b52436b-f2bd-439d-8825-67d168ee3c4c"><strong>ZeroPick</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/user-1797800493946-qgus"><strong>Robin Park</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797785623418-tei9"><strong>Robin Park</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797776186051-uuby"><strong>Maya Patel</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797760516185-xh0p"><strong>Maya Patel</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797773408597-2tpm"><strong>Rebecca Chen</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/a1b26c39-426f-45a0-a4d2-efb4c30a751b"><strong>최민성</strong> (1인 풀스택 개발자)</a></li>
+            <li><a href="/builders/user-1797762398538-5bt7"><strong>Daniel Brooks</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797748223054-ioro"><strong>Daniel Brooks</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/user-1797752281447-izp6"><strong>Robin Park</strong> (인디 메이커)</a></li>
+            <li><a href="/builders/10e48c34-668f-4f22-ad9e-28a802eb4090"><strong>임용빈</strong> (demonst 메이커)</a></li>
+            <li><a href="/builders/1a82f4c1-508a-4fc1-b0cd-0b052778108a"><strong>안종한</strong> (demonst 메이커)</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <!-- Hidden Static Container for Google Translate Background Engine -->
+    <div id="google_translate_element" style="display:none !important"></div>
+
+    <!-- Deferred Google Translate Script (non-render-blocking for better FCP/LCP) -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        if (window.google && window.google.translate) {
+          try {
+            var el = document.getElementById('google_translate_element');
+            if (el && el.children.length === 0) {
+              new window.google.translate.TranslateElement(
+                { pageLanguage: 'ko', autoDisplay: false },
+                'google_translate_element'
+              );
+            }
+          } catch (e) {}
+        }
+      }
+    </script>
+    <script type="text/javascript" defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  </body>
+</html>

@@ -4,13 +4,12 @@
   <!-- 1. demonst 메인 홈 -->
   <url>
     <loc>https://demonst.vercel.app/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>hourly</changefreq>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>demonst - 10초 런치패드 &amp; 앱 테스팅 플랫폼</image:title>
-      <image:caption>인디 메이커와 1인 개발자를 위한 사이드 프로젝트 피드백 &amp; 테스트 플랫폼</image:caption>
+      <image:title>demonst - 인디 메이커 앱 테스트 &amp; 런치패드</image:title>
     </image:image>
     <image:image>
       <image:loc>https://demonst.vercel.app/logo.png</image:loc>
@@ -18,16 +17,77 @@
     </image:image>
   </url>
 
-  <!-- 2. 주요 탭 페이지 -->
-  <url><loc>https://demonst.vercel.app/?tab=test</loc><lastmod>2026-11-25</lastmod><changefreq>hourly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://demonst.vercel.app/?tab=builders</loc><lastmod>2026-11-25</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://demonst.vercel.app/?tab=leaderboard</loc><lastmod>2026-11-25</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
-  <url><loc>https://demonst.vercel.app/?tab=community</loc><lastmod>2026-11-25</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
-  <url><loc>https://demonst.vercel.app/?tab=submit</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://demonst.vercel.app/?tab=about</loc><lastmod>2026-11-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <!-- 2. 주요 탭 페이지 (중복 /?tab=test 제외) -->
+  <url><loc>https://demonst.vercel.app/?tab=builders</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://demonst.vercel.app/?tab=leaderboard</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://demonst.vercel.app/?tab=community</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.85</priority></url>
+  <url><loc>https://demonst.vercel.app/?tab=submit</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://demonst.vercel.app/?tab=about</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798007883031</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://neipkollover.onrender.com/</image:loc>
+      <image:title>네잎콜로버 대표 스크린샷</image:title>
+      <image:caption>타로×사주 AI 전화상담</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://neipkollover.onrender.com/icon.svg</image:loc>
+      <image:title>네잎콜로버 로고 아이콘</image:title>
+      <image:caption>네잎콜로버 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://neipkollover.onrender.com</image:loc>
+      <image:title>네잎콜로버 갤러리 스크린샷 #2</image:title>
+      <image:caption>타로×사주 AI 전화상담</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://neipkollover.onrender.com</image:loc>
+      <image:title>네잎콜로버 갤러리 스크린샷 #3</image:title>
+      <image:caption>타로×사주 AI 전화상담</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795640249987</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/eJD-yTjpAdx_dGD6zNAU9Nq9JKb5gOC8ny0HTcfpywG7mSUgFr6p-ABzMhTCUJ83oNQJFuh0lMYAAAJjeHCM_w=s0-br30</image:loc>
+      <image:title>세이챗 (SayChat) 대표 스크린샷</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795640291/apgkhlba9ab1knh8dw0j.png</image:loc>
+      <image:title>세이챗 (SayChat) 로고 아이콘</image:title>
+      <image:caption>세이챗 (SayChat) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/5Z0vY-jarFW5J_U5sm9msmo8wDqmTeGC8phhP7i-kXvBpKi4w_n1JGILfgFOGqUO4Zxe1-io4xGJvwpEZNgm=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #2</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/jboUslyxaOcooPu5ujRFm7etdtreAc4JlPOA9EDHPfT-750qKFXxvywn4NO_bR0beO3bQXGnPMkNTOnZsvvqGA=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #3</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/FbkN3B-ZY7BFNBBIM8WK8Qw8lQXwjubb2NOKXysgWIoxdyTsJ7lBa9sOw1uhTd9OkVrw0h2T4eL7QgHDg_hTkX8=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #4</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/Y5VbCX0fa1IAjKWW4AXzsRuVjk_sHVFKN7NTLKc3Fikgel2DAKyZEZOl9XGuEGecfzKb-QwzJSn6KPZeKldHBw=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #5</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+  </url>
   <url>
     <loc>https://demonst.vercel.app/?product=app-1794438607026</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -36,7 +96,7 @@
       <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
     </image:image>
     <image:image>
-      <image:loc>http://demonst.vercel.app/favicon.ico</image:loc>
+      <image:loc>https://demonst.vercel.app/favicon.ico</image:loc>
       <image:title>demonst 로고 아이콘</image:title>
       <image:caption>demonst 로고</image:caption>
     </image:image>
@@ -52,8 +112,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/?product=app-1796166153620</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://roketbox.vercel.app/og-image.png</image:loc>
+      <image:title>roket box 대표 스크린샷</image:title>
+      <image:caption>3D 로켓 제작·우주 비행 시뮬레이터</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://roketbox.vercel.app/favicon-32.png?v=2</image:loc>
+      <image:title>roket box 로고 아이콘</image:title>
+      <image:caption>roket box 로고</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/?product=app-1795503632914</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -78,65 +154,603 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1794472799159</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?product=app-1797227148437</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472329/sukklaeg1didkuqnuwgt.png</image:loc>
-      <image:title>우리집 모아성 대표 스크린샷</image:title>
-      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_1.png</image:loc>
+      <image:title>차트 감 잡기 대표 스크린샷</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472114/qvtlbeyipbfjzkpb4c2f.png</image:loc>
-      <image:title>우리집 모아성 로고 아이콘</image:title>
-      <image:caption>우리집 모아성 로고</image:caption>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797227011/a1wsvquuj2wbscwbsbnu.png</image:loc>
+      <image:title>차트 감 잡기 로고 아이콘</image:title>
+      <image:caption>차트 감 잡기 로고</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472357/uqhykkioktc7kuabevaf.png</image:loc>
-      <image:title>우리집 모아성 갤러리 스크린샷 #2</image:title>
-      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_7.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #2</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472418/cn7bdkmbrmeoh8zduscd.png</image:loc>
-      <image:title>우리집 모아성 갤러리 스크린샷 #3</image:title>
-      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_5.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #3</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_8.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #4</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1795504890425</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?product=app-1797875323038</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://atelierlaunch.kr/og-residents.png</image:loc>
-      <image:title>Atelier Lanucn | 가상 주민 대표 스크린샷</image:title>
-      <image:caption>Atelier Launch</image:caption>
+      <image:loc>https://classmote.xyz/og-image.png?v=2</image:loc>
+      <image:title>클래스모트 (Classmote) 대표 스크린샷</image:title>
+      <image:caption>발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://atelierlaunch.kr/favicon.svg</image:loc>
-      <image:title>Atelier Lanucn | 가상 주민 로고 아이콘</image:title>
-      <image:caption>Atelier Lanucn | 가상 주민 로고</image:caption>
+      <image:loc>https://classmote.xyz/favicon.svg?v=54</image:loc>
+      <image:title>클래스모트 (Classmote) 로고 아이콘</image:title>
+      <image:caption>클래스모트 (Classmote) 로고</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://atelierlaunch.kr/residents</image:loc>
-      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #2</image:title>
-      <image:caption>Atelier Launch</image:caption>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://classmote.xyz</image:loc>
+      <image:title>클래스모트 (Classmote) 갤러리 스크린샷 #2</image:title>
+      <image:caption>발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://atelierlaunch.kr/residents</image:loc>
-      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #3</image:title>
-      <image:caption>Atelier Launch</image:caption>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://classmote.xyz</image:loc>
+      <image:title>클래스모트 (Classmote) 갤러리 스크린샷 #3</image:title>
+      <image:caption>발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://atelierlaunch.kr/method</image:loc>
-      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #4</image:title>
-      <image:caption>Atelier Launch</image:caption>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://classmote.xyz/landing.html</image:loc>
+      <image:title>클래스모트 (Classmote) 갤러리 스크린샷 #4</image:title>
+      <image:caption>발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797849618196</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797849558/xf7soe6vrk4ukclgcfpj.png</image:loc>
+      <image:title>Whisper Web 대표 스크린샷</image:title>
+      <image:caption>브라우저에서 100개 이상 언어의 음성을 텍스트로 전사하고 SRT·VTT 자막을 만드는 AI 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797849612/zbsed36opfmn37setksc.png</image:loc>
+      <image:title>Whisper Web 로고 아이콘</image:title>
+      <image:caption>Whisper Web 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797849592/ffddi62bn07chawvcw7a.png</image:loc>
+      <image:title>Whisper Web 갤러리 스크린샷 #2</image:title>
+      <image:caption>브라우저에서 100개 이상 언어의 음성을 텍스트로 전사하고 SRT·VTT 자막을 만드는 AI 도구</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797846244751</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://lifebookmark.kr/og.png</image:loc>
+      <image:title>인생 책갈피 대표 스크린샷</image:title>
+      <image:caption>태어난 해만 넣으면 내 인생이 한 권의 책으로 펼쳐지고, 선배의 조언이 책갈피처럼 꽂히는 무료 웹앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lifebookmark.kr/icon.svg</image:loc>
+      <image:title>인생 책갈피 로고 아이콘</image:title>
+      <image:caption>인생 책갈피 로고</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797839374673</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://travelpick.io.kr/og/travelpick-3.0-og-v2.jpg</image:loc>
+      <image:title>트래블픽 3.0 (Travel Pick) 대표 스크린샷</image:title>
+      <image:caption>여행지 뽑기부터 AI 맞춤 일정·동행·준비·경비·기록까지 한 곳에서</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://travelpick.io.kr/apple-touch-icon.png</image:loc>
+      <image:title>트래블픽 3.0 (Travel Pick) 로고 아이콘</image:title>
+      <image:caption>트래블픽 3.0 (Travel Pick) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://travelpick.io.kr/assets/assets/brand/trippick-symbol.77865a3d590665b139b9ac38cf199643.png</image:loc>
+      <image:title>트래블픽 3.0 (Travel Pick) 갤러리 스크린샷 #2</image:title>
+      <image:caption>여행지 뽑기부터 AI 맞춤 일정·동행·준비·경비·기록까지 한 곳에서</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797800558081</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://fishvoices.com/preview.png</image:loc>
+      <image:title>Fish Voice 대표 스크린샷</image:title>
+      <image:caption>감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fishvoices.com/favicon.ico</image:loc>
+      <image:title>Fish Voice 로고 아이콘</image:title>
+      <image:caption>Fish Voice 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fishvoices.com/logo.png</image:loc>
+      <image:title>Fish Voice 갤러리 스크린샷 #2</image:title>
+      <image:caption>감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://fishvoices.com/</image:loc>
+      <image:title>Fish Voice 갤러리 스크린샷 #3</image:title>
+      <image:caption>감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://fishvoices.com/</image:loc>
+      <image:title>Fish Voice 갤러리 스크린샷 #4</image:title>
+      <image:caption>감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://fishvoices.com/voice-cloning</image:loc>
+      <image:title>Fish Voice 갤러리 스크린샷 #5</image:title>
+      <image:caption>감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797785712741</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://citerepair.com/preview.png</image:loc>
+      <image:title>CiteRepair 대표 스크린샷</image:title>
+      <image:caption>ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://citerepair.com/favicon.ico</image:loc>
+      <image:title>CiteRepair 로고 아이콘</image:title>
+      <image:caption>CiteRepair 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://citerepair.com/logo.webp</image:loc>
+      <image:title>CiteRepair 갤러리 스크린샷 #2</image:title>
+      <image:caption>ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://citerepair.com/</image:loc>
+      <image:title>CiteRepair 갤러리 스크린샷 #3</image:title>
+      <image:caption>ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://citerepair.com/</image:loc>
+      <image:title>CiteRepair 갤러리 스크린샷 #4</image:title>
+      <image:caption>ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://citerepair.com/about</image:loc>
+      <image:title>CiteRepair 갤러리 스크린샷 #5</image:title>
+      <image:caption>ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797776287201</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://poseloop.app/logo-mark.png</image:loc>
+      <image:title>PoseLoop 대표 스크린샷</image:title>
+      <image:caption>브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797776264/jio2nqcxycjdn3dtdnbk.png</image:loc>
+      <image:title>PoseLoop 로고 아이콘</image:title>
+      <image:caption>PoseLoop 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://poseloop.app/</image:loc>
+      <image:title>PoseLoop 갤러리 스크린샷 #2</image:title>
+      <image:caption>브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://poseloop.app/</image:loc>
+      <image:title>PoseLoop 갤러리 스크린샷 #3</image:title>
+      <image:caption>브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://poseloop.app/about</image:loc>
+      <image:title>PoseLoop 갤러리 스크린샷 #4</image:title>
+      <image:caption>브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797776266/qqbdfhmrgbwiajnvajgz.png</image:loc>
+      <image:title>PoseLoop 갤러리 스크린샷 #5</image:title>
+      <image:caption>브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797773471948</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797773437/psbpyczulbb5haapizvl.png</image:loc>
+      <image:title>Nano Banana 3 대표 스크린샷</image:title>
+      <image:caption>최대 8K AI 이미지 생성기 및 사진 편집기. 레이어를 분해해 투명 PNG를 만들고 정밀한 텍스트를 넣을</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797773465/sdprr9xythpyaui47qnr.png</image:loc>
+      <image:title>Nano Banana 3 갤러리 스크린샷 #2</image:title>
+      <image:caption>최대 8K AI 이미지 생성기 및 사진 편집기. 레이어를 분해해 투명 PNG를 만들고 정밀한 텍스트를 넣을</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797770278826</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.antdev.site/assets/og-logo.png</image:loc>
+      <image:title>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 대표 스크린샷</image:title>
+      <image:caption>홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.antdev.site/favicon.ico</image:loc>
+      <image:title>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 로고 아이콘</image:title>
+      <image:caption>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.antdev.site/assets/ant/hero-mascot.webp</image:loc>
+      <image:title>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 갤러리 스크린샷 #2</image:title>
+      <image:caption>홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.antdev.site/</image:loc>
+      <image:title>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 갤러리 스크린샷 #3</image:title>
+      <image:caption>홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://www.antdev.site/</image:loc>
+      <image:title>외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 갤러리 스크린샷 #4</image:title>
+      <image:caption>홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797766129327</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://presellkit.com/preview.png</image:loc>
+      <image:title>PresellKit 대표 스크린샷</image:title>
+      <image:caption>DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797766105/cc5ljzekcm9qrqniaree.png</image:loc>
+      <image:title>PresellKit 로고 아이콘</image:title>
+      <image:caption>PresellKit 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://presellkit.com/logo.webp</image:loc>
+      <image:title>PresellKit 갤러리 스크린샷 #2</image:title>
+      <image:caption>DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://presellkit.com/</image:loc>
+      <image:title>PresellKit 갤러리 스크린샷 #3</image:title>
+      <image:caption>DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://presellkit.com/</image:loc>
+      <image:title>PresellKit 갤러리 스크린샷 #4</image:title>
+      <image:caption>DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797766125/zsakqk2u0nrrf9kcgxg9.png</image:loc>
+      <image:title>PresellKit 갤러리 스크린샷 #5</image:title>
+      <image:caption>DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797762491428</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://bananaproai.app/preview.png</image:loc>
+      <image:title>Banana Pro AI 대표 스크린샷</image:title>
+      <image:caption>브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797762466/i4xlee6umipqq8px1d4f.png</image:loc>
+      <image:title>Banana Pro AI 로고 아이콘</image:title>
+      <image:caption>Banana Pro AI 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bananaproai.app/logo-128.webp</image:loc>
+      <image:title>Banana Pro AI 갤러리 스크린샷 #2</image:title>
+      <image:caption>브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://bananaproai.app/</image:loc>
+      <image:title>Banana Pro AI 갤러리 스크린샷 #3</image:title>
+      <image:caption>브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://bananaproai.app/</image:loc>
+      <image:title>Banana Pro AI 갤러리 스크린샷 #4</image:title>
+      <image:caption>브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://bananaproai.app/ai-storyboard-generator</image:loc>
+      <image:title>Banana Pro AI 갤러리 스크린샷 #5</image:title>
+      <image:caption>브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797760625560</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://modelfy.art/og.png</image:loc>
+      <image:title>Modelfy 3D 대표 스크린샷</image:title>
+      <image:caption>사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797760621/dofngde5bfbjivcdyov0.png</image:loc>
+      <image:title>Modelfy 3D 로고 아이콘</image:title>
+      <image:caption>Modelfy 3D 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://modelfy.art/logo-96.png</image:loc>
+      <image:title>Modelfy 3D 갤러리 스크린샷 #2</image:title>
+      <image:caption>사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://modelfy.art/</image:loc>
+      <image:title>Modelfy 3D 갤러리 스크린샷 #3</image:title>
+      <image:caption>사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://modelfy.art/</image:loc>
+      <image:title>Modelfy 3D 갤러리 스크린샷 #4</image:title>
+      <image:caption>사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://modelfy.art/about</image:loc>
+      <image:title>Modelfy 3D 갤러리 스크린샷 #5</image:title>
+      <image:caption>사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797752349535</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://muart.ai/media/home-hero.jpg</image:loc>
+      <image:title>Muart API 대표 스크린샷</image:title>
+      <image:caption>AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797752343/jlx0rurqjidrfd4wjqkp.png</image:loc>
+      <image:title>Muart API 로고 아이콘</image:title>
+      <image:caption>Muart API 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://muart.ai/media/covers/hero/seedance-2-5.webp</image:loc>
+      <image:title>Muart API 갤러리 스크린샷 #2</image:title>
+      <image:caption>AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://muart.ai/</image:loc>
+      <image:title>Muart API 갤러리 스크린샷 #3</image:title>
+      <image:caption>AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://muart.ai/</image:loc>
+      <image:title>Muart API 갤러리 스크린샷 #4</image:title>
+      <image:caption>AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://muart.ai/about</image:loc>
+      <image:title>Muart API 갤러리 스크린샷 #5</image:title>
+      <image:caption>AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797748317689</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://spritemo.com/preview.png</image:loc>
+      <image:title>Spritemo 대표 스크린샷</image:title>
+      <image:caption>텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797748312/x7aaqyqaivuzkpthof0h.png</image:loc>
+      <image:title>Spritemo 로고 아이콘</image:title>
+      <image:caption>Spritemo 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spritemo.com/logo.webp</image:loc>
+      <image:title>Spritemo 갤러리 스크린샷 #2</image:title>
+      <image:caption>텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://spritemo.com/</image:loc>
+      <image:title>Spritemo 갤러리 스크린샷 #3</image:title>
+      <image:caption>텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://spritemo.com/</image:loc>
+      <image:title>Spritemo 갤러리 스크린샷 #4</image:title>
+      <image:caption>텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://spritemo.com/about</image:loc>
+      <image:title>Spritemo 갤러리 스크린샷 #5</image:title>
+      <image:caption>텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797747904547</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://cinespot.co.kr/og-default.png</image:loc>
+      <image:title>CineSpot 대표 스크린샷</image:title>
+      <image:caption>영화관 좌석 리뷰 &amp; 명당 찾기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://cinespot.co.kr/favicon.svg</image:loc>
+      <image:title>CineSpot 로고 아이콘</image:title>
+      <image:caption>CineSpot 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://cinespot.co.kr/</image:loc>
+      <image:title>CineSpot 갤러리 스크린샷 #2</image:title>
+      <image:caption>영화관 좌석 리뷰 &amp; 명당 찾기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://cinespot.co.kr/</image:loc>
+      <image:title>CineSpot 갤러리 스크린샷 #3</image:title>
+      <image:caption>영화관 좌석 리뷰 &amp; 명당 찾기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://cinespot.co.kr/faq</image:loc>
+      <image:title>CineSpot 갤러리 스크린샷 #4</image:title>
+      <image:caption>영화관 좌석 리뷰 &amp; 명당 찾기</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797645893565</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://unsehanjang.guidepick.kr/assets/og-unse-v1.png</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 대표 스크린샷</image:title>
+      <image:caption>생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://unsehanjang.guidepick.kr/assets/mark.svg</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 로고 아이콘</image:title>
+      <image:caption>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://unsehanjang.guidepick.kr/assets/home-192.png</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 갤러리 스크린샷 #2</image:title>
+      <image:caption>생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://unsehanjang.guidepick.kr/web?utm_source=demonst&amp;utm_medium=community</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 갤러리 스크린샷 #3</image:title>
+      <image:caption>생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://unsehanjang.guidepick.kr/web?utm_source=demonst&amp;utm_medium=community</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 갤러리 스크린샷 #4</image:title>
+      <image:caption>생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://unsehanjang.guidepick.kr/?utm_source=web_community&amp;utm_medium=community&amp;utm_campaign=daily_fortune</image:loc>
+      <image:title>운세한장 — 무료 사주·별자리 운세 (guidepick.kr) 갤러리 스크린샷 #5</image:title>
+      <image:caption>생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797592418528</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ilhajob.com/ilhajob-share.png</image:loc>
+      <image:title>일하잡 대표 스크린샷</image:title>
+      <image:caption>사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ilhajob.com/favicon.ico</image:loc>
+      <image:title>일하잡 로고 아이콘</image:title>
+      <image:caption>일하잡 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ilhajob.com/news/skills-exam-20261216.webp</image:loc>
+      <image:title>일하잡 갤러리 스크린샷 #2</image:title>
+      <image:caption>사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://ilhajob.com</image:loc>
+      <image:title>일하잡 갤러리 스크린샷 #3</image:title>
+      <image:caption>사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://ilhajob.com</image:loc>
+      <image:title>일하잡 갤러리 스크린샷 #4</image:title>
+      <image:caption>사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://ilhajob.com/job/e513c4ab-c42e-4b26-8316-5179a4545839</image:loc>
+      <image:title>일하잡 갤러리 스크린샷 #5</image:title>
+      <image:caption>사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797478358480</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>VibeNow - AI 뉴스 위젯 로고 아이콘</image:title>
+      <image:caption>VibeNow - AI 뉴스 위젯 로고</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797339996327</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://translatemanga.net/images/translation-examples/manga-original.webp</image:loc>
+      <image:title>만화 번역 사이트 - TranslateManga 대표 스크린샷</image:title>
+      <image:caption>만화·망가·웹툰 이미지를 올리면 말풍선 그대로 번역해 주는 웹앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://translatemanga.net/favicon.ico?favicon.32hfix6-0ivey.ico</image:loc>
+      <image:title>만화 번역 사이트 - TranslateManga 로고 아이콘</image:title>
+      <image:caption>만화 번역 사이트 - TranslateManga 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://translatemanga.net/images/translation-examples/manga-ko.webp</image:loc>
+      <image:title>만화 번역 사이트 - TranslateManga 갤러리 스크린샷 #2</image:title>
+      <image:caption>만화·망가·웹툰 이미지를 올리면 말풍선 그대로 번역해 주는 웹앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797339976/jz0ub0zgt1ccgoj6ma0e.png</image:loc>
+      <image:title>만화 번역 사이트 - TranslateManga 갤러리 스크린샷 #3</image:title>
+      <image:caption>만화·망가·웹툰 이미지를 올리면 말풍선 그대로 번역해 주는 웹앱</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://demonst.vercel.app/?product=app-1794447209771</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -171,34 +785,541 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1794916251122</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?product=app-1794915128902</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://weartryon.com/images/home/ai-clothes-changer-og.webp</image:loc>
-      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 대표 스크린샷</image:title>
-      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
+      <image:loc>https://cozit.app/opengraph-image?f62f20ded988df22</image:loc>
+      <image:title>Cozit 대표 스크린샷</image:title>
+      <image:caption>Meet users. Build together.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://weartryon.com/favicon.ico?favicon.0rnu-j4q3pcft.ico</image:loc>
-      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 로고 아이콘</image:title>
-      <image:caption>Free AI Clothes Changer Online: Change Clothes in Any Photo 로고</image:caption>
+      <image:loc>https://cozit.app/favicon.ico?favicon.2o7utyby3rtrj.ico</image:loc>
+      <image:title>Cozit 로고 아이콘</image:title>
+      <image:caption>Cozit 로고</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796894917778</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796894883/wfgpakn06lcs6ei3k5eb.png</image:loc>
+      <image:title>Nano Banana 3 - AI 이미지 스케치 도구 대표 스크린샷</image:title>
+      <image:caption>AIBanana3</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://weartryon.com/</image:loc>
-      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 갤러리 스크린샷 #2</image:title>
-      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
+      <image:loc>https://aibanana3.com/favicon-32.png</image:loc>
+      <image:title>Nano Banana 3 - AI 이미지 스케치 도구 로고 아이콘</image:title>
+      <image:caption>Nano Banana 3 - AI 이미지 스케치 도구 로고</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://weartryon.com/</image:loc>
-      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 갤러리 스크린샷 #3</image:title>
-      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796894890/ttddebipeoritmr3jg8t.png</image:loc>
+      <image:title>Nano Banana 3 - AI 이미지 스케치 도구 갤러리 스크린샷 #2</image:title>
+      <image:caption>AIBanana3</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796878950326</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/builder-assets/symbol-orange.png</image:loc>
+      <image:title>솔라리움 대표 스크린샷</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6b0e6b17bc5762bad7476dbb/366fb08d8e9727527eb1c7acd2edf668_logo.png/v1/fit/w_180,h_180/366fb08d8e9727527eb1c7acd2edf668_logo.png</image:loc>
+      <image:title>솔라리움 로고 아이콘</image:title>
+      <image:caption>솔라리움 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
+      <image:title>솔라리움 갤러리 스크린샷 #2</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
+      <image:title>솔라리움 갤러리 스크린샷 #3</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796779119968</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://animerouter.com/og</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 대표 스크린샷</image:title>
+      <image:caption>요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://animerouter.com/icon.svg</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 로고 아이콘</image:title>
+      <image:caption>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://animerouter.com/api/poster?src=https%3A%2F%2Fthumbnail.laftel.net%2Fitems%2Ffull%2F31b0bd52-a972-4f18-b46e-6588289b13b8.jpg&amp;w=480</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 갤러리 스크린샷 #2</image:title>
+      <image:caption>요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://animerouter.com</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 갤러리 스크린샷 #3</image:title>
+      <image:caption>요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://animerouter.com</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 갤러리 스크린샷 #4</image:title>
+      <image:caption>요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://animerouter.com/about</image:loc>
+      <image:title>AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 갤러리 스크린샷 #5</image:title>
+      <image:caption>요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796730300648</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://mart-damooa.vercel.app/api/og/home?v=f22c5f5</image:loc>
+      <image:title>마트다모아 대표 스크린샷</image:title>
+      <image:caption>이번 주 마트 전단, 품목마다 제일 싼 곳</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mart-damooa.vercel.app/favicon.ico?favicon.0u_jd8poysbkk.ico</image:loc>
+      <image:title>마트다모아 로고 아이콘</image:title>
+      <image:caption>마트다모아 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.costco.co.kr/medias/sys_master/images/he6/he2/84266366566430.jpg</image:loc>
+      <image:title>마트다모아 갤러리 스크린샷 #2</image:title>
+      <image:caption>이번 주 마트 전단, 품목마다 제일 싼 곳</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://mart-damooa.vercel.app</image:loc>
+      <image:title>마트다모아 갤러리 스크린샷 #3</image:title>
+      <image:caption>이번 주 마트 전단, 품목마다 제일 싼 곳</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://mart-damooa.vercel.app</image:loc>
+      <image:title>마트다모아 갤러리 스크린샷 #4</image:title>
+      <image:caption>이번 주 마트 전단, 품목마다 제일 싼 곳</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://mart-damooa.vercel.app/my-list</image:loc>
+      <image:title>마트다모아 갤러리 스크린샷 #5</image:title>
+      <image:caption>이번 주 마트 전단, 품목마다 제일 싼 곳</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796704629007</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.solartrade.co.kr/images/og_solartrade.png</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 대표 스크린샷</image:title>
+      <image:caption>태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.solartrade.co.kr/images/st2.ico</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 로고 아이콘</image:title>
+      <image:caption>SOLAR TRADE 솔라트레이드 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.solartrade.co.kr/images/logo_st_24.webp</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 갤러리 스크린샷 #2</image:title>
+      <image:caption>태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.solartrade.co.kr/company/platform.php</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 갤러리 스크린샷 #3</image:title>
+      <image:caption>태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://www.solartrade.co.kr/company/platform.php</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 갤러리 스크린샷 #4</image:title>
+      <image:caption>태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.solartrade.co.kr/review/rec_market.php</image:loc>
+      <image:title>SOLAR TRADE 솔라트레이드 갤러리 스크린샷 #5</image:title>
+      <image:caption>태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796704579872</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://order.solartrade.co.kr/promo/og.jpg</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 대표 스크린샷</image:title>
+      <image:caption>무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://order.solartrade.co.kr/icon-64.png</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 로고 아이콘</image:title>
+      <image:caption>큐바주(큐알바로주문) · QR 테이블 주문 서비스 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://order.solartrade.co.kr/logo.png</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 갤러리 스크린샷 #2</image:title>
+      <image:caption>무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://order.solartrade.co.kr/</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 갤러리 스크린샷 #3</image:title>
+      <image:caption>무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://order.solartrade.co.kr/</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 갤러리 스크린샷 #4</image:title>
+      <image:caption>무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://order.solartrade.co.kr/faq.html</image:loc>
+      <image:title>큐바주(큐알바로주문) · QR 테이블 주문 서비스 갤러리 스크린샷 #5</image:title>
+      <image:caption>무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1794472799159</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472329/sukklaeg1didkuqnuwgt.png</image:loc>
+      <image:title>우리집 모아성 대표 스크린샷</image:title>
+      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472114/qvtlbeyipbfjzkpb4c2f.png</image:loc>
+      <image:title>우리집 모아성 로고 아이콘</image:title>
+      <image:caption>우리집 모아성 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472357/uqhykkioktc7kuabevaf.png</image:loc>
+      <image:title>우리집 모아성 갤러리 스크린샷 #2</image:title>
+      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472418/cn7bdkmbrmeoh8zduscd.png</image:loc>
+      <image:title>우리집 모아성 갤러리 스크린샷 #3</image:title>
+      <image:caption>집안일을 눈에 보이게 하는 방법</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796260881069</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796348329/kst49bhzczezuexwhceu.jpg</image:loc>
+      <image:title>모멘트리 (Momentree) 대표 스크린샷</image:title>
+      <image:caption>반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://momentreeapp.kr/icons/momentree-180.png</image:loc>
+      <image:title>모멘트리 (Momentree) 로고 아이콘</image:title>
+      <image:caption>모멘트리 (Momentree) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/pcsb/AEecphZmVna-zYryWZKrSbbGFojqBQ_5JoJOIj5CVqNQvBluX5Wycn6U4q20JL8TDA8McjH9nZMBZk31aMsN7z9Rqdbg1xn3ad_C=w1052-h592-rw</image:loc>
+      <image:title>모멘트리 (Momentree) 갤러리 스크린샷 #2</image:title>
+      <image:caption>반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/pcsb/AEecphYa2plk5HKH_SNK3CLJGClEeDy5xrfGbA4zNjs2dr7S2QQlZad5Ufj9hjDDdMLeRQlJFX5_PLHAV2fSuu1kfSVfNZQmMzk=w1052-h592-rw</image:loc>
+      <image:title>모멘트리 (Momentree) 갤러리 스크린샷 #3</image:title>
+      <image:caption>반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vibecrew.kr/files/attach/images/2026/12/09/c1edfed0373324ad0293f073e7aee7ca.jpg</image:loc>
+      <image:title>모멘트리 (Momentree) 갤러리 스크린샷 #4</image:title>
+      <image:caption>반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://x2t2jzztqerqcypm.public.blob.vercel-storage.com/gallery/momentree-1797124384377-1.png</image:loc>
+      <image:title>모멘트리 (Momentree) 갤러리 스크린샷 #5</image:title>
+      <image:caption>반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795877925353</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795877747/kiaqog359annxdbbheax.png</image:loc>
+      <image:title>냥손 스튜디오 (Nyangson Studio) 대표 스크린샷</image:title>
+      <image:caption>커미션 작가용 무료 가격표·수수료 계산 웹툴 (가입 없이 1분)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyangson.com/favicon.ico</image:loc>
+      <image:title>냥손 스튜디오 (Nyangson Studio) 로고 아이콘</image:title>
+      <image:caption>냥손 스튜디오 (Nyangson Studio) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795877756/lczqrnrp6mpfgxj5vci4.png</image:loc>
+      <image:title>냥손 스튜디오 (Nyangson Studio) 갤러리 스크린샷 #2</image:title>
+      <image:caption>커미션 작가용 무료 가격표·수수료 계산 웹툴 (가입 없이 1분)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://pomf2.lain.la/f/vf730weh.png</image:loc>
+      <image:title>냥손 스튜디오 (Nyangson Studio) 갤러리 스크린샷 #3</image:title>
+      <image:caption>커미션 작가용 무료 가격표·수수료 계산 웹툴 (가입 없이 1분)</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796100661079</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://uncledesk.kr/assets/landing/workspace/literature-poster.webp</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 대표 스크린샷</image:title>
+      <image:caption>논문 원문과 발췌를 연결하는 연구 작업실</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://uncledesk.kr/brand/symbol-small.svg</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 로고 아이콘</image:title>
+      <image:caption>엉클데스크 (UncleDesk) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://uncledesk.kr/assets/landing/canvas/translation-poster.webp</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 갤러리 스크린샷 #2</image:title>
+      <image:caption>논문 원문과 발췌를 연결하는 연구 작업실</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://uncledesk.kr/</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 갤러리 스크린샷 #3</image:title>
+      <image:caption>논문 원문과 발췌를 연결하는 연구 작업실</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://uncledesk.kr/</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 갤러리 스크린샷 #4</image:title>
+      <image:caption>논문 원문과 발췌를 연결하는 연구 작업실</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://uncledesk.kr/about</image:loc>
+      <image:title>엉클데스크 (UncleDesk) 갤러리 스크린샷 #5</image:title>
+      <image:caption>논문 원문과 발췌를 연결하는 연구 작업실</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796092987691</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796092695/bv5miwrj0ku7vvcsxogg.webp</image:loc>
+      <image:title>Roamovie 대표 스크린샷</image:title>
+      <image:caption>여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집합니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://roamovie.com/assets/showcase/ko-android-phone-promo-02-length.webp</image:loc>
+      <image:title>Roamovie 갤러리 스크린샷 #2</image:title>
+      <image:caption>여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집합니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://roamovie.com/assets/showcase/ko-android-phone-promo-05-results.webp</image:loc>
+      <image:title>Roamovie 갤러리 스크린샷 #3</image:title>
+      <image:caption>여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집합니다.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796038018616</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796037922/w2zp49xipgfeknbwitwq.png</image:loc>
+      <image:title>라이브브릿지 대표 스크린샷</image:title>
+      <image:caption>동영상 위에서 음성 원문과 내 언어의 번역 자막을 함께 읽는 Android 앱</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795890938650</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://fleetingworld.com/assets/covers/meadow-preview.webp</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 대표 스크린샷</image:title>
+      <image:caption>회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fleetingworld.com/gallery-assets/favicon.svg?v=fw</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 로고 아이콘</image:title>
+      <image:caption>Fleeting World (시세서) - 3D 포토북 스튜디오 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://fleetingworld.com/assets/covers/night-sprigs-preview.webp</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 갤러리 스크린샷 #2</image:title>
+      <image:caption>회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://fleetingworld.com/</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 갤러리 스크린샷 #3</image:title>
+      <image:caption>회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://fleetingworld.com/</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 갤러리 스크린샷 #4</image:title>
+      <image:caption>회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://fleetingworld.com/pages/about.html</image:loc>
+      <image:title>Fleeting World (시세서) - 3D 포토북 스튜디오 갤러리 스크린샷 #5</image:title>
+      <image:caption>회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795764537004</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.bridgelight.pet/api/og?lang=ko&amp;page=home</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 대표 스크린샷</image:title>
+      <image:caption>그리운 아이를 기억하는 정원</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.bridgelight.pet/icon.svg?icon.1t4l2hsw8u8ci.svg</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 로고 아이콘</image:title>
+      <image:caption>Bridgelight(브릿지라이트) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.bridgelight.pet/home/poster-day-p.webp</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 갤러리 스크린샷 #2</image:title>
+      <image:caption>그리운 아이를 기억하는 정원</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.bridgelight.pet/?lang=ko</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 갤러리 스크린샷 #3</image:title>
+      <image:caption>그리운 아이를 기억하는 정원</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://www.bridgelight.pet/?lang=ko</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 갤러리 스크린샷 #4</image:title>
+      <image:caption>그리운 아이를 기억하는 정원</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.bridgelight.pet/about</image:loc>
+      <image:title>Bridgelight(브릿지라이트) 갤러리 스크린샷 #5</image:title>
+      <image:caption>그리운 아이를 기억하는 정원</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795757995443</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://www.mangatranslate.com/static/default/images/og-image.jpg</image:loc>
+      <image:title>MangaTranslate 대표 스크린샷</image:title>
+      <image:caption>Manga Translator</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mangatranslate.com/favicon.ico?v=355</image:loc>
+      <image:title>MangaTranslate 로고 아이콘</image:title>
+      <image:caption>MangaTranslate 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.mangatranslate.com/static/manga_translate/images/x_er.hero.webp?v=355</image:loc>
+      <image:title>MangaTranslate 갤러리 스크린샷 #2</image:title>
+      <image:caption>Manga Translator</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.mangatranslate.com/ko/</image:loc>
+      <image:title>MangaTranslate 갤러리 스크린샷 #3</image:title>
+      <image:caption>Manga Translator</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://www.mangatranslate.com/ko/</image:loc>
+      <image:title>MangaTranslate 갤러리 스크린샷 #4</image:title>
+      <image:caption>Manga Translator</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.mangatranslate.com/ko/about-us</image:loc>
+      <image:title>MangaTranslate 갤러리 스크린샷 #5</image:title>
+      <image:caption>Manga Translator</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795504890425</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://atelierlaunch.kr/og-residents.png</image:loc>
+      <image:title>Atelier Lanucn | 가상 주민 대표 스크린샷</image:title>
+      <image:caption>Atelier Launch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://atelierlaunch.kr/favicon.svg</image:loc>
+      <image:title>Atelier Lanucn | 가상 주민 로고 아이콘</image:title>
+      <image:caption>Atelier Lanucn | 가상 주민 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://atelierlaunch.kr/residents</image:loc>
+      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #2</image:title>
+      <image:caption>Atelier Launch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://atelierlaunch.kr/residents</image:loc>
+      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #3</image:title>
+      <image:caption>Atelier Launch</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://atelierlaunch.kr/method</image:loc>
+      <image:title>Atelier Lanucn | 가상 주민 갤러리 스크린샷 #4</image:title>
+      <image:caption>Atelier Launch</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795497588791</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497555/bgaqqw9vmzmxwmb5bunx.png</image:loc>
+      <image:title>Donevio(던비오) 대표 스크린샷</image:title>
+      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://donevio.io/favicon.ico</image:loc>
+      <image:title>Donevio(던비오) 로고 아이콘</image:title>
+      <image:caption>Donevio(던비오) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497552/rl6mk4itsjfzqtkdjcdy.png</image:loc>
+      <image:title>Donevio(던비오) 갤러리 스크린샷 #2</image:title>
+      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497551/t8lqtadcye23tqk5bxbt.png</image:loc>
+      <image:title>Donevio(던비오) 갤러리 스크린샷 #3</image:title>
+      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497554/mwxytlxq5dn148u217xz.png</image:loc>
+      <image:title>Donevio(던비오) 갤러리 스크린샷 #4</image:title>
+      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://demonst.vercel.app/?product=app-1795476489048</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -233,55 +1354,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1794915128902</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://cozit.app/opengraph-image?f62f20ded988df22</image:loc>
-      <image:title>Cozit 대표 스크린샷</image:title>
-      <image:caption>Meet users. Build together.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://cozit.app/favicon.ico?favicon.2o7utyby3rtrj.ico</image:loc>
-      <image:title>Cozit 로고 아이콘</image:title>
-      <image:caption>Cozit 로고</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1795497588791</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497555/bgaqqw9vmzmxwmb5bunx.png</image:loc>
-      <image:title>Donevio(던비오) 대표 스크린샷</image:title>
-      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://donevio.io/favicon.ico</image:loc>
-      <image:title>Donevio(던비오) 로고 아이콘</image:title>
-      <image:caption>Donevio(던비오) 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497552/rl6mk4itsjfzqtkdjcdy.png</image:loc>
-      <image:title>Donevio(던비오) 갤러리 스크린샷 #2</image:title>
-      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497551/t8lqtadcye23tqk5bxbt.png</image:loc>
-      <image:title>Donevio(던비오) 갤러리 스크린샷 #3</image:title>
-      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497554/mwxytlxq5dn148u217xz.png</image:loc>
-      <image:title>Donevio(던비오) 갤러리 스크린샷 #4</image:title>
-      <image:caption>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/?product=app-1795286051008</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -292,7 +1366,7 @@
   </url>
   <url>
     <loc>https://demonst.vercel.app/?product=app-1795245987283</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -327,131 +1401,60 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://demonst.vercel.app/?product=app-1794916251122</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
     <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>Hawon Min 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
+      <image:loc>https://weartryon.com/images/home/ai-clothes-changer-og.webp</image:loc>
+      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 대표 스크린샷</image:title>
+      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://weartryon.com/favicon.ico?favicon.0rnu-j4q3pcft.ico</image:loc>
+      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 로고 아이콘</image:title>
+      <image:caption>Free AI Clothes Changer Online: Change Clothes in Any Photo 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://weartryon.com/</image:loc>
+      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 갤러리 스크린샷 #2</image:title>
+      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://weartryon.com/</image:loc>
+      <image:title>Free AI Clothes Changer Online: Change Clothes in Any Photo 갤러리 스크린샷 #3</image:title>
+      <image:caption>Free AI clothes changer online: upload your photo, pick...</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=89c8b540-bac8-4c1d-89f4-391bb021d1e9</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?post=c-1795828165370</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>tester14480 빌더 프로필</image:title>
-      <image:caption>인디 메이커</image:caption>
-    </image:image>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=88b7496b-d6c8-441b-b327-01a334b41413</loc>
+    <loc>https://demonst.vercel.app/?post=c-1795600681105</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJChXL2__M5TBy4NXMgJqcF3N9U0U4iAuUfbYs0AwlRXxua4wU=s96-c</image:loc>
-      <image:title>김태준 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=b51b3a97-6bae-4494-82f9-fa22ec7e2831</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?post=c-1795504656108</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIpmFEussb28d0R-3WJFhgryItV-807USVzPIyxOsffSmW-Ed5l=s96-c</image:loc>
-      <image:title>정시원 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=277b1372-2429-46a8-87ce-56749ca20257</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/?post=c-1794447261033</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJzl50FaYUjrS0mZrejeWLm-XicXO7TGJC16-xZoBiN48dLcJw=s96-c</image:loc>
-      <image:title>서민아 (PrevitLAB) 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=b42f02d8-9177-481e-92b5-975b1b481c39</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocK8Q8sCthWb-mQ4tHCmaZmI0IAZ_7DGJWvAHUYN0GelFKHDINI=s96-c</image:loc>
-      <image:title>New Era 404 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
-      <image:title>장현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=6fb0bfe0-4bcb-487b-8067-8784c284a20b</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKqA4XZVw-3sNff46q88Z5-pzakuSDB3pk-r8velLyv1Lg-kg=s96-c</image:loc>
-      <image:title>Nova Start 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=5baa0db7-208a-4890-8c74-5eb46874e83e</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJid_qTs97_JwVShvegPA6qNattLexgeBGBuyOze-8dzhsLxv8=s96-c</image:loc>
-      <image:title>킴호박고구마 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=c5bc1402-fd9d-460e-aec9-d7bfe2149be2</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIQsIwUzNbrHi7oLcV2Ea-k_7UrxGXr0kpX2hdwWZ5CayYlYQ=s96-c</image:loc>
-      <image:title>summer aiyi 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=b4d8a8ba-6923-400c-82e1-0adc0e981612</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLT6qTkkZ2z5Uk9o73xkICLVOcJHkO_yshCZoqZos2IyyPzzvA=s96-c</image:loc>
-      <image:title>김성현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?builder=a7891563-3766-443f-a51d-59607febed63</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
       <image:title>장현 빌더 프로필</image:title>
@@ -459,54 +1462,54 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=c9cefc24-7fc9-4337-b8db-6a9f1c42be64</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/85f833a8-64cd-4cb4-be83-bb83806c1687</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocL-kd_obvbBo6V6WeD4EFkiuMu5dEq9BU-ggpKySa1VLeSFFg=s96-c</image:loc>
-      <image:title>슝페이이 빌더 프로필</image:title>
-      <image:caption>카드세이프 운영진</image:caption>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKLzp3v24vvjh_EAZKtfX0ow3x9Lji1z7Llq4u29IC2SLgdy78d=s96-c</image:loc>
+      <image:title>박주형 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=dd194096-bb05-4548-9b09-892b3d4da086</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/b1bc604e-3e5d-4b1c-9acd-4ef98584390d</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJmMmiSCxfRMiRoMyPGmnv7Xk1vxtx5Z3toOxI1rwsNPmWFOw=s96-c</image:loc>
-      <image:title>ayl42 um 빌더 프로필</image:title>
-      <image:caption>1인 앱 개발자</image:caption>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKPkWW_Wq4PyFpN_A5LN0NhDfALuOUTv7jrv3pva9DiEAZYdrc=s96-c</image:loc>
+      <image:title>종신계약 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=916b0aa4-113f-47a7-9c4e-30c1321e2fd3</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497370/rd2kt278ljnyijglpnmx.png</image:loc>
-      <image:title>Team donevio 빌더 프로필</image:title>
-      <image:caption>ceo</image:caption>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c</image:loc>
+      <image:title>정우진 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=4bd1c9cb-f76a-407e-8925-3f96cbbcfae1</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocI9d9x5MvTPnYCFSKBbXr73xKKrnxibJurW8VpX1ruCzYyABA=s96-c</image:loc>
-      <image:title>atlier 빌더 프로필</image:title>
-      <image:caption>1인 개발자</image:caption>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Hawon Min 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?builder=0f3ad274-e282-4a43-bc7e-9c123a3cc9be</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJemdKovTQZ8nsEar4pKlyo-ysSlFeSfrjSFbjLM8ezbgUqEdk=s96-c</image:loc>
       <image:title>demonst 빌더 프로필</image:title>
@@ -514,363 +1517,564 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%EB%93%9C%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKYm6PZQaM6a4HgkCT5mwkbiF7Tfa5FybUVXpbDIiNimIlecw=s96-c</image:loc>
+      <image:title>신상협 빌더 프로필</image:title>
+      <image:caption>1인 개발자</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9D%B8%EB%94%94%EB%A9%94%EC%9D%B4%EC%BB%A4</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</loc>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c</image:loc>
+      <image:title>euics 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%95%B1%ED%85%8C%EC%8A%A4%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/66f61fb4-8265-47ac-80c3-17478b1dabbb</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIt6BqlsIReifJPp4SDj_6HpFh6K0B1o1u43QUkrZNSPN2oRQ=s96-c</image:loc>
+      <image:title>정지후 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B2%A0%ED%83%80%ED%85%8C%EC%8A%A4%ED%84%B0</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797849547491-kmmo</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Daniel Brooks 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9C%A0%EC%A0%80%ED%94%BC%EB%93%9C%EB%B0%B1</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797766029908-8l4s</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Daniel Brooks 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%84%9C%EB%B9%84%EC%8A%A4%EB%9F%B0%EC%B9%AD</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/0eb9f371-6660-474a-ae84-f05da38a5193</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocK07F0o_oJaSvuw6-G9dgj3lVFeSNOMmkWSkuXP1kmZs__1Dg=s96-c</image:loc>
+      <image:title>박형억 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=1%EC%9D%B8%EA%B0%9C%EB%B0%9C%EC%9E%90</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/8b52436b-f2bd-439d-8825-67d168ee3c4c</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKI6CPl7zhmHswDJXN4wJMpWELgV98HcolPQTMYQVcLZqKoJow=s96-c</image:loc>
+      <image:title>ZeroPick 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=SaaS</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797800493946-qgus</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Robin Park 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=AI%EC%84%9C%EB%B9%84%EC%8A%A4</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797785623418-tei9</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Robin Park 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%AC%B4%EB%A3%8C%EC%95%B1%ED%99%8D%EB%B3%B4</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797776186051-uuby</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Maya Patel 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%ED%94%84%EB%A1%9C%EB%8D%95%ED%8A%B8%ED%97%8C%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797760516185-xh0p</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Maya Patel 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%94%94%EC%8A%A4%EC%BD%B0%EC%9D%B4%EC%97%87</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797773408597-2tpm</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Rebecca Chen 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85MVP</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/a1b26c39-426f-45a0-a4d2-efb4c30a751b</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJG-K_U430472TxSPy670HArAnwqt1be7B5c2Vi9wxaBqDLiA=s96-c</image:loc>
+      <image:title>최민성 빌더 프로필</image:title>
+      <image:caption>1인 풀스택 개발자</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4%EA%B2%80%EC%A6%9D</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797762398538-5bt7</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Daniel Brooks 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%83%9D%EC%82%B0%EC%84%B1%EB%8F%84%EA%B5%AC</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797748223054-ioro</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Daniel Brooks 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9CSaaS</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1797752281447-izp6</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Robin Park 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9B%B9%EC%95%B1%EB%B0%B0%ED%8F%AC</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/10e48c34-668f-4f22-ad9e-28a802eb4090</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKdTMjetcz88m8Rz2TOpwCb5ifSAaRtzBEF3i7NyQefoEc8sw=s96-c</image:loc>
+      <image:title>임용빈 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=Nextjs</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/1a82f4c1-508a-4fc1-b0cd-0b052778108a</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocI9xsMyzIKkrrgtS8-jciv5eEtkkBuMP44mhdZO7jVOh7I5zA=s96-c</image:loc>
+      <image:title>안종한 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=Supabase</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
+      <image:title>장현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=React</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/dd194096-bb05-4548-9b09-892b3d4da086</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJmMmiSCxfRMiRoMyPGmnv7Xk1vxtx5Z3toOxI1rwsNPmWFOw=s96-c</image:loc>
+      <image:title>VibeNow 빌더 프로필</image:title>
+      <image:caption>1인 앱 개발자</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%B4%88%EA%B8%B0%EC%9C%A0%EC%A0%80%EB%AA%A8%EC%9C%BC%EA%B8%B0</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/a4ffe645-410d-4cdf-a922-7f6189585eda</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLnjnq7SkBkjCdL4qrf5f0jhk0W4MES6BxoleeVaruCMuSgZvE=s96-c</image:loc>
+      <image:title>Eric 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%EB%93%9C%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EB%AA%A8%EC%9E%84</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/14a89ea6-219b-44db-b652-126868c68c2a</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLTVZzR_SHCSaRqto2hutoDYwmM9sF8YaFBgwTLsOa_FNSvXA=s96-c</image:loc>
+      <image:title>10324 ID 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%9F%B0%EC%B9%AD%ED%8C%A8%EB%93%9C</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/a565bff0-5467-4f4f-8ac2-580a77d0df17</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJlRrqucSalzGOUHEJdyhfYsMuXZh2DTtrm7RJELpPMIVROVw=s96-c</image:loc>
+      <image:title>Roamovie 빌더 프로필</image:title>
+      <image:caption>Roamovie 제작팀</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%95%B1%EB%A6%AC%EB%B7%B0</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1796894721310-3pc7</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>AIBanana3 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9A%A9%EC%84%B1%ED%85%8C%EC%8A%A4%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/9737bd45-4bca-45ec-8062-53edb065d361</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKQhAXMcbJ7Ie1pyiwXe4jT0WqTFtEaRYWyp-zSeqm5e0wQnQ=s96-c</image:loc>
+      <image:title>10202 ID 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B2%84%EA%B7%B8%EB%A6%AC%ED%8F%AC%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/d1a4211f-e0f5-4a12-b608-2ccca39a879a</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIJnTRCuEYKK3TTCTOaYmFUbtaPWCtpN6TpYOGz737zzf_HXD3j=s96-c</image:loc>
+      <image:title>유경찬 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=1%EC%9D%B8%EC%B0%BD%EC%97%85</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/f43c782a-20f8-4fd9-aaaa-c224bbcc50fc</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJGuc5gaodBJvK760LwPtH6pdTxgDTSd7rB6j8Qnc6DtIdw07Rh=s96-c</image:loc>
+      <image:title>boo817 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B6%80%ED%8A%B8%EC%8A%A4%ED%8A%B8%EB%9E%98%ED%95%91</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/e3b866ef-e064-4008-bd0e-2eee4a4e5b59</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLFTlRwEV-wilEuHhiWlj-Qc-wPT4zKqeyA4mv__47Je2xKdWN9=s96-c</image:loc>
+      <image:title>형이야!_ 사십대가 되고보니 알게된 것들 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B9%8C%EB%94%A9%EC%9D%B8%ED%8D%BC%EB%B8%94%EB%A6%AD</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/75982081-04d1-4b1e-89a9-fa5a94a1f21a</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocL9LpIIjgGdpFPfwUbYaqKNQw-kdJ-66UBV2y5LCt2HLR5luA=s96-c</image:loc>
+      <image:title>Roket box 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%B6%80%EC%97%85</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/5cc2e794-471d-4a36-9e89-1523dd0362c6</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKyQNPO7qOmedmWsRYjzHWcTpuabocBS-Jnvfd0u6jb3tw7IVM=s96-c</image:loc>
+      <image:title>DanLABs 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8%ED%99%8D%EB%B3%B4</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/89c8b540-bac8-4c1d-89f4-391bb021d1e9</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>tester14480 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%98%A4%ED%94%88%EB%B2%A0%ED%83%80</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/b51b3a97-6bae-4494-82f9-fa22ec7e2831</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIpmFEussb28d0R-3WJFhgryItV-807USVzPIyxOsffSmW-Ed5l=s96-c</image:loc>
+      <image:title>정시원 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%9E%9C%EB%94%A9%ED%8E%98%EC%9D%B4%EC%A7%80</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/user-1795877650798-n9xv</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>냥손 스튜디오 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=ChatGPT%EC%95%B1</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/3027c944-2cd2-409d-8f6b-872b644b0ea3</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJ0fJadT8rN-CBT2M0kJxssZKXJRY8EvjrkI7HRS0_W6HCWYp-V=s96-c</image:loc>
+      <image:title>구민모 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=LLM</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/b42f02d8-9177-481e-92b5-975b1b481c39</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocK8Q8sCthWb-mQ4tHCmaZmI0IAZ_7DGJWvAHUYN0GelFKHDINI=s96-c</image:loc>
+      <image:title>New Era 404 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%ED%86%A0%EC%8A%A4%ED%8E%98%EC%9D%B4%EB%A8%BC%EC%B8%A0</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/3fbf8ce9-b628-48b5-95bc-206a38d614f5</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKnzyof7Ztdg4X6a2EC0yGFvRivAtjEfCqSrKzOlEcYH5ZnsQ=s96-c</image:loc>
+      <image:title>기호 빌더 프로필</image:title>
+      <image:caption>라이브브릿지 제작자</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EA%B0%9C%EB%B0%9C%EC%9E%90%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/79da233f-1b82-42dc-9e5a-3bc7863297c0</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJq5W965u7xnXAJc6M6UDCqJZ8JU0GlH74ny5vmgXA8cxm_gg=s96-c</image:loc>
+      <image:title>Shu Wen 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=PWA</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/e7623233-813a-4afc-a6a6-591001eda31a</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKqjxe0ptrWBaCARsp4uYYS_nNCWbrvCMx7xtUBUbIIuQ4wCw=s96-c</image:loc>
+      <image:title>정영현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%ED%81%AC%EB%A1%9C%EC%8A%A4%ED%94%8C%EB%9E%AB%ED%8F%BC</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/88b7496b-d6c8-441b-b327-01a334b41413</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJChXL2__M5TBy4NXMgJqcF3N9U0U4iAuUfbYs0AwlRXxua4wU=s96-c</image:loc>
+      <image:title>김태준 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=demonst</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/fd354bc6-4db2-4883-8b6c-e161b40c5b80</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKmQjreL0X11l5AuHbe74ohKt019anWI0Qaff2mUt42IelhBTY=s96-c</image:loc>
+      <image:title>joub 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%95%B1%EB%81%8C%EC%96%B4%EC%98%AC%EB%A6%AC%EA%B8%B0</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/4bd1c9cb-f76a-407e-8925-3f96cbbcfae1</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocI9d9x5MvTPnYCFSKBbXr73xKKrnxibJurW8VpX1ruCzYyABA=s96-c</image:loc>
+      <image:title>atlier 빌더 프로필</image:title>
+      <image:caption>1인 개발자</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%ED%8A%B8%EB%81%8C%EC%96%B4%EC%98%AC%EB%A6%AC%EA%B8%B0</loc>
+    <loc>https://demonst.vercel.app/builders/user-1795093053747-rbjb</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>테스트메이커 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%AC%B4%EB%A3%8C%ED%99%8D%EB%B3%B4%EA%B2%8C%EC%8B%9C%ED%8C%90</loc>
+    <loc>https://demonst.vercel.app/builders/6fb0bfe0-4bcb-487b-8067-8784c284a20b</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKqA4XZVw-3sNff46q88Z5-pzakuSDB3pk-r8velLyv1Lg-kg=s96-c</image:loc>
+      <image:title>Nova Start 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9D%B8%EB%94%94%ED%95%B4%EC%BB%A4</loc>
+    <loc>https://demonst.vercel.app/builders/916b0aa4-113f-47a7-9c4e-30c1321e2fd3</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497370/rd2kt278ljnyijglpnmx.png</image:loc>
+      <image:title>Team donevio 빌더 프로필</image:title>
+      <image:caption>ceo</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%A6%B0%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85</loc>
+    <loc>https://demonst.vercel.app/builders/user-1795092333773-86rt</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>테스트메이커 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=MVP%EA%B2%80%EC%A6%9D</loc>
+    <loc>https://demonst.vercel.app/builders/c5bc1402-fd9d-460e-aec9-d7bfe2149be2</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIQsIwUzNbrHi7oLcV2Ea-k_7UrxGXr0kpX2hdwWZ5CayYlYQ=s96-c</image:loc>
+      <image:title>summer aiyi 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B2%A0%ED%83%80%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%94%8C%EB%9E%AB%ED%8F%BC</loc>
+    <loc>https://demonst.vercel.app/builders/user-1795127325288-2hol</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>검증유저 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%9B%B9%EC%84%9C%EB%B9%84%EC%8A%A4%EB%9F%B0%EC%B9%AD</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/277b1372-2429-46a8-87ce-56749ca20257</loc>
+    <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJzl50FaYUjrS0mZrejeWLm-XicXO7TGJC16-xZoBiN48dLcJw=s96-c</image:loc>
+      <image:title>서민아 (PrevitLAB) 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%86%94%EB%A1%9C%ED%94%84%EB%9F%AC%EB%84%88</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/b4d8a8ba-6923-400c-82e1-0adc0e981612</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLT6qTkkZ2z5Uk9o73xkICLVOcJHkO_yshCZoqZos2IyyPzzvA=s96-c</image:loc>
+      <image:title>김성현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=AI%EC%9E%90%EB%8F%99%ED%99%94</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/c9cefc24-7fc9-4337-b8db-6a9f1c42be64</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocL-kd_obvbBo6V6WeD4EFkiuMu5dEq9BU-ggpKySa1VLeSFFg=s96-c</image:loc>
+      <image:title>슝페이이 빌더 프로필</image:title>
+      <image:caption>카드세이프 운영진</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%EB%93%9C%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%B6%94%EC%B2%9C</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://demonst.vercel.app/builders/5baa0db7-208a-4890-8c74-5eb46874e83e</loc>
+    <lastmod>2026-11-19</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%EB%93%9C%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EC%82%AC%EC%9D%B4%EB%93%9C%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%ED%99%8D%EB%B3%B4</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EB%B2%A0%ED%83%80%ED%85%8C%EC%8A%A4%ED%84%B0%EB%AA%A8%EC%A7%91</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EC%95%B1%ED%94%BC%EB%93%9C%EB%B0%B1</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EB%AC%B4%EB%A3%8C%ED%99%8D%EB%B3%B4%EC%82%AC%EC%9D%B4%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EC%8A%A4%ED%83%80%ED%8A%B8%EC%97%85%ED%99%8D%EB%B3%B4</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EC%B4%88%EA%B8%B0%EC%9C%A0%EC%A0%80</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=%EA%B7%B8%EB%A1%9C%EC%8A%A4%ED%95%B4%ED%82%B9</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?q=AI%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJid_qTs97_JwVShvegPA6qNattLexgeBGBuyOze-8dzhsLxv8=s96-c</image:loc>
+      <image:title>킴호박고구마 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
   </url>
 </urlset>

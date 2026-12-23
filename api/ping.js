@@ -1,6 +1,6 @@
 // api/ping.js
-// Automated Search Engine Ping & IndexNow Batch Submitter (also runs on Vercel Cron)
-// Submits ALL live products, builders, sitemaps, image-sitemaps, and RSS feeds to search engines!
+// Automated Search Engine Ping & IndexNow Batch Submitter (also runs daily on Vercel Cron)
+// Submits ALL live products, community posts, builders (/builders/:id), sitemaps, image-sitemaps, and RSS feeds!
 
 import { createClient } from '@supabase/supabase-js';
 
@@ -18,9 +18,10 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
+  const bodyProductUrl = req.body?.productUrl;
   const urlsToSubmit = [
+    ...(bodyProductUrl && typeof bodyProductUrl === 'string' && bodyProductUrl.startsWith(siteBaseUrl) ? [bodyProductUrl] : []),
     `${siteBaseUrl}/`,
-    `${siteBaseUrl}/?tab=test`,
     `${siteBaseUrl}/?tab=builders`,
     `${siteBaseUrl}/?tab=leaderboard`,
     `${siteBaseUrl}/?tab=community`,
@@ -31,25 +32,37 @@ export default async function handler(req, res) {
     `${siteBaseUrl}/feed.xml`,
   ];
 
-  // Fetch all live product & builder URLs from Supabase so every single item gets crawled!
+  // Fetch all live product, community post, & builder URLs from Supabase so every single item gets crawled!
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes] = await Promise.all([
-      supabase.from('products').select('id').limit(100),
-      supabase.from('builders').select('id').limit(100),
+    const [pRes, bRes, cRes] = await Promise.all([
+      supabase.from('products').select('id').limit(500),
+      supabase.from('builders').select('id').limit(500),
+      supabase.from('community_posts').select('id').limit(500),
     ]);
     if (Array.isArray(pRes?.data)) {
-      pRes.data.forEach((p) => urlsToSubmit.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`));
+      pRes.data.forEach((p) => {
+        if (p?.id) urlsToSubmit.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`);
+      });
+    }
+    if (Array.isArray(cRes?.data)) {
+      cRes.data.forEach((c) => {
+        if (c?.id) urlsToSubmit.push(`${siteBaseUrl}/?post=${encodeURIComponent(c.id)}`);
+      });
     }
     if (Array.isArray(bRes?.data)) {
-      bRes.data.forEach((b) => urlsToSubmit.push(`${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`));
+      bRes.data.forEach((b) => {
+        if (b?.id) urlsToSubmit.push(`${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`);
+      });
     }
   } catch (err) {
     console.warn('ping.js supabase fetch warning:', err?.message);
   }
 
+  const dedupedUrls = Array.from(new Set(urlsToSubmit));
+
   const results = {
-    submittedCount: urlsToSubmit.length,
+    submittedCount: dedupedUrls.length,
     timestamp: new Date().toISOString(),
     indexnow: {},
     websub: {},
@@ -62,7 +75,7 @@ export default async function handler(req, res) {
       host: 'demonst.vercel.app',
       key: INDEXNOW_KEY,
       keyLocation: `${siteBaseUrl}/${INDEXNOW_KEY}.txt`,
-      urlList: urlsToSubmit,
+      urlList: dedupedUrls,
     };
     const r = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
@@ -100,7 +113,7 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     success: true,
-    message: `Auto-crawl notifications sent for ${urlsToSubmit.length} URLs (including sitemaps & image-sitemap).`,
+    message: `Auto-crawl notifications sent for ${dedupedUrls.length} URLs (including products, community posts, builders, sitemaps & image-sitemap).`,
     results,
   });
 }

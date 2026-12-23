@@ -1,27 +1,12 @@
 // api/sitemap.js
-// Comprehensive Dynamic XML Sitemap + Google Image Sitemap Extensions
-// Pulls live products, ALL gallery images, feedback screenshots, builders, and high-intent SEO topic landing pages!
+// Clean, High-Signal Dynamic XML Sitemap + Google Image Sitemap Extensions
+// Includes ONLY canonical indexable URLs (zero duplicate /?tab=test, zero thin /?q= doorway search pages!).
 
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://vwtlhgqmndrshjcekhii.supabase.co';
 const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_It2EcGB26YzpEj6vbZQ5-g_GorZe1C5';
 const siteBaseUrl = 'https://demonst.vercel.app';
-
-const TOP_SEO_TOPICS = [
-  '사이드프로젝트', '인디메이커', '앱테스트', '베타테스터', '유저피드백',
-  '서비스런칭', '1인개발자', 'SaaS', 'AI서비스', '무료앱홍보',
-  '프로덕트헌트', '디스콰이엇', '스타트업MVP', '아이디어검증', '생산성도구',
-  '마이크로SaaS', '웹앱배포', 'Nextjs', 'Supabase', 'React',
-  '초기유저모으기', '사이드프로젝트모임', '런칭패드', '앱리뷰', '사용성테스트',
-  '버그리포트', '1인창업', '부트스트래핑', '빌딩인퍼블릭', '개발자부업',
-  '웹사이트홍보', '오픈베타', '랜딩페이지', 'ChatGPT앱', 'LLM',
-  '토스페이먼츠', '개발자포트폴리오', 'PWA', '크로스플랫폼', 'demonst',
-  '앱끌어올리기', '사이트끌어올리기', '무료홍보게시판', '인디해커', '린스타트업',
-  'MVP검증', '베타테스트플랫폼', '웹서비스런칭', '솔로프러너', 'AI자동화',
-  '사이드프로젝트추천', '사이드프로젝트아이디어', '사이드프로젝트홍보', '베타테스터모집', '앱피드백',
-  '무료홍보사이트', '스타트업홍보', '초기유저', '그로스해킹', 'AI에이전트',
-];
 
 function escapeXml(unsafe) {
   if (!unsafe) return '';
@@ -35,9 +20,35 @@ function escapeXml(unsafe) {
 
 function normalizeImageUrl(url) {
   if (!url || typeof url !== 'string') return '';
-  if (url.startsWith('data:') || url.startsWith('blob:')) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  return `${siteBaseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+  let clean = url.trim().replace(/&amp;/g, '&');
+  if (clean.startsWith('data:') || clean.startsWith('blob:')) return '';
+  if (clean.startsWith('http://demonst.vercel.app')) {
+    clean = clean.replace('http://demonst.vercel.app', siteBaseUrl);
+  }
+  if (clean.startsWith('http://') || clean.startsWith('https://')) {
+    try {
+      const u = new URL(clean);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
+    } catch {
+      return '';
+    }
+    return '';
+  }
+  return `${siteBaseUrl}${clean.startsWith('/') ? '' : '/'}${clean}`;
+}
+
+function isPublicRecord(row) {
+  if (!row || !row.id) return false;
+  if (row.is_deleted === true || row.deleted === true || row.deleted_at) return false;
+  if (row.is_private === true || row.is_public === false || row.visibility === 'private') return false;
+  return true;
+}
+
+function isValidId(id) {
+  if (!id || typeof id !== 'string') return false;
+  const trimmed = id.trim();
+  if (!trimmed || trimmed.length > 200) return false;
+  return !/[\s<>"{}|\\^`]/.test(trimmed);
 }
 
 function formatDate(iso) {
@@ -51,35 +62,48 @@ export default async function handler(req, res) {
   let products = [];
   let builders = [];
   let feedbacks = [];
+  let communityPosts = [];
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes, fRes] = await Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }),
-      supabase.from('builders').select('*').order('updated_at', { ascending: false }),
-      supabase.from('feedbacks').select('*').order('created_at', { ascending: false }),
+    const [pRes, bRes, fRes, cRes] = await Promise.all([
+      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(1000),
+      supabase.from('builders').select('id, name, role, avatar, updated_at').order('updated_at', { ascending: false }).limit(1000),
+      supabase.from('feedbacks').select('id, product_id, content, screenshot, created_at').order('created_at', { ascending: false }).limit(1000),
+      supabase.from('community_posts').select('id, title, content, tag, created_at').order('created_at', { ascending: false }).limit(1000),
     ]);
-    if (Array.isArray(pRes?.data)) products = pRes.data;
-    if (Array.isArray(bRes?.data)) builders = bRes.data;
-    if (Array.isArray(fRes?.data)) feedbacks = fRes.data;
+    if (Array.isArray(pRes?.data)) products = pRes.data.filter((p) => isPublicRecord(p) && isValidId(p.id) && p.title);
+    if (Array.isArray(bRes?.data)) builders = bRes.data.filter((b) => isPublicRecord(b) && isValidId(b.id) && b.name);
+    if (Array.isArray(fRes?.data)) feedbacks = fRes.data.filter((f) => isPublicRecord(f));
+    if (Array.isArray(cRes?.data)) communityPosts = cRes.data.filter((c) => isPublicRecord(c) && isValidId(c.id) && c.title);
   } catch (err) {
     console.warn('Supabase fetch failed during dynamic sitemap generation:', err?.message);
   }
 
-  const today = new Date().toISOString().split('T')[0];
+  const latestProductDate = products[0]
+    ? formatDate(products[0].bumped_at || products[0].updated_at || products[0].created_at)
+    : formatDate(null);
+  const latestPostDate = communityPosts[0]
+    ? formatDate(communityPosts[0].updated_at || communityPosts[0].created_at)
+    : latestProductDate;
+  const latestBuilderDate = builders[0]
+    ? formatDate(builders[0].updated_at || builders[0].created_at)
+    : latestProductDate;
+
+  const seenLocs = new Set();
 
   let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- demonst 메인 홈 & 브랜드 이미지 -->
+  <!-- 1. demonst 메인 홈 & 브랜드 이미지 -->
   <url>
     <loc>${siteBaseUrl}/</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>hourly</changefreq>
+    <lastmod>${latestProductDate}</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>${siteBaseUrl}/demon-mascot.png</image:loc>
-      <image:title>demonst - 10초 런치패드 &amp; 앱 테스팅 플랫폼</image:title>
+      <image:title>demonst - 인디 메이커 앱 테스트 &amp; 런치패드</image:title>
       <image:caption>인디 메이커와 1인 개발자를 위한 사이드 프로젝트 피드백 &amp; 테스트 플랫폼</image:caption>
     </image:image>
     <image:image>
@@ -87,50 +111,38 @@ export default async function handler(req, res) {
       <image:title>demonst 공식 브랜드 로고</image:title>
     </image:image>
   </url>
+`;
+  seenLocs.add(`${siteBaseUrl}/`);
 
-  <!-- 주요 카테고리 & 탭 페이지 -->
-  <url>
-    <loc>${siteBaseUrl}/?tab=test</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>hourly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>${siteBaseUrl}/?tab=builders</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteBaseUrl}/?tab=leaderboard</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>${siteBaseUrl}/?tab=community</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>${siteBaseUrl}/?tab=submit</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>${siteBaseUrl}/?tab=about</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+  // 2. 주요 정적/디렉토리 페이지 (중복 /?tab=test 제외)
+  const staticPages = [
+    { path: '/?tab=builders', lastmod: latestBuilderDate, changefreq: 'daily', priority: '0.9' },
+    { path: '/?tab=leaderboard', lastmod: latestProductDate, changefreq: 'daily', priority: '0.85' },
+    { path: '/?tab=community', lastmod: latestPostDate, changefreq: 'daily', priority: '0.85' },
+    { path: '/?tab=submit', lastmod: latestProductDate, changefreq: 'monthly', priority: '0.7' },
+    { path: '/?tab=about', lastmod: latestProductDate, changefreq: 'weekly', priority: '0.8' },
+  ];
+
+  staticPages.forEach((sp) => {
+    const loc = `${siteBaseUrl}${sp.path}`;
+    if (seenLocs.has(loc)) return;
+    seenLocs.add(loc);
+    xml += `  <url>
+    <loc>${escapeXml(loc)}</loc>
+    <lastmod>${sp.lastmod}</lastmod>
+    <changefreq>${sp.changefreq}</changefreq>
+    <priority>${sp.priority}</priority>
   </url>
 `;
+  });
 
-  // 등록된 모든 프로젝트 + 아이콘 + 대표 스크린샷 + 전체 갤러리 + 피드백 캡처 이미지
+  // 3. DB 등록 공개 프로젝트 + 대표 스크린샷 / 로고 / 갤러리 / 피드백 캡처 이미지
   products.forEach((p) => {
     const pUrl = `${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`;
-    const lastmod = formatDate(p.bumped_at || p.created_at);
+    if (seenLocs.has(pUrl)) return;
+    seenLocs.add(pUrl);
+
+    const lastmod = formatDate(p.bumped_at || p.updated_at || p.created_at);
     const seenImgs = new Set();
 
     xml += `  <url>
@@ -161,7 +173,7 @@ export default async function handler(req, res) {
     }
 
     feedbacks
-      .filter((fb) => fb.product_id === p.id || fb.product_id === p.slug)
+      .filter((fb) => fb.product_id === p.id || (p.slug && fb.product_id === p.slug))
       .forEach((fb, i) => {
         if (fb.screenshot) {
           appendImage(fb.screenshot, `${p.title} 테스터 피드백 스크린샷 #${i + 1}`, fb.content?.slice(0, 100));
@@ -172,15 +184,34 @@ export default async function handler(req, res) {
 `;
   });
 
-  // 등록된 모든 빌더 프로필 및 아바타 이미지
+  // 4. DB 등록 커뮤니티 게시글 / 토론 URL
+  communityPosts.forEach((post) => {
+    const cUrl = `${siteBaseUrl}/?post=${encodeURIComponent(post.id)}`;
+    if (seenLocs.has(cUrl)) return;
+    seenLocs.add(cUrl);
+
+    const lastmod = formatDate(post.updated_at || post.created_at);
+    xml += `  <url>
+    <loc>${escapeXml(cUrl)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+`;
+  });
+
+  // 5. DB 등록 빌더 전용 프로필 URL (/builders/:id) + 프로필 이미지
   builders.forEach((b) => {
-    const bUrl = `${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`;
-    const lastmod = formatDate(b.updated_at);
+    const bUrl = `${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`;
+    if (seenLocs.has(bUrl)) return;
+    seenLocs.add(bUrl);
+
+    const lastmod = formatDate(b.updated_at || b.created_at);
     xml += `  <url>
     <loc>${escapeXml(bUrl)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
 `;
     const avatarUrl = normalizeImageUrl(b.avatar);
     if (avatarUrl) {
@@ -195,23 +226,11 @@ export default async function handler(req, res) {
 `;
   });
 
-  // 인기 SEO 탐색 토픽 랜딩 페이지 (60개 핵심 검색어)
-  TOP_SEO_TOPICS.forEach((kw) => {
-    const qUrl = `${siteBaseUrl}/?q=${encodeURIComponent(kw)}`;
-    xml += `  <url>
-    <loc>${escapeXml(qUrl)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-`;
-  });
-
   xml += `</urlset>
 `;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'index, follow');
-  res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1200');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   res.status(200).send(xml);
 }

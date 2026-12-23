@@ -1,6 +1,6 @@
 // api/feed.js
-// Dynamic RSS 2.0 + Media RSS Feed (/feed.xml) with live Supabase products & images
-// Helps Google Discover, Googlebot, Feedly, and search aggregators auto-crawl new apps and images immediately!
+// Dynamic RSS 2.0 + Media RSS Feed (/feed.xml) with live Supabase products, community posts & builders
+// Helps Google Discover, Googlebot, Feedly, and search aggregators auto-crawl new apps and profiles immediately!
 
 import { createClient } from '@supabase/supabase-js';
 
@@ -20,23 +20,30 @@ function escapeXml(unsafe) {
 
 function normalizeImageUrl(url) {
   if (!url || typeof url !== 'string') return '';
-  if (url.startsWith('data:') || url.startsWith('blob:')) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  return `${siteBaseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+  let clean = url.trim().replace(/&amp;/g, '&');
+  if (clean.startsWith('data:') || clean.startsWith('blob:')) return '';
+  if (clean.startsWith('http://demonst.vercel.app')) {
+    clean = clean.replace('http://demonst.vercel.app', 'https://demonst.vercel.app');
+  }
+  if (clean.startsWith('http://') || clean.startsWith('https://')) return clean;
+  return `${siteBaseUrl}${clean.startsWith('/') ? '' : '/'}${clean}`;
 }
 
 export default async function handler(req, res) {
   let products = [];
   let builders = [];
+  let communityPosts = [];
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes] = await Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(50),
-      supabase.from('builders').select('*').order('updated_at', { ascending: false }).limit(30),
+    const [pRes, bRes, cRes] = await Promise.all([
+      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(100),
+      supabase.from('builders').select('id, name, role, bio, avatar, updated_at').order('updated_at', { ascending: false }).limit(100),
+      supabase.from('community_posts').select('id, title, content, tag, author, avatar, created_at').order('created_at', { ascending: false }).limit(50),
     ]);
-    if (Array.isArray(pRes?.data)) products = pRes.data;
-    if (Array.isArray(bRes?.data)) builders = bRes.data;
+    if (Array.isArray(pRes?.data)) products = pRes.data.filter((p) => p && p.id && !p.is_deleted && !p.is_private);
+    if (Array.isArray(bRes?.data)) builders = bRes.data.filter((b) => b && b.id && b.name);
+    if (Array.isArray(cRes?.data)) communityPosts = cRes.data.filter((c) => c && c.id && c.title);
   } catch (err) {
     console.warn('feed.js supabase warning:', err?.message);
   }
@@ -48,7 +55,7 @@ export default async function handler(req, res) {
      xmlns:atom="http://www.w3.org/2005/Atom"
      xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>demonst — 인디 메이커 앱 테스트 &amp; 10초 런치패드</title>
+    <title>demonst — 인디 메이커 앱 테스트 &amp; 런치패드</title>
     <link>${siteBaseUrl}/</link>
     <description>사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트, 베타 피드백, 10초 런치패드 실시간 피드</description>
     <language>ko-KR</language>
@@ -80,8 +87,25 @@ export default async function handler(req, res) {
 `;
   });
 
+  communityPosts.forEach((c) => {
+    const link = `${siteBaseUrl}/?post=${encodeURIComponent(c.id)}`;
+    const pubDate = c.created_at ? new Date(c.created_at).toUTCString() : nowRfc;
+    const avatar = normalizeImageUrl(c.avatar) || `${siteBaseUrl}/demon-mascot.png`;
+
+    rss += `    <item>
+      <title>${escapeXml(`[커뮤니티/${c.tag || '잡담'}] ${c.title}`)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <pubDate>${pubDate}</pubDate>
+      <category>${escapeXml(c.tag || '커뮤니티')}</category>
+      <description>${escapeXml((c.content || '').slice(0, 400))}</description>
+      <media:content url="${escapeXml(avatar)}" medium="image" />
+    </item>
+`;
+  });
+
   builders.forEach((b) => {
-    const link = `${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`;
+    const link = `${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`;
     const pubDate = b.updated_at ? new Date(b.updated_at).toUTCString() : nowRfc;
     const avatar = normalizeImageUrl(b.avatar) || `${siteBaseUrl}/demon-mascot.png`;
 
@@ -102,6 +126,6 @@ export default async function handler(req, res) {
 `;
 
   res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1200');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   res.status(200).send(rss);
 }

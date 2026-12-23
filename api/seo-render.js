@@ -1,7 +1,10 @@
 // api/seo-render.js
 // Server-Side Dynamic HTML Renderer for Search Engine Bots (Googlebot, Googlebot-Image, Bingbot, Yeti, Daumoa, Social Crawlers)
-// Ensures 100% of live Supabase products, builders, feedbacks, community posts, 500 SEO topics,
-// and EVERY SINGLE IMAGE (icons, screenshots, gallery, avatars, brand assets) are directly crawlable in raw HTML!
+// Renders full semantic HTML, page-specific OpenGraph / Twitter / canonical metadata, and Schema.org JSON-LD:
+// - Products (/?product=...) -> SoftwareApplication + BreadcrumbList
+// - Builders (/builders/:id, /profile/:id, /?builder=...) -> ProfilePage + Person (strict ID match, zero email leak)
+// - Community posts (/?post=...) -> DiscussionForumPosting + BreadcrumbList + real comments
+// - Missing product/builder/post -> HTTP 404 with noindex, nofollow (prevents soft-404s)
 
 import { createClient } from '@supabase/supabase-js';
 
@@ -9,18 +12,25 @@ const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://vwtlhgqmndrshjcekh
 const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_It2EcGB26YzpEj6vbZQ5-g_GorZe1C5';
 const SITE_URL = 'https://demonst.vercel.app';
 
-const CORE_TOPICS = [
-  '사이드프로젝트', '인디메이커', '앱테스트', '베타테스터', '유저피드백',
-  '서비스런칭', '1인개발자', 'SaaS', 'AI서비스', '무료앱홍보',
-  '프로덕트헌트', '디스콰이엇', '스타트업MVP', '아이디어검증', '생산성도구',
-  '마이크로SaaS', '웹앱배포', 'Nextjs', 'Supabase', 'React',
-  '초기유저모으기', '사이드프로젝트모임', '런칭패드', '앱리뷰', '사용성테스트',
-  '버그리포트', '1인창업', '부트스트래핑', '빌딩인퍼블릭', '개발자부업',
-  '웹사이트홍보', '오픈베타', '랜딩페이지', 'ChatGPT앱', 'LLM',
-  '토스페이먼츠', '개발자포트폴리오', 'PWA', '크로스플랫폼', 'demonst',
-  '앱끌어올리기', '사이트끌어올리기', '무료홍보게시판', '인디해커', '린스타트업',
-  'MVP검증', '베타테스트플랫폼', '웹서비스런칭', '솔로프러너', 'AI자동화',
+const SITE_CATEGORIES = [
+  '생산성', 'AI', '개발자 도구', '교육 / 학습', '커뮤니티 / 소셜',
+  '라이프스타일 / 건강', '금융 / 핀테크', '게임 / 엔터', '유틸리티 / 도구',
 ];
+
+function stripMd(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[#*`>_~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function clampDesc(str, maxLen = 155) {
+  const clean = stripMd(str);
+  if (clean.length <= maxLen) return clean;
+  return clean.slice(0, maxLen - 1).trimEnd() + '…';
+}
 
 function esc(str) {
   if (!str) return '';
@@ -32,11 +42,42 @@ function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
 function normalizeImageUrl(url) {
   if (!url || typeof url !== 'string') return '';
-  if (url.startsWith('data:') || url.startsWith('blob:')) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  return `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+  let clean = url.trim().replace(/&amp;/g, '&');
+  if (clean.startsWith('data:') || clean.startsWith('blob:')) return '';
+  if (clean.startsWith('http://demonst.vercel.app')) {
+    clean = clean.replace('http://demonst.vercel.app', 'https://demonst.vercel.app');
+  }
+  if (clean.startsWith('http://') || clean.startsWith('https://')) {
+    try {
+      const u = new URL(clean);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
+    } catch {
+      return '';
+    }
+    return '';
+  }
+  return `${SITE_URL}${clean.startsWith('/') ? '' : '/'}${clean}`;
+}
+
+function normalizeExternalUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (/^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) return '';
+  const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const u = new URL(withProto);
+    if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
+  } catch {
+    return '';
+  }
+  return '';
 }
 
 function mdToHtml(md) {
@@ -51,6 +92,17 @@ function mdToHtml(md) {
     .replace(/\n/g, '<br/>');
 }
 
+function builderProfileUrl(builderId) {
+  return `${SITE_URL}/builders/${encodeURIComponent(builderId)}`;
+}
+
+function isPublicRecord(row) {
+  if (!row || !row.id) return false;
+  if (row.is_deleted === true || row.deleted === true || row.deleted_at) return false;
+  if (row.is_private === true || row.is_public === false || row.visibility === 'private') return false;
+  return true;
+}
+
 export default async function handler(req, res) {
   const supabase = createClient(supabaseUrl, supabaseKey);
 
@@ -58,30 +110,66 @@ export default async function handler(req, res) {
   let builders = [];
   let feedbacks = [];
   let communityPosts = [];
+  let communityComments = [];
+  let productUpvotes = [];
 
   try {
-    const [pRes, bRes, fRes, cRes] = await Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }),
-      supabase.from('builders').select('*').order('updated_at', { ascending: false }),
-      supabase.from('feedbacks').select('*').order('created_at', { ascending: false }),
-      supabase.from('community_posts').select('*').order('created_at', { ascending: false }).then(r => r, () => ({ data: [] })),
+    const [pRes, bRes, fRes, cRes, ccRes, uRes] = await Promise.all([
+      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(500),
+      supabase.from('builders').select('*').order('updated_at', { ascending: false }).limit(500),
+      supabase.from('feedbacks').select('*').order('created_at', { ascending: false }).limit(500),
+      supabase.from('community_posts').select('*').order('created_at', { ascending: false }).limit(500).then((r) => r, () => ({ data: [] })),
+      supabase.from('community_comments').select('*').order('created_at', { ascending: true }).limit(500).then((r) => r, () => ({ data: [] })),
+      supabase.from('product_upvotes').select('user_id, product_id').limit(2000).then((r) => r, () => ({ data: [] })),
     ]);
 
-    if (Array.isArray(pRes?.data)) products = pRes.data;
-    if (Array.isArray(bRes?.data)) builders = bRes.data;
-    if (Array.isArray(fRes?.data)) feedbacks = fRes.data;
-    if (Array.isArray(cRes?.data)) communityPosts = cRes.data;
+    if (Array.isArray(pRes?.data)) products = pRes.data.filter(isPublicRecord);
+    if (Array.isArray(bRes?.data)) builders = bRes.data.filter(isPublicRecord);
+    if (Array.isArray(fRes?.data)) feedbacks = fRes.data.filter(isPublicRecord);
+    if (Array.isArray(cRes?.data)) communityPosts = cRes.data.filter(isPublicRecord);
+    if (Array.isArray(ccRes?.data)) communityComments = ccRes.data;
+    if (Array.isArray(uRes?.data)) productUpvotes = uRes.data;
   } catch (err) {
     console.warn('seo-render supabase warning:', err?.message);
   }
 
+  const parsedUrl = new URL(req.url || '/', SITE_URL);
   const query = req.query || {};
-  const productParam = query.product ? String(query.product) : '';
-  const builderParam = query.builder ? String(query.builder) : '';
-  const tabParam = query.tab ? String(query.tab) : '';
-  const qParam = query.q ? String(query.q) : '';
+  const firstParam = (v) => (Array.isArray(v) ? String(v[0] || '') : v ? String(v) : '');
 
-  // Collect all unique images across the platform for Googlebot-Image
+  let productParam = firstParam(query.product) || parsedUrl.searchParams.get('product') || '';
+  if (!productParam) {
+    const pathMatch = parsedUrl.pathname.match(/^\/(?:product|p)\/([^/?#]+)/i);
+    if (pathMatch) productParam = decodeURIComponent(pathMatch[1]);
+  }
+
+  let builderParam = firstParam(query.builder) || parsedUrl.searchParams.get('builder') || '';
+  if (!builderParam) {
+    const bPathMatch = parsedUrl.pathname.match(/^\/(?:builders|profile)\/([^/?#]+)/i);
+    if (bPathMatch) builderParam = decodeURIComponent(bPathMatch[1]);
+  }
+
+  let postParam = firstParam(query.post) || parsedUrl.searchParams.get('post') || '';
+  if (!postParam) {
+    const cPathMatch = parsedUrl.pathname.match(/^\/community\/([^/?#]+)/i);
+    if (cPathMatch) postParam = decodeURIComponent(cPathMatch[1]);
+  }
+
+  const tabParam = firstParam(query.tab) || parsedUrl.searchParams.get('tab') || '';
+  const qParam = firstParam(query.q) || parsedUrl.searchParams.get('q') || '';
+
+  // Helper to resolve a product's author builder strictly by ID/email (never display name!)
+  const findBuilderByAuthorId = (authorId) => {
+    if (!authorId) return null;
+    const norm = String(authorId).trim().toLowerCase();
+    return (
+      builders.find((b) => b.id === authorId) ||
+      builders.find((b) => b.email && b.email.toLowerCase() === norm) ||
+      null
+    );
+  };
+
+  // Collect unique images across platform for home/directory ImageGallery
   const allImageObjects = [
     {
       url: `${SITE_URL}/demon-mascot.png`,
@@ -95,145 +183,261 @@ export default async function handler(req, res) {
     },
   ];
 
-  // Determine page-specific SEO metadata & main content
+  let statusCode = 200;
+  let robotsDirective = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   let pageTitle = 'demonst — 인디 메이커 앱 테스트 & 10초 런치패드 | 사이드 프로젝트 피드백 플랫폼';
   let pageDesc = `링크 하나만 넣으면 10초 만에 사이드 프로젝트를 런칭하고, 실제 테스터와 인디 메이커에게 실시간 피드백과 업보트를 받는 무료 런치패드 demonst. 현재 ${products.length}개 프로젝트와 ${builders.length}명의 빌더가 활동 중입니다.`;
   let canonicalUrl = `${SITE_URL}/`;
   let ogImage = `${SITE_URL}/demon-mascot.png`;
+  let ogImageAlt = 'demonst 인디 메이커 앱 테스트 및 런치패드 공식 로고';
   let ogType = 'website';
+  let publishedTime = '';
+  let modifiedTime = '';
   let mainHtml = '';
   const structuredDataList = [];
 
-  // 1. Specific Product Page (/?product=...)
   const targetProduct = productParam
     ? products.find((p) => p.id === productParam || p.slug === productParam)
     : null;
+  const targetBuilder = builderParam
+    ? builders.find((b) => b.id === builderParam)
+    : null;
+  const targetPost = postParam
+    ? communityPosts.find((c) => c.id === postParam)
+    : null;
 
-  if (targetProduct) {
-    const pIcon = normalizeImageUrl(targetProduct.icon) || `${SITE_URL}/demon-mascot.png`;
-    const pShot = normalizeImageUrl(targetProduct.screenshot);
-    const pGallery = Array.isArray(targetProduct.gallery)
-      ? targetProduct.gallery.map(normalizeImageUrl).filter(Boolean)
-      : [];
-    const pFeedbacks = feedbacks.filter((f) => f.product_id === targetProduct.id || f.product_id === targetProduct.slug);
-    const uniqueImgs = Array.from(new Set([pShot, ...pGallery, pIcon].filter(Boolean)));
+  // 1. Specific Product Page (/?product=...)
+  if (productParam) {
+    if (targetProduct) {
+      const pIcon = normalizeImageUrl(targetProduct.icon) || `${SITE_URL}/demon-mascot.png`;
+      const pShot = normalizeImageUrl(targetProduct.screenshot);
+      const pGallery = Array.isArray(targetProduct.gallery)
+        ? targetProduct.gallery.map(normalizeImageUrl).filter(Boolean)
+        : [];
+      const pFeedbacks = feedbacks.filter((f) => f.product_id === targetProduct.id || (targetProduct.slug && f.product_id === targetProduct.slug));
+      const uniqueImgs = Array.from(new Set([pShot, ...pGallery, pIcon].filter(Boolean)));
+      const authorBuilder = findBuilderByAuthorId(targetProduct.author_id);
 
-    pageTitle = `${targetProduct.title} — ${targetProduct.tagline || '사이드 프로젝트 앱 테스트'} | demonst`;
-    pageDesc = `${targetProduct.title}: ${targetProduct.tagline || ''} (${targetProduct.category || '웹 서비스'}). 메이커 ${targetProduct.author || '인디 메이커'} 제작. demonst에서 실시간 앱 테스트, 스크린샷, 리뷰(${pFeedbacks.length}건) 및 피드백을 확인하세요.`;
-    canonicalUrl = `${SITE_URL}/?product=${encodeURIComponent(targetProduct.id)}`;
-    ogImage = pShot || pGallery[0] || pIcon;
-    ogType = 'article';
+      pageTitle = `${targetProduct.title} | demonst`;
+      pageDesc = clampDesc(
+        `${targetProduct.title}${targetProduct.tagline ? ` — ${targetProduct.tagline}` : ''} (${targetProduct.category || '웹 서비스'}). ${stripMd(targetProduct.description || '').slice(0, 120)}`
+      );
+      canonicalUrl = `${SITE_URL}/?product=${encodeURIComponent(targetProduct.id)}`;
+      ogImage = pShot || pGallery[0] || pIcon;
+      ogImageAlt = `${targetProduct.title} — ${targetProduct.tagline || 'demonst 사이드 프로젝트'}`;
+      ogType = 'article';
+      publishedTime = targetProduct.created_at || '';
+      modifiedTime = targetProduct.bumped_at || targetProduct.updated_at || targetProduct.created_at || '';
 
-    structuredDataList.push({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: targetProduct.title,
-      description: targetProduct.tagline || targetProduct.description?.slice(0, 300),
-      url: canonicalUrl,
-      sameAs: targetProduct.url || undefined,
-      applicationCategory: targetProduct.category || 'WebApplication',
-      operatingSystem: 'Web, iOS, Android',
-      image: uniqueImgs,
-      author: {
-        '@type': 'Person',
-        name: targetProduct.author || '인디 메이커',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'KRW',
-      },
-      interactionStatistic: [
+      const ratedFeedbacks = pFeedbacks.filter((fb) => typeof fb.rating === 'number' && fb.rating >= 1 && fb.rating <= 5);
+      const avgRating = ratedFeedbacks.length > 0
+        ? Math.round((ratedFeedbacks.reduce((s, fb) => s + fb.rating, 0) / ratedFeedbacks.length) * 10) / 10
+        : null;
+
+      structuredDataList.push(
         {
-          '@type': 'InteractionCounter',
-          interactionType: 'https://schema.org/LikeAction',
-          userInteractionCount: targetProduct.upvotes || 0,
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'demonst', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: targetProduct.category || '사이드 프로젝트', item: `${SITE_URL}/?q=${encodeURIComponent(targetProduct.category || '사이드프로젝트')}` },
+            { '@type': 'ListItem', position: 3, name: targetProduct.title, item: canonicalUrl },
+          ],
         },
         {
-          '@type': 'InteractionCounter',
-          interactionType: 'https://schema.org/ViewAction',
-          userInteractionCount: targetProduct.views || 0,
-        },
-      ],
-      review: pFeedbacks.map((fb) => ({
-        '@type': 'Review',
-        author: { '@type': 'Person', name: fb.author || '테스터' },
-        reviewRating: { '@type': 'Rating', ratingValue: fb.rating || 5, bestRating: 5 },
-        reviewBody: fb.content,
-      })),
-    });
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: targetProduct.title,
+          headline: targetProduct.tagline || targetProduct.title,
+          description: clampDesc(targetProduct.tagline || targetProduct.description || targetProduct.title, 280),
+          url: canonicalUrl,
+          sameAs: normalizeExternalUrl(targetProduct.url) || undefined,
+          applicationCategory: targetProduct.category || 'WebApplication',
+          operatingSystem: 'Web, iOS, Android',
+          ...(publishedTime ? { datePublished: publishedTime } : {}),
+          ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+          image: uniqueImgs.map((imgUrl, idx) => ({
+            '@type': 'ImageObject',
+            contentUrl: imgUrl,
+            url: imgUrl,
+            name: `${targetProduct.title} 이미지 #${idx + 1}`,
+            caption: `${targetProduct.title} — ${targetProduct.tagline || 'demonst 사이드 프로젝트'}`,
+          })),
+          author: {
+            '@type': 'Person',
+            name: authorBuilder?.name || targetProduct.author || '인디 메이커',
+            url: authorBuilder ? builderProfileUrl(authorBuilder.id) : undefined,
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'KRW',
+          },
+          ...(avgRating !== null
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: avgRating,
+                  ratingCount: ratedFeedbacks.length,
+                  bestRating: 5,
+                  worstRating: 1,
+                },
+              }
+            : {}),
+          interactionStatistic: [
+            {
+              '@type': 'InteractionCounter',
+              interactionType: 'https://schema.org/LikeAction',
+              userInteractionCount: targetProduct.upvotes || 0,
+            },
+            {
+              '@type': 'InteractionCounter',
+              interactionType: 'https://schema.org/ViewAction',
+              userInteractionCount: targetProduct.views || 0,
+            },
+          ],
+          ...(pFeedbacks.length > 0
+            ? {
+                review: pFeedbacks.slice(0, 20).map((fb) => ({
+                  '@type': 'Review',
+                  author: { '@type': 'Person', name: fb.author || '테스터' },
+                  reviewRating: { '@type': 'Rating', ratingValue: fb.rating || 5, bestRating: 5 },
+                  reviewBody: fb.content,
+                })),
+              }
+            : {}),
+        }
+      );
 
-    const galleryHtml = uniqueImgs
-      .map(
-        (imgUrl, i) => `
-        <figure>
-          <img src="${esc(imgUrl)}" alt="${esc(targetProduct.title)} 화면 스크린샷 및 미리보기 #${i + 1}" title="${esc(targetProduct.title)} - ${esc(targetProduct.tagline)}" loading="eager" />
-          <figcaption>${esc(targetProduct.title)} 실제 서비스 이미지 #${i + 1}</figcaption>
-        </figure>`
-      )
-      .join('');
+      const galleryHtml = uniqueImgs
+        .map(
+          (imgUrl, i) => `
+          <figure>
+            <img src="${esc(imgUrl)}" alt="${esc(targetProduct.title)} 화면 스크린샷 및 미리보기 #${i + 1}" title="${esc(targetProduct.title)} - ${esc(targetProduct.tagline)}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} />
+            <figcaption>${esc(targetProduct.title)} 실제 서비스 이미지 #${i + 1}</figcaption>
+          </figure>`
+        )
+        .join('');
 
-    const fbHtml = pFeedbacks
-      .map((fb) => {
-        const fbImg = normalizeImageUrl(fb.screenshot);
-        return `
-          <article>
-            <h4>${esc(fb.author)} (평점 ${fb.rating || 5}/5 · ${esc(fb.device_info || 'Web')})</h4>
-            <p>${esc(fb.content)}</p>
-            ${fbImg ? `<figure><img src="${esc(fbImg)}" alt="${esc(targetProduct.title)} 테스터 ${esc(fb.author)} 리뷰 스크린샷" loading="eager" /></figure>` : ''}
-          </article>`;
-      })
-      .join('');
+      const fbHtml = pFeedbacks
+        .map((fb) => {
+          const fbImg = normalizeImageUrl(fb.screenshot);
+          return `
+            <article>
+              <h4>${esc(fb.author)} (평점 ${fb.rating || 5}/5 · ${esc(fb.device_info || 'Web')})</h4>
+              <p>${esc(fb.content)}</p>
+              ${fbImg ? `<figure><img src="${esc(fbImg)}" alt="${esc(targetProduct.title)} 테스터 ${esc(fb.author)} 리뷰 스크린샷" loading="eager" /></figure>` : ''}
+            </article>`;
+        })
+        .join('');
 
-    mainHtml = `
-      <article itemscope itemtype="https://schema.org/SoftwareApplication">
-        <header>
-          <img src="${esc(pIcon)}" alt="${esc(targetProduct.title)} 앱 로고 아이콘" width="80" height="80" />
-          <h1 itemprop="name">${esc(targetProduct.title)}</h1>
-          <p itemprop="description">${esc(targetProduct.tagline)}</p>
-          <p>카테고리: ${esc(targetProduct.category || '생산성')} | 메이커: ${esc(targetProduct.author || '인디 메이커')} | 업보트: ${targetProduct.upvotes || 0} | 조회수: ${targetProduct.views || 0}</p>
-          ${targetProduct.url ? `<p><a href="${esc(targetProduct.url)}" rel="noopener noreferrer">공식 웹사이트 방문하기 (${esc(targetProduct.url)})</a></p>` : ''}
-        </header>
-        <section>
-          <h2>서비스 스크린샷 및 갤러리 이미지</h2>
-          ${galleryHtml}
-        </section>
-        <section>
-          <h2>상세 소개 및 테스트 가이드</h2>
-          <div><p>${mdToHtml(targetProduct.description || targetProduct.instructions || '')}</p></div>
-        </section>
-        <section>
-          <h2>테스터 피드백 및 리뷰 (${pFeedbacks.length}건)</h2>
-          ${fbHtml || '<p>아직 등록된 피드백이 없습니다. 첫 번째 테스터가 되어주세요!</p>'}
-        </section>
-      </article>
-    `;
+      mainHtml = `
+        <article itemscope itemtype="https://schema.org/SoftwareApplication">
+          <header>
+            <img src="${esc(pIcon)}" alt="${esc(targetProduct.title)} 앱 로고 아이콘" width="80" height="80" />
+            <h1 itemprop="name">${esc(targetProduct.title)}</h1>
+            <p itemprop="description">${esc(targetProduct.tagline)}</p>
+            <p>카테고리: ${esc(targetProduct.category || '생산성')} | 메이커: ${
+              authorBuilder
+                ? `<a href="${esc(builderProfileUrl(authorBuilder.id))}">${esc(authorBuilder.name)}</a>`
+                : esc(targetProduct.author || '인디 메이커')
+            } | 업보트: ${targetProduct.upvotes || 0} | 조회수: ${targetProduct.views || 0}</p>
+            ${normalizeExternalUrl(targetProduct.url) ? `<p><a href="${esc(normalizeExternalUrl(targetProduct.url))}" rel="noopener noreferrer">공식 웹사이트 방문하기 (${esc(targetProduct.url)})</a></p>` : ''}
+          </header>
+          <section>
+            <h2>서비스 스크린샷 및 갤러리 이미지</h2>
+            ${galleryHtml}
+          </section>
+          <section>
+            <h2>상세 소개 및 테스트 가이드</h2>
+            <div><p>${mdToHtml(targetProduct.description || targetProduct.instructions || '')}</p></div>
+          </section>
+          <section>
+            <h2>테스터 피드백 및 리뷰 (${pFeedbacks.length}건)</h2>
+            ${fbHtml || '<p>아직 등록된 피드백이 없습니다. 첫 번째 테스터가 되어주세요!</p>'}
+          </section>
+        </article>
+      `;
+    } else {
+      statusCode = 404;
+      robotsDirective = 'noindex, nofollow';
+      pageTitle = '프로젝트를 찾을 수 없습니다 | demonst';
+      pageDesc = '요청하신 프로젝트가 존재하지 않거나 삭제되었습니다.';
+      canonicalUrl = `${SITE_URL}/`;
+      mainHtml = `<section><h1>404 — 프로젝트를 찾을 수 없습니다</h1><p>요청하신 프로젝트가 존재하지 않거나 삭제되었습니다.</p><p><a href="${SITE_URL}/">demonst 홈으로 돌아가기</a></p></section>`;
+    }
   } else if (builderParam) {
-    // 2. Specific Builder Page (/?builder=...)
-    const targetBuilder = builders.find((b) => b.id === builderParam);
+    // 2. Specific Builder Profile Page (/builders/:id, /profile/:id, /?builder=:id)
     if (targetBuilder) {
       const bAvatar = normalizeImageUrl(targetBuilder.avatar) || `${SITE_URL}/demon-mascot.png`;
-      const bProducts = products.filter((p) => p.author_id === targetBuilder.id || p.author === targetBuilder.name);
+      const bEmailNorm = targetBuilder.email ? String(targetBuilder.email).trim().toLowerCase() : '';
+      const matchesBuilder = (authorId) => {
+        if (!authorId) return false;
+        const aNorm = String(authorId).trim().toLowerCase();
+        return authorId === targetBuilder.id || (Boolean(bEmailNorm) && aNorm === bEmailNorm);
+      };
 
-      pageTitle = `${targetBuilder.name} (${targetBuilder.role || '인디 메이커'}) 빌더 프로필 | demonst`;
-      pageDesc = `${targetBuilder.name}: ${targetBuilder.bio || 'demonst에서 활동 중인 인디 메이커입니다.'} 제작 중인 프로젝트와 활동 내역을 확인하고 1:1 DM으로 소통해보세요.`;
-      canonicalUrl = `${SITE_URL}/?builder=${encodeURIComponent(targetBuilder.id)}`;
+      const bProducts = products.filter((p) => matchesBuilder(p.author_id));
+      const bPosts = communityPosts.filter((c) => matchesBuilder(c.author_id));
+      const likedIds = new Set(
+        productUpvotes
+          .filter((u) => u.user_id && matchesBuilder(u.user_id))
+          .map((u) => u.product_id)
+      );
+      const bLikedProducts = products.filter((p) => likedIds.has(p.id) || (p.slug && likedIds.has(p.slug)));
+      const socialLinks = [
+        normalizeExternalUrl(targetBuilder.website),
+        normalizeExternalUrl(targetBuilder.github),
+        normalizeExternalUrl(targetBuilder.twitter),
+        normalizeExternalUrl(targetBuilder.youtube),
+        normalizeExternalUrl(targetBuilder.instagram),
+        normalizeExternalUrl(targetBuilder.threads),
+        normalizeExternalUrl(targetBuilder.linkedin),
+      ].filter(Boolean);
+
+      const projectTitlesSnippet = bProducts.slice(0, 2).map((p) => p.title).join(', ');
+      pageTitle = `${targetBuilder.name}'s profile (${targetBuilder.role || '인디 메이커'}) | demonst`;
+      pageDesc = clampDesc(
+        `${targetBuilder.name} (${targetBuilder.role || '인디 메이커'}) — ${targetBuilder.bio || 'demonst 인디 메이커입니다.'}${projectTitlesSnippet ? ` 대표 프로젝트: ${projectTitlesSnippet}.` : ''} 프로젝트 ${bProducts.length}개 · 팔로워 ${targetBuilder.followers_count || 0}명.`
+      );
+      canonicalUrl = builderProfileUrl(targetBuilder.id);
       ogImage = bAvatar;
+      ogImageAlt = `${targetBuilder.name} 빌더 프로필 사진`;
       ogType = 'profile';
+      modifiedTime = targetBuilder.updated_at || '';
 
-      structuredDataList.push({
-        '@context': 'https://schema.org',
-        '@type': 'ProfilePage',
-        mainEntity: {
-          '@type': 'Person',
-          name: targetBuilder.name,
-          jobTitle: targetBuilder.role || '인디 메이커',
-          description: targetBuilder.bio || '',
-          image: bAvatar,
-          url: canonicalUrl,
-          sameAs: [targetBuilder.website, targetBuilder.github, targetBuilder.twitter].filter(Boolean),
+      structuredDataList.push(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'demonst', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: '빌더', item: `${SITE_URL}/?tab=builders` },
+            { '@type': 'ListItem', position: 3, name: targetBuilder.name, item: canonicalUrl },
+          ],
         },
-      });
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+          isPartOf: { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: 'demonst' },
+          mainEntity: {
+            '@type': 'Person',
+            name: targetBuilder.name,
+            jobTitle: targetBuilder.role || '인디 메이커',
+            description: targetBuilder.bio || '',
+            image: bAvatar,
+            url: canonicalUrl,
+            ...(Array.isArray(targetBuilder.tags) && targetBuilder.tags.length > 0 ? { knowsAbout: targetBuilder.tags } : {}),
+            ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
+            interactionStatistic: {
+              '@type': 'InteractionCounter',
+              interactionType: 'https://schema.org/FollowAction',
+              userInteractionCount: targetBuilder.followers_count || 0,
+            },
+          },
+        }
+      );
 
       mainHtml = `
         <article itemscope itemtype="https://schema.org/Person">
@@ -241,21 +445,127 @@ export default async function handler(req, res) {
             <img src="${esc(bAvatar)}" alt="${esc(targetBuilder.name)} 빌더 프로필 사진" width="120" height="120" />
             <figcaption>${esc(targetBuilder.name)} (${esc(targetBuilder.role || '인디 메이커')})</figcaption>
           </figure>
-          <h1 itemprop="name">${esc(targetBuilder.name)}</h1>
+          <h1 itemprop="name">${esc(targetBuilder.name)}'s profile</h1>
           <p itemprop="jobTitle">${esc(targetBuilder.role || '인디 메이커')}</p>
-          <p itemprop="description">${esc(targetBuilder.bio || '')}</p>
-          ${Array.isArray(targetBuilder.tags) ? `<p>전문 태그: ${targetBuilder.tags.map(esc).join(', ')}</p>` : ''}
+          <p itemprop="description">${esc(targetBuilder.bio || 'demonst에서 새로운 서비스를 만들고 있는 빌더입니다.')}</p>
+          <p>팔로워 ${targetBuilder.followers_count || 0}명 · 팔로잉 ${targetBuilder.following_count || 0}명</p>
+          ${Array.isArray(targetBuilder.tags) && targetBuilder.tags.length > 0 ? `<p>관심 태그: ${targetBuilder.tags.map(esc).join(', ')}</p>` : ''}
+          ${socialLinks.length > 0 ? `<p>소셜 링크: ${socialLinks.map((u) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(u)}</a>`).join(' · ')}</p>` : ''}
           <section>
-            <h2>${esc(targetBuilder.name)} 님이 만든 사이드 프로젝트 (${bProducts.length}개)</h2>
+            <h2>My Projects (${bProducts.length})</h2>
             <ul>
-              ${bProducts.map((p) => `<li><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}">${esc(p.title)} - ${esc(p.tagline)}</a></li>`).join('')}
+              ${bProducts.map((p) => `<li><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a> — ${esc(p.tagline || '')}</li>`).join('') || '<li>아직 등록한 프로젝트가 없습니다.</li>'}
             </ul>
+          </section>
+          ${
+            bLikedProducts.length > 0
+              ? `<section><h2>Liked (${bLikedProducts.length})</h2><ul>${bLikedProducts.map((p) => `<li><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a></li>`).join('')}</ul></section>`
+              : ''
+          }
+          ${
+            bPosts.length > 0
+              ? `<section><h2>Community (${bPosts.length})</h2><ul>${bPosts.map((c) => `<li><a href="${SITE_URL}/?post=${encodeURIComponent(c.id)}">${esc(c.title)}</a></li>`).join('')}</ul></section>`
+              : ''
+          }
+        </article>
+      `;
+    } else {
+      statusCode = 404;
+      robotsDirective = 'noindex, nofollow';
+      pageTitle = '빌더를 찾을 수 없습니다 | demonst';
+      pageDesc = '요청하신 빌더 프로필이 존재하지 않거나 삭제되었습니다.';
+      canonicalUrl = `${SITE_URL}/?tab=builders`;
+      mainHtml = `<section><h1>404 — 빌더를 찾을 수 없습니다</h1><p>요청하신 빌더 프로필이 존재하지 않습니다.</p><p><a href="${SITE_URL}/?tab=builders">빌더 목록으로 이동하기</a></p></section>`;
+    }
+  } else if (postParam) {
+    // 3. Specific Community Post Page (/?post=...)
+    if (targetPost) {
+      const postComments = communityComments.filter((cc) => cc.post_id === targetPost.id);
+      const authorBuilder = findBuilderByAuthorId(targetPost.author_id);
+      const pAvatar = normalizeImageUrl(targetPost.avatar) || `${SITE_URL}/demon-mascot.png`;
+      const summary = clampDesc(targetPost.content || '', 155);
+
+      pageTitle = `${targetPost.title} | 커뮤니티 | demonst`;
+      pageDesc = summary || `${targetPost.author || '인디 메이커'}님의 demonst 커뮤니티 게시글입니다.`;
+      canonicalUrl = `${SITE_URL}/?post=${encodeURIComponent(targetPost.id)}`;
+      ogImage = pAvatar;
+      ogImageAlt = `${targetPost.title} 작성자 프로필 이미지`;
+      ogType = 'article';
+      publishedTime = targetPost.created_at || '';
+      modifiedTime = targetPost.updated_at || targetPost.created_at || '';
+
+      structuredDataList.push(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'demonst', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: '커뮤니티', item: `${SITE_URL}/?tab=community` },
+            { '@type': 'ListItem', position: 3, name: targetPost.title, item: canonicalUrl },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'DiscussionForumPosting',
+          headline: targetPost.title,
+          articleBody: targetPost.content || '',
+          url: canonicalUrl,
+          datePublished: targetPost.created_at || undefined,
+          author: {
+            '@type': 'Person',
+            name: authorBuilder?.name || targetPost.author || '인디 메이커',
+            url: authorBuilder ? builderProfileUrl(authorBuilder.id) : undefined,
+          },
+          interactionStatistic: {
+            '@type': 'InteractionCounter',
+            interactionType: 'https://schema.org/LikeAction',
+            userInteractionCount: targetPost.likes || 0,
+          },
+          ...(postComments.length > 0
+            ? {
+                comment: postComments.map((cc) => ({
+                  '@type': 'Comment',
+                  text: cc.content,
+                  dateCreated: cc.created_at || undefined,
+                  author: { '@type': 'Person', name: cc.author || '인디 메이커' },
+                })),
+              }
+            : {}),
+        }
+      );
+
+      mainHtml = `
+        <article itemscope itemtype="https://schema.org/DiscussionForumPosting">
+          <header>
+            <p>[${esc(targetPost.tag || '커뮤니티')}]</p>
+            <h1 itemprop="headline">${esc(targetPost.title)}</h1>
+            <p>작성자: ${
+              authorBuilder
+                ? `<a href="${esc(builderProfileUrl(authorBuilder.id))}">${esc(authorBuilder.name)}</a>`
+                : esc(targetPost.author || '인디 메이커')
+            } · 추천 ${targetPost.likes || 0} · 댓글 ${postComments.length}</p>
+          </header>
+          <div itemprop="articleBody"><p>${mdToHtml(targetPost.content || '')}</p></div>
+          <section>
+            <h2>댓글 (${postComments.length})</h2>
+            ${
+              postComments.length > 0
+                ? postComments.map((cc) => `<article><h4>${esc(cc.author || '인디 메이커')}</h4><p>${esc(cc.content)}</p></article>`).join('')
+                : '<p>아직 댓글이 없습니다.</p>'
+            }
           </section>
         </article>
       `;
+    } else {
+      statusCode = 404;
+      robotsDirective = 'noindex, nofollow';
+      pageTitle = '게시글을 찾을 수 없습니다 | demonst';
+      pageDesc = '요청하신 커뮤니티 게시글이 존재하지 않거나 삭제되었습니다.';
+      canonicalUrl = `${SITE_URL}/?tab=community`;
+      mainHtml = `<section><h1>404 — 게시글을 찾을 수 없습니다</h1><p>요청하신 게시글이 존재하지 않거나 삭제되었습니다.</p><p><a href="${SITE_URL}/?tab=community">커뮤니티로 돌아가기</a></p></section>`;
     }
   } else if (qParam) {
-    // 3. SEO Topic Search Landing Page (/?q=...)
+    // 4. Internal Search Results Page (/?q=...) — Google recommends noindex, follow on internal search pages
     const ql = qParam.toLowerCase();
     const matched = products.filter(
       (p) =>
@@ -265,11 +575,12 @@ export default async function handler(req, res) {
         (p.description || '').toLowerCase().includes(ql) ||
         (Array.isArray(p.tags) && p.tags.some((t) => String(t).toLowerCase().includes(ql)))
     );
-    const displayList = matched.length > 0 ? matched : products;
+    const displayList = matched.length > 0 ? matched : products.slice(0, 12);
 
-    pageTitle = `"${qParam}" 관련 사이드 프로젝트 · 앱 테스트 · 인디 메이커 | demonst`;
-    pageDesc = `demonst에서 "${qParam}" 키워드와 관련된 최신 사이드 프로젝트, 베타 앱 테스트, 인디 메이커 런치패드 서비스를 무료로 탐색하고 피드백을 주고받으세요.`;
-    canonicalUrl = `${SITE_URL}/?q=${encodeURIComponent(qParam)}`;
+    robotsDirective = 'noindex, follow';
+    pageTitle = `"${qParam}" 검색 결과 | demonst`;
+    pageDesc = `demonst에서 "${qParam}" 키워드와 관련된 사이드 프로젝트를 탐색하세요.`;
+    canonicalUrl = `${SITE_URL}/`;
 
     mainHtml = `
       <section>
@@ -291,7 +602,7 @@ export default async function handler(req, res) {
     `;
   }
 
-  // Default / Full Site Directory HTML (always includes ALL live products, images, builders, community posts & topics!)
+  // Default / Full Site Directory HTML (includes ALL live products, images, builders, community posts & topics)
   const allProductsHtml = products
     .map((p) => {
       const pIcon = normalizeImageUrl(p.icon) || `${SITE_URL}/demon-mascot.png`;
@@ -306,26 +617,21 @@ export default async function handler(req, res) {
         });
       });
 
-      const pFeedbacks = feedbacks.filter((f) => f.product_id === p.id || f.product_id === p.slug);
-      pFeedbacks.forEach((fb) => {
-        const fbImg = normalizeImageUrl(fb.screenshot);
-        if (fbImg) {
-          allImageObjects.push({
-            url: fbImg,
-            name: `${p.title} 테스터 ${fb.author} 리뷰 스크린샷`,
-            caption: fb.content?.slice(0, 120) || p.title,
-          });
-        }
-      });
+      const pFeedbacks = feedbacks.filter((f) => f.product_id === p.id || (p.slug && f.product_id === p.slug));
+      const authorBuilder = findBuilderByAuthorId(p.author_id);
 
       return `
         <article itemscope itemtype="https://schema.org/SoftwareApplication">
           <h3><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}" itemprop="url"><span itemprop="name">${esc(p.title)}</span></a></h3>
-          <p itemprop="description">${esc(p.tagline)} — 카테고리: ${esc(p.category || '생산성')} · 메이커: ${esc(p.author || '인디 메이커')} · 업보트: ${p.upvotes || 0} · 피드백: ${pFeedbacks.length}건</p>
+          <p itemprop="description">${esc(p.tagline)} — 카테고리: ${esc(p.category || '생산성')} · 메이커: ${
+            authorBuilder
+              ? `<a href="${esc(builderProfileUrl(authorBuilder.id))}">${esc(authorBuilder.name)}</a>`
+              : esc(p.author || '인디 메이커')
+          } · 업보트: ${p.upvotes || 0} · 피드백: ${pFeedbacks.length}건</p>
           <div>
-            ${imgs.map((imgUrl, i) => `<img src="${esc(imgUrl)}" alt="${esc(p.title)} 스크린샷 ${i + 1} - ${esc(p.tagline)}" loading="eager" />`).join('')}
+            ${imgs.slice(0, 4).map((imgUrl, i) => `<img src="${esc(imgUrl)}" alt="${esc(p.title)} 스크린샷 ${i + 1} - ${esc(p.tagline)}" loading="lazy" />`).join('')}
           </div>
-          <p>${esc((p.description || p.instructions || '').slice(0, 450))}</p>
+          <p>${esc((p.description || p.instructions || '').slice(0, 350))}</p>
         </article>`;
     })
     .join('');
@@ -340,7 +646,7 @@ export default async function handler(req, res) {
       });
       return `
         <li>
-          <a href="${SITE_URL}/?builder=${encodeURIComponent(b.id)}">
+          <a href="${esc(builderProfileUrl(b.id))}">
             <img src="${esc(bAvatar)}" alt="${esc(b.name)} 인디 메이커 프로필" width="48" height="48" />
             <strong>${esc(b.name)}</strong> (${esc(b.role || '인디 메이커')}) — ${esc(b.bio || '')}
           </a>
@@ -352,16 +658,16 @@ export default async function handler(req, res) {
     .map(
       (c) => `
       <article>
-        <h3>[${esc(c.tag || '잡담')}] ${esc(c.title)}</h3>
+        <h3><a href="${SITE_URL}/?post=${encodeURIComponent(c.id)}">[${esc(c.tag || '잡담')}] ${esc(c.title)}</a></h3>
         <p>작성자: ${esc(c.author || '메이커')} · 추천 ${c.likes || 0}</p>
-        <p>${esc(c.content || '')}</p>
+        <p>${esc((c.content || '').slice(0, 300))}</p>
       </article>`
     )
     .join('');
 
   // Tab-specific titles
   if (!mainHtml && tabParam) {
-    canonicalUrl = `${SITE_URL}/?tab=${encodeURIComponent(tabParam)}`;
+    canonicalUrl = tabParam === 'test' ? `${SITE_URL}/` : `${SITE_URL}/?tab=${encodeURIComponent(tabParam)}`;
     if (tabParam === 'builders') {
       pageTitle = `인디 메이커 & 빌더 디렉토리 (${builders.length}명) | demonst`;
       pageDesc = `demonst에서 활동 중인 ${builders.length}명의 인디 메이커, 1인 개발자, 스타트업 빌더 프로필을 만나보고 1:1 DM으로 네트워킹하세요.`;
@@ -388,64 +694,70 @@ export default async function handler(req, res) {
     return true;
   });
 
-  // Always include WebSite + Organization + ImageGallery JSON-LD
-  structuredDataList.push(
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'demonst',
-      alternateName: ['데몬스트', 'demonst 런치패드', 'demonst 앱 테스트'],
-      url: SITE_URL,
-      description: pageDesc,
-      inLanguage: 'ko-KR',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${SITE_URL}/?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
+  if (statusCode === 200) {
+    structuredDataList.push(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'demonst',
+        alternateName: ['데몬스트', 'demonst 런치패드', 'demonst 앱 테스트'],
+        url: SITE_URL,
+        description: pageDesc,
+        inLanguage: 'ko-KR',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
       },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'demonst',
-      url: SITE_URL,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/demon-mascot.png`,
-        width: 512,
-        height: 512,
-      },
-      email: 'demonst1004@gmail.com',
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'demonst 실시간 등록 사이드 프로젝트 목록',
-      numberOfItems: products.length,
-      itemListElement: products.map((p, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        url: `${SITE_URL}/?product=${encodeURIComponent(p.id)}`,
-        name: p.title,
-        image: normalizeImageUrl(p.screenshot) || normalizeImageUrl(p.icon) || `${SITE_URL}/demon-mascot.png`,
-      })),
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'ImageGallery',
-      name: 'demonst 앱 스크린샷 및 인디 메이커 이미지 갤러리',
-      associatedMedia: dedupedImages.slice(0, 60).map((img) => ({
-        '@type': 'ImageObject',
-        contentUrl: img.url,
-        url: img.url,
-        name: img.name,
-        caption: img.caption,
-      })),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'demonst',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/demon-mascot.png`,
+          width: 512,
+          height: 512,
+        },
+        email: 'demonst1004@gmail.com',
+      }
+    );
+
+    if (!targetProduct && !targetBuilder && !targetPost) {
+      structuredDataList.push(
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'demonst 실시간 등록 사이드 프로젝트 목록',
+          numberOfItems: products.length,
+          itemListElement: products.map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: `${SITE_URL}/?product=${encodeURIComponent(p.id)}`,
+            name: p.title,
+            image: normalizeImageUrl(p.screenshot) || normalizeImageUrl(p.icon) || `${SITE_URL}/demon-mascot.png`,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ImageGallery',
+          name: 'demonst 앱 스크린샷 및 인디 메이커 이미지 갤러리',
+          associatedMedia: dedupedImages.slice(0, 60).map((img) => ({
+            '@type': 'ImageObject',
+            contentUrl: img.url,
+            url: img.url,
+            name: img.name,
+            caption: img.caption,
+          })),
+        }
+      );
     }
-  );
+  }
 
   const jsonLdScript = structuredDataList
-    .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
+    .map((obj) => `<script type="application/ld+json">${safeJsonLd(obj)}</script>`)
     .join('\n  ');
 
   const html = `<!doctype html>
@@ -455,8 +767,8 @@ export default async function handler(req, res) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(pageDesc)}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content="${esc(robotsDirective)}" />
+  <meta name="googlebot" content="${esc(robotsDirective)}" />
   <meta name="google-site-verification" content="iZ6VZNowD0Vd0tA5xgO_Djd5W5j0domZLYzSkZ4ZN84" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <link rel="alternate" type="application/rss+xml" title="demonst 최신 사이드 프로젝트 피드" href="${SITE_URL}/feed.xml" />
@@ -468,12 +780,20 @@ export default async function handler(req, res) {
   <meta property="og:description" content="${esc(pageDesc)}" />
   <meta property="og:url" content="${esc(canonicalUrl)}" />
   <meta property="og:image" content="${esc(ogImage)}" />
+  <meta property="og:image:alt" content="${esc(ogImageAlt)}" />
   <meta property="og:locale" content="ko_KR" />
+  ${publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}" />` : ''}
+  ${modifiedTime ? `<meta property="article:modified_time" content="${esc(modifiedTime)}" />` : ''}
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(pageTitle)}" />
   <meta name="twitter:description" content="${esc(pageDesc)}" />
   <meta name="twitter:image" content="${esc(ogImage)}" />
+  <meta name="twitter:image:alt" content="${esc(ogImageAlt)}" />
+
+  <link rel="icon" type="image/x-icon" href="${SITE_URL}/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${SITE_URL}/apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
 
   ${jsonLdScript}
 </head>
@@ -499,7 +819,20 @@ export default async function handler(req, res) {
   <main>
     ${mainHtml || `<h1>demonst — 인디 메이커 앱 테스트 &amp; 10초 런치패드</h1><p>${esc(pageDesc)}</p>`}
 
-    <section id="live-products">
+    ${
+      targetProduct || targetBuilder || targetPost
+        ? `<aside aria-label="demonst 다른 사이드 프로젝트">
+      <h2>🚀 demonst 등록 프로젝트 둘러보기 (${products.length}개)</h2>
+      <ul>
+        ${products
+          .filter((p) => !targetProduct || p.id !== targetProduct.id)
+          .slice(0, 20)
+          .map((p) => `<li><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a> — ${esc(p.tagline || p.category || '사이드 프로젝트')}</li>`)
+          .join('')}
+      </ul>
+    </aside>`
+        : statusCode === 200
+          ? `<section id="live-products">
       <h2>🔥 실시간 등록된 사이드 프로젝트 &amp; 베타 앱 (${products.length}개)</h2>
       ${allProductsHtml}
     </section>
@@ -515,12 +848,14 @@ export default async function handler(req, res) {
         : ''
     }
 
-    <section id="seo-topics">
-      <h2>🔍 인기 탐색 토픽</h2>
+    <section id="categories">
+      <h2>카테고리별 프로젝트 탐색</h2>
       <p>
-        ${CORE_TOPICS.map((kw) => `<a href="${SITE_URL}/?q=${encodeURIComponent(kw)}">#${esc(kw)}</a>`).join(' · ')}
+        ${SITE_CATEGORIES.map((cat) => `<a href="${SITE_URL}/?q=${encodeURIComponent(cat)}">${esc(cat)}</a>`).join(' · ')}
       </p>
-    </section>
+    </section>`
+          : ''
+    }
   </main>
 
   <footer>
@@ -530,7 +865,7 @@ export default async function handler(req, res) {
 </html>`;
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-  return res.status(200).send(html);
+  res.setHeader('X-Robots-Tag', robotsDirective);
+  res.setHeader('Cache-Control', statusCode === 404 ? 'no-store' : 'public, s-maxage=60, stale-while-revalidate=300');
+  return res.status(statusCode).send(html);
 }

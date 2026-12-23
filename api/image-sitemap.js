@@ -20,9 +20,21 @@ function escapeXml(unsafe) {
 
 function normalizeImageUrl(url) {
   if (!url || typeof url !== 'string') return '';
-  if (url.startsWith('data:') || url.startsWith('blob:')) return '';
-  if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  return `${siteBaseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+  let clean = url.trim().replace(/&amp;/g, '&');
+  if (clean.startsWith('data:') || clean.startsWith('blob:')) return '';
+  if (clean.startsWith('http://demonst.vercel.app')) {
+    clean = clean.replace('http://demonst.vercel.app', 'https://demonst.vercel.app');
+  }
+  if (clean.startsWith('http://') || clean.startsWith('https://')) {
+    try {
+      const u = new URL(clean);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
+    } catch {
+      return '';
+    }
+    return '';
+  }
+  return `${siteBaseUrl}${clean.startsWith('/') ? '' : '/'}${clean}`;
 }
 
 export default async function handler(req, res) {
@@ -33,12 +45,12 @@ export default async function handler(req, res) {
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
     const [pRes, bRes, fRes] = await Promise.all([
-      supabase.from('products').select('*'),
-      supabase.from('builders').select('*'),
-      supabase.from('feedbacks').select('*'),
+      supabase.from('products').select('*').limit(1000),
+      supabase.from('builders').select('id, name, role, bio, avatar').limit(1000),
+      supabase.from('feedbacks').select('id, product_id, author, content, screenshot').limit(1000),
     ]);
-    if (Array.isArray(pRes?.data)) products = pRes.data;
-    if (Array.isArray(bRes?.data)) builders = bRes.data;
+    if (Array.isArray(pRes?.data)) products = pRes.data.filter((p) => p && p.id && !p.is_deleted && !p.is_private);
+    if (Array.isArray(bRes?.data)) builders = bRes.data.filter((b) => b && b.id && b.name);
     if (Array.isArray(fRes?.data)) feedbacks = fRes.data;
   } catch (err) {
     console.warn('image-sitemap supabase fetch warning:', err?.message);
@@ -93,9 +105,8 @@ export default async function handler(req, res) {
       });
     }
 
-    // Include feedback screenshots attached to this product
     feedbacks
-      .filter((fb) => fb.product_id === p.id || fb.product_id === p.slug)
+      .filter((fb) => fb.product_id === p.id || (p.slug && fb.product_id === p.slug))
       .forEach((fb, idx) => {
         if (fb.screenshot) {
           addImg(fb.screenshot, `${p.title} 테스터 ${fb.author || '유저'} 리뷰 캡처 #${idx + 1}`, fb.content?.slice(0, 120) || p.title);
@@ -119,11 +130,11 @@ export default async function handler(req, res) {
     }
   });
 
-  // 모든 빌더 프로필 아바타 이미지
+  // 모든 빌더 프로필 아바타 이미지 (/builders/:id)
   builders.forEach((b) => {
     const avatarUrl = normalizeImageUrl(b.avatar);
     if (!avatarUrl) return;
-    const bUrl = `${siteBaseUrl}/?builder=${encodeURIComponent(b.id)}`;
+    const bUrl = `${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`;
     xml += `  <url>
     <loc>${escapeXml(bUrl)}</loc>
     <image:image>
@@ -140,6 +151,6 @@ export default async function handler(req, res) {
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'index, follow');
-  res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1200');
+  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
   res.status(200).send(xml);
 }

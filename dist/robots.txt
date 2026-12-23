@@ -1,14 +1,24 @@
-# demonst - Open Crawling Policy for All Search Engines & Image Bots
+# demonst - Dynamic SEO Crawling Policy
 User-agent: *
 Allow: /
 Allow: /api/sitemap
 Allow: /api/image-sitemap
 Allow: /api/feed
-Disallow: /api/sync
+Disallow: /api/
+Disallow: /admin
+Disallow: /auth
+Disallow: /login
 
 # Google Search, Mobile, Image & Video Bots
 User-agent: Googlebot
 Allow: /
+Allow: /api/sitemap
+Allow: /api/image-sitemap
+Allow: /api/feed
+Disallow: /api/
+Disallow: /admin
+Disallow: /auth
+Disallow: /login
 
 User-agent: Googlebot-Image
 Allow: /
@@ -44,10 +54,16 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-# Sitemaps (Pages + Dedicated Google Image Sitemap + RSS Feed)
+# Sitemaps & RSS Feed
 Sitemap: https://demonst.vercel.app/sitemap.xml
 Sitemap: https://demonst.vercel.app/image-sitemap.xml
 Sitemap: https://demonst.vercel.app/feed.xml
