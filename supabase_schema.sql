@@ -351,19 +351,22 @@ create table if not exists public.community_comments (
 alter table public.feedback_replies enable row level security;
 alter table public.community_comments enable row level security;
 
-drop policy if exists "Allow public read feedback_replies" on public.feedback_replies;
-drop policy if exists "Allow public insert feedback_replies" on public.feedback_replies;
-drop policy if exists "Allow public delete feedback_replies" on public.feedback_replies;
-create policy "Allow public read feedback_replies" on public.feedback_replies for select using (true);
-create policy "Allow public insert feedback_replies" on public.feedback_replies for insert with check (true);
-create policy "Allow public delete feedback_replies" on public.feedback_replies for delete using (true);
+do $$
+begin
+  drop policy if exists "Allow public read feedback_replies" on public.feedback_replies;
+  drop policy if exists "Allow public insert feedback_replies" on public.feedback_replies;
+  drop policy if exists "Allow public delete feedback_replies" on public.feedback_replies;
+  create policy "Allow public read feedback_replies" on public.feedback_replies for select using (true);
+  create policy "Allow public insert feedback_replies" on public.feedback_replies for insert with check (true);
+  create policy "Allow public delete feedback_replies" on public.feedback_replies for delete using (true);
 
-drop policy if exists "Allow public read community_comments" on public.community_comments;
-drop policy if exists "Allow public insert community_comments" on public.community_comments;
-drop policy if exists "Allow public delete community_comments" on public.community_comments;
-create policy "Allow public read community_comments" on public.community_comments for select using (true);
-create policy "Allow public insert community_comments" on public.community_comments for insert with check (true);
-create policy "Allow public delete community_comments" on public.community_comments for delete using (true);
+  drop policy if exists "Allow public read community_comments" on public.community_comments;
+  drop policy if exists "Allow public insert community_comments" on public.community_comments;
+  drop policy if exists "Allow public delete community_comments" on public.community_comments;
+  create policy "Allow public read community_comments" on public.community_comments for select using (true);
+  create policy "Allow public insert community_comments" on public.community_comments for insert with check (true);
+  create policy "Allow public delete community_comments" on public.community_comments for delete using (true);
+end $$;
 
 -- ========================================================
 -- 필수 권한 부여: anon 및 authenticated 역할에게 테이블 권한 부여
@@ -377,4 +380,44 @@ grant all on all routines in schema public to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant all on sequences to anon, authenticated;
 alter default privileges in schema public grant all on routines to anon, authenticated;
+
+-- ========================================================
+-- 8. 빌더 프로필 페이지 확장 마이그레이션 (팔로우 관계 & 추가 소셜 링크)
+-- ========================================================
+alter table public.builders add column if not exists youtube text;
+alter table public.builders add column if not exists instagram text;
+alter table public.builders add column if not exists threads text;
+alter table public.builders add column if not exists linkedin text;
+alter table public.builders add column if not exists created_at timestamp with time zone default timezone('utc'::text, now());
+
+create table if not exists public.builder_follows (
+  follower_id text not null,
+  following_id text not null,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  primary key (follower_id, following_id)
+);
+
+alter table public.builder_follows enable row level security;
+do $$
+begin
+  drop policy if exists "Allow public read builder_follows" on public.builder_follows;
+  drop policy if exists "Allow insert builder_follows" on public.builder_follows;
+  drop policy if exists "Allow delete builder_follows" on public.builder_follows;
+  create policy "Allow public read builder_follows" on public.builder_follows for select using (true);
+  create policy "Allow insert builder_follows" on public.builder_follows for insert with check (true);
+  create policy "Allow delete builder_follows" on public.builder_follows for delete using (true);
+end $$;
+
+grant all on public.builder_follows to anon, authenticated;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'builder_follows'
+  ) then
+    alter publication supabase_realtime add table public.builder_follows;
+  end if;
+end $$;
+
 

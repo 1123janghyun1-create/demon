@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { Product, Feedback, Builder, CommunityPost, DirectMessage, AppNotification } from '../types';
+import { loadBuilderExtendedSocials, saveBuilderExtendedSocials } from './builderUtils';
 
 // ==========================================
 // Helper functions for Multi-Browser API Sync
@@ -536,6 +537,8 @@ export async function fetchFeedbacksFromDB(): Promise<Record<string, Feedback[]>
             id: row.id,
             productId: row.product_id,
             author: row.author,
+            authorId: row.author_id || '',
+            authorEmail: row.author_email || '',
             avatar: row.avatar,
             rating: row.rating,
             content: row.content,
@@ -576,6 +579,7 @@ export async function insertFeedbackToDB(feedback: Feedback): Promise<boolean> {
         id: feedback.id,
         product_id: feedback.productId,
         author: feedback.author,
+        author_id: feedback.authorId || null,
         avatar: feedback.avatar,
         rating: feedback.rating,
         content: feedback.content,
@@ -609,8 +613,33 @@ export async function deleteFeedbackFromDB(feedbackId: string, productId?: strin
 }
 
 // ==========================================
-// 3. Builders (빌더 프로필)
+// 3. Builders (빌더 프로필) & Real Upvoters / Follows
 // ==========================================
+function mapBuilderRow(row: any): Builder {
+  const localExt = loadBuilderExtendedSocials(row.id);
+  return {
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    role: row.role || '인디 메이커',
+    bio: row.bio || '',
+    avatar: row.avatar || '/demon-mascot.png',
+    buildingApp: row.building_app || '',
+    tags: Array.isArray(row.tags) ? row.tags : ['개발자'],
+    followersCount: row.followers_count || 0,
+    followingCount: row.following_count || 0,
+    website: row.website || null,
+    github: row.github || null,
+    twitter: row.twitter || null,
+    youtube: row.youtube || localExt.youtube || null,
+    instagram: row.instagram || localExt.instagram || null,
+    threads: row.threads || localExt.threads || null,
+    linkedin: row.linkedin || localExt.linkedin || null,
+    joinedAt: row.created_at ? new Date(row.created_at).toLocaleDateString('ko-KR') : undefined,
+    online: true,
+  };
+}
+
 export async function fetchBuildersFromDB(): Promise<Builder[] | null> {
   let supaBuilders: Builder[] | null = null;
   let supaQuerySucceeded = false;
@@ -624,22 +653,7 @@ export async function fetchBuildersFromDB(): Promise<Builder[] | null> {
 
       if (!error && Array.isArray(data)) {
         supaQuerySucceeded = true;
-        supaBuilders = data.map((row: any) => ({
-          id: row.id,
-          name: row.name,
-          email: row.email,
-          role: row.role || '인디 메이커',
-          bio: row.bio || '',
-          avatar: row.avatar || '/demon-mascot.png',
-          buildingApp: row.building_app || '',
-          tags: row.tags || ['개발자'],
-          followersCount: row.followers_count || 0,
-          followingCount: row.following_count || 0,
-          website: row.website,
-          github: row.github,
-          twitter: row.twitter,
-          online: true,
-        }));
+        supaBuilders = data.map(mapBuilderRow);
       }
     } catch {}
   }
@@ -660,29 +674,231 @@ export async function fetchBuildersFromDB(): Promise<Builder[] | null> {
   return null;
 }
 
+export async function fetchBuilderByIdFromDB(builderId: string): Promise<Builder | null> {
+  const cleanId = (builderId || '').trim();
+  if (!cleanId) return null;
+
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('builders')
+        .select('*')
+        .eq('id', cleanId)
+        .limit(1);
+
+      if (!error && Array.isArray(data) && data.length > 0 && data[0]) {
+        return mapBuilderRow(data[0]);
+      }
+    } catch {}
+  }
+
+  const apiBuilders = await syncApiGet('builders');
+  if (Array.isArray(apiBuilders)) {
+    const found = apiBuilders.find((b: Builder) => b.id === cleanId);
+    if (found) return found;
+  }
+
+  return null;
+}
+
+export interface ProductUpvoterEntry {
+  builder: Builder;
+  createdAt?: string;
+}
+
+/**
+ * Fetches REAL builders who liked/upvoted the specified product IDs (id + slug).
+ * Matches strictly by builder.id or case-insensitive builder.email — zero fake supporters, zero raw emails leaked!
+ */
+export async function fetchProductUpvotersFromDB(
+  productIds: string[],
+  knownBuilders: Builder[] = []
+): Promise<ProductUpvoterEntry[]> {
+  const uniqueProductIds = Array.from(new Set(productIds.map((s) => (s || '').trim()).filter(Boolean)));
+  if (uniqueProductIds.length === 0 || !supabase) return [];
+
+  try {
+    const [upvotesRes, buildersRes] = await Promise.all([
+      supabase
+        .from('product_upvotes')
+        .select('user_id, product_id, created_at')
+        .in('product_id', uniqueProductIds)
+        .order('created_at', { ascending: false }),
+      supabase.from('builders').select('*').limit(500),
+    ]);
+
+    const upvoteRows = Array.isArray(upvotesRes?.data) ? upvotesRes.data : [];
+    if (upvoteRows.length === 0) return [];
+
+    // Combine latest DB builders + any knownBuilders in context for instant accuracy
+    const builderPool: Builder[] = [];
+    const poolIds = new Set<string>();
+    const addToPool = (b: Builder) => {
+      if (!b?.id || poolIds.has(b.id)) return;
+      poolIds.add(b.id);
+      builderPool.push(b);
+    };
+
+    if (Array.isArray(buildersRes?.data)) {
+      buildersRes.data.map(mapBuilderRow).forEach(addToPool);
+    }
+    knownBuilders.forEach(addToPool);
+
+    const byId = new Map<string, Builder>();
+    const byEmail = new Map<string, Builder>();
+    builderPool.forEach((b) => {
+      byId.set(b.id, b);
+      if (b.email) {
+        byEmail.set(b.email.trim().toLowerCase(), b);
+      }
+    });
+
+    const seenBuilderIds = new Set<string>();
+    const entries: ProductUpvoterEntry[] = [];
+
+    for (const row of upvoteRows) {
+      const uid = String(row.user_id || '').trim();
+      if (!uid) continue;
+
+      const matched = byId.get(uid) || byEmail.get(uid.toLowerCase());
+      if (!matched || seenBuilderIds.has(matched.id)) continue;
+
+      seenBuilderIds.add(matched.id);
+      entries.push({
+        // Strip email before passing into public UI state
+        builder: {
+          ...matched,
+          email: undefined,
+        },
+        createdAt: row.created_at,
+      });
+    }
+
+    return entries;
+  } catch (err) {
+    console.warn('fetchProductUpvotersFromDB warning:', err);
+    return [];
+  }
+}
+
+/**
+ * Fetches all product IDs liked/upvoted by a specific builder (strictly matched by id or email).
+ */
+export async function fetchBuilderLikedProductIdsFromDB(builder: {
+  id: string;
+  email?: string;
+}): Promise<string[] | null> {
+  const keys = Array.from(
+    new Set(
+      [
+        builder.id?.trim(),
+        builder.email?.trim().toLowerCase(),
+        builder.email?.trim(),
+      ].filter(Boolean) as string[]
+    )
+  );
+  if (keys.length === 0) return [];
+  return fetchUserUpvotesFromDB(keys);
+}
+
+/**
+ * Fetches IDs of builders followed by `builderId` from `builder_follows` table.
+ * Returns null if the `builder_follows` table has not been created in Supabase yet.
+ */
+export async function fetchBuilderFollowsFromDB(builderId: string): Promise<string[] | null> {
+  if (!supabase || !builderId) return null;
+  try {
+    const { data, error } = await supabase
+      .from('builder_follows')
+      .select('following_id')
+      .eq('follower_id', builderId);
+
+    if (error) {
+      return null;
+    }
+    if (Array.isArray(data)) {
+      return Array.from(new Set(data.map((row: any) => row.following_id).filter(Boolean)));
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export async function fetchBuilderFollowersCountFromDB(builderId: string): Promise<number | null> {
+  if (!supabase || !builderId) return null;
+  try {
+    const { count, error } = await supabase
+      .from('builder_follows')
+      .select('*', { count: 'exact', head: true })
+      .eq('following_id', builderId);
+
+    if (error || typeof count !== 'number') return null;
+    return count;
+  } catch {
+    return null;
+  }
+}
+
+export async function toggleBuilderFollowInDB(
+  followerId: string,
+  followingId: string,
+  wantFollow: boolean
+): Promise<boolean> {
+  if (!supabase || !followerId || !followingId || followerId === followingId) return false;
+  try {
+    if (wantFollow) {
+      const { error } = await supabase
+        .from('builder_follows')
+        .upsert([{ follower_id: followerId, following_id: followingId }]);
+      return !error;
+    } else {
+      const { error } = await supabase
+        .from('builder_follows')
+        .delete()
+        .eq('follower_id', followerId)
+        .eq('following_id', followingId);
+      return !error;
+    }
+  } catch {
+    return false;
+  }
+}
+
 export async function upsertBuilderToDB(builder: Builder): Promise<boolean> {
+  // Always save extended social links locally so they survive before optional DB migration
+  if (builder.id && (builder.youtube || builder.instagram || builder.threads || builder.linkedin)) {
+    saveBuilderExtendedSocials(builder.id, {
+      youtube: builder.youtube || undefined,
+      instagram: builder.instagram || undefined,
+      threads: builder.threads || undefined,
+      linkedin: builder.linkedin || undefined,
+    });
+  }
+
   syncApiPost('builders', 'upsert', builder);
 
   if (!supabase) return true;
   try {
-    const { error } = await supabase.from('builders').upsert([
-      {
-        id: builder.id,
-        name: builder.name,
-        email: builder.email,
-        role: builder.role,
-        bio: builder.bio,
-        avatar: builder.avatar,
-        building_app: builder.buildingApp,
-        tags: builder.tags,
-        followers_count: builder.followersCount || 0,
-        following_count: builder.followingCount || 0,
-        website: builder.website,
-        github: builder.github,
-        twitter: builder.twitter,
-        updated_at: new Date().toISOString(),
-      },
-    ]);
+    const basePayload = {
+      id: builder.id,
+      name: builder.name,
+      email: builder.email,
+      role: builder.role,
+      bio: builder.bio,
+      avatar: builder.avatar,
+      building_app: builder.buildingApp,
+      tags: builder.tags,
+      followers_count: builder.followersCount || 0,
+      following_count: builder.followingCount || 0,
+      website: builder.website || null,
+      github: builder.github || null,
+      twitter: builder.twitter || null,
+      updated_at: new Date().toISOString(),
+    };
+
+    // Only write base columns that are guaranteed to exist on current live schema.
+    const { error } = await supabase.from('builders').upsert([basePayload]);
     return !error;
   } catch {
     return true;
@@ -717,6 +933,8 @@ export async function fetchCommunityPostsFromDB(): Promise<CommunityPost[] | nul
           return {
             id: row.id,
             author: row.author,
+            authorId: row.author_id || '',
+            authorEmail: row.author_email || '',
             avatar: row.avatar,
             tag: row.tag as any,
             title: row.title,
@@ -755,6 +973,7 @@ export async function insertCommunityPostToDB(post: CommunityPost): Promise<bool
       {
         id: post.id,
         author: post.author,
+        author_id: post.authorId || null,
         avatar: post.avatar,
         tag: post.tag,
         title: post.title,

@@ -29,6 +29,10 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
   const [website, setWebsite] = useState(user.website || '');
   const [github, setGithub] = useState(user.github || '');
   const [twitter, setTwitter] = useState(user.twitter || '');
+  const [youtube, setYoutube] = useState(user.youtube || '');
+  const [instagram, setInstagram] = useState(user.instagram || '');
+  const [threads, setThreads] = useState(user.threads || '');
+  const [linkedin, setLinkedin] = useState(user.linkedin || '');
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -47,6 +51,10 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
       setWebsite(user.website || '');
       setGithub(user.github || '');
       setTwitter(user.twitter || '');
+      setYoutube(user.youtube || '');
+      setInstagram(user.instagram || '');
+      setThreads(user.threads || '');
+      setLinkedin(user.linkedin || '');
     }
   }, [isOpen, user]);
 
@@ -116,6 +124,10 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
       website: website.trim(),
       github: github.trim(),
       twitter: twitter.trim(),
+      youtube: youtube.trim(),
+      instagram: instagram.trim(),
+      threads: threads.trim(),
+      linkedin: linkedin.trim(),
     });
 
     setIsSaving(false);
@@ -365,6 +377,54 @@ export const ProfileEditModal: React.FC<ProfileEditModalProps> = ({ isOpen, onCl
                 placeholder="https://x.com/..."
                 value={twitter}
                 onChange={(e) => setTwitter(e.target.value)}
+                className="w-full rounded-btn border border-border bg-surface-2 px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-fg mb-1">YouTube URL (선택)</label>
+              <input
+                type="url"
+                placeholder="https://youtube.com/@..."
+                value={youtube}
+                onChange={(e) => setYoutube(e.target.value)}
+                className="w-full rounded-btn border border-border bg-surface-2 px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-fg mb-1">Instagram URL (선택)</label>
+              <input
+                type="url"
+                placeholder="https://instagram.com/..."
+                value={instagram}
+                onChange={(e) => setInstagram(e.target.value)}
+                className="w-full rounded-btn border border-border bg-surface-2 px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-bold text-fg mb-1">Threads URL (선택)</label>
+              <input
+                type="url"
+                placeholder="https://threads.net/@..."
+                value={threads}
+                onChange={(e) => setThreads(e.target.value)}
+                className="w-full rounded-btn border border-border bg-surface-2 px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-fg mb-1">LinkedIn URL (선택)</label>
+              <input
+                type="url"
+                placeholder="https://linkedin.com/in/..."
+                value={linkedin}
+                onChange={(e) => setLinkedin(e.target.value)}
                 className="w-full rounded-btn border border-border bg-surface-2 px-3 py-2 text-xs text-fg focus:border-accent focus:outline-none"
               />
             </div>

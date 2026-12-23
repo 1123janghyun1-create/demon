@@ -1,11 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageSquare, Share2, Send, Tag, Sparkles, LogIn, Trash2, ChevronUp, CornerDownRight } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { CommunityPost } from '../types';
+import { resolveBuilder } from '../lib/builderUtils';
 
 export const Community: React.FC = () => {
   const {
     communityPosts,
+    builders,
+    navigateToBuilder,
+    selectedCommunityPostId,
+    setSelectedCommunityPostId,
     addCommunityPost,
     deleteCommunityPost,
     toggleCommunityPostUpvote,
@@ -24,10 +29,20 @@ export const Community: React.FC = () => {
   const [content, setContent] = useState('');
   const [tag, setTag] = useState<'런치' | '질문' | '팁' | '잡담'>('런치');
   const [showEditor, setShowEditor] = useState(false);
-  const [expandedPostId, setExpandedPostId] = useState<string | null>(null);
+  const [expandedPostId, setExpandedPostId] = useState<string | null>(selectedCommunityPostId);
   const [commentTextMap, setCommentTextMap] = useState<Record<string, string>>({});
   const [replyTarget, setReplyTarget] = useState<{ postId: string; parentId: string; replyToAuthor: string } | null>(null);
   const [replyText, setReplyText] = useState('');
+
+  useEffect(() => {
+    if (selectedCommunityPostId) {
+      setExpandedPostId(selectedCommunityPostId);
+      setTimeout(() => {
+        const el = document.getElementById(`community-post-${selectedCommunityPostId}`);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    }
+  }, [selectedCommunityPostId]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,9 +70,10 @@ export const Community: React.FC = () => {
     return 0;
   });
 
-  const handleShare = (postTitle: string) => {
+  const handleShare = (postId: string) => {
+    const permalink = `${window.location.origin}/?post=${encodeURIComponent(postId)}`;
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(permalink);
       showToast('🔗 게시글 링크가 클립보드에 복사되었습니다.');
     }
   };
@@ -200,19 +216,53 @@ export const Community: React.FC = () => {
             </button>
           </div>
         ) : (
-          sortedPosts.map((post) => (
+          sortedPosts.map((post) => {
+          const postAuthorBuilder = resolveBuilder(builders, {
+            id: post.authorId,
+            email: post.authorEmail,
+          });
+          const isHighlighted = selectedCommunityPostId === post.id;
+          return (
           <div
             key={post.id}
-            className="rounded-card border border-border bg-surface p-5 shadow-card transition-colors hover:border-border-strong"
+            id={`community-post-${post.id}`}
+            className={`rounded-card border bg-surface p-5 shadow-card transition-colors ${
+              isHighlighted
+                ? 'border-accent ring-1 ring-accent/30'
+                : 'border-border hover:border-border-strong'
+            }`}
           >
             {/* Author info */}
             <div className="flex items-center gap-2 mb-2">
-              <img
-                src={post.avatar}
-                alt={post.author}
-                className="size-7 rounded-full object-cover"
-              />
-              <span className="text-xs font-bold text-fg">{post.author}</span>
+              {postAuthorBuilder ? (
+                <a
+                  href={`/builders/${encodeURIComponent(postAuthorBuilder.id)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToBuilder(postAuthorBuilder.id);
+                  }}
+                  className="flex items-center gap-2 group"
+                  title={`${postAuthorBuilder.name} 프로필 보기`}
+                >
+                  <img
+                    src={postAuthorBuilder.avatar || post.avatar || '/demon-mascot.png'}
+                    alt={post.author}
+                    className="size-7 rounded-full object-cover ring-1 ring-border group-hover:ring-accent transition-all"
+                  />
+                  <span className="text-xs font-bold text-fg group-hover:text-accent transition-colors">
+                    {post.author}
+                  </span>
+                </a>
+              ) : (
+                <>
+                  <img
+                    src={post.avatar || '/demon-mascot.png'}
+                    alt={post.author}
+                    className="size-7 rounded-full object-cover"
+                  />
+                  <span className="text-xs font-bold text-fg">{post.author}</span>
+                </>
+              )}
               <span className="text-[11px] text-fg-muted">· {post.timeAgo}</span>
               <div className="ml-auto flex items-center gap-1.5">
                 <span className="rounded-pill bg-brand-subtle px-2 py-0.5 text-[10px] font-bold text-accent">
@@ -287,7 +337,20 @@ export const Community: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => setExpandedPostId(expandedPostId === post.id ? null : post.id)}
+                onClick={() => {
+                  const next = expandedPostId === post.id ? null : post.id;
+                  setExpandedPostId(next);
+                  setSelectedCommunityPostId(next);
+                  try {
+                    const url = new URL(window.location.origin + '/');
+                    if (next) {
+                      url.searchParams.set('post', next);
+                    } else {
+                      url.searchParams.set('tab', 'community');
+                    }
+                    window.history.replaceState(null, '', url.pathname + url.search);
+                  } catch {}
+                }}
                 className={`inline-flex items-center gap-1.5 font-medium transition-colors cursor-pointer rounded-pill px-2.5 py-1 text-xs border ${
                   expandedPostId === post.id
                     ? 'border-accent/40 bg-accent/10 text-accent font-bold'
@@ -301,7 +364,7 @@ export const Community: React.FC = () => {
 
               <button
                 type="button"
-                onClick={() => handleShare(post.title)}
+                onClick={() => handleShare(post.id)}
                 className="ml-auto inline-flex items-center gap-1.5 font-medium hover:text-fg transition-colors"
               >
                 <Share2 className="size-3.5" />
@@ -327,18 +390,53 @@ export const Community: React.FC = () => {
                       topLevelComments.map((c) => {
                         const childReplies = getReplies(c.id);
                         const isReplyingHere = replyTarget?.postId === post.id && replyTarget?.parentId === c.id;
+                        const commentAuthorBuilder = resolveBuilder(builders, {
+                          id: c.authorId,
+                          email: c.authorEmail,
+                        });
                         return (
                           <div key={c.id} className="space-y-1.5">
                             {/* Parent Comment */}
                             <div className="flex items-start gap-2.5 p-2.5 rounded-lg bg-surface-2 text-xs">
-                              <img
-                                src={c.avatar || '/demon-mascot.png'}
-                                alt={c.author}
-                                className="w-5 h-5 rounded-full object-cover shrink-0 mt-0.5 border border-border"
-                              />
+                              {commentAuthorBuilder ? (
+                                <a
+                                  href={`/builders/${encodeURIComponent(commentAuthorBuilder.id)}`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    navigateToBuilder(commentAuthorBuilder.id);
+                                  }}
+                                  className="shrink-0 mt-0.5"
+                                  title={`${commentAuthorBuilder.name} 프로필 보기`}
+                                >
+                                  <img
+                                    src={commentAuthorBuilder.avatar || c.avatar || '/demon-mascot.png'}
+                                    alt={c.author}
+                                    className="w-5 h-5 rounded-full object-cover border border-border hover:ring-2 hover:ring-accent transition-all"
+                                  />
+                                </a>
+                              ) : (
+                                <img
+                                  src={c.avatar || '/demon-mascot.png'}
+                                  alt={c.author}
+                                  className="w-5 h-5 rounded-full object-cover shrink-0 mt-0.5 border border-border"
+                                />
+                              )}
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-bold text-fg">{c.author}</span>
+                                  {commentAuthorBuilder ? (
+                                    <a
+                                      href={`/builders/${encodeURIComponent(commentAuthorBuilder.id)}`}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        navigateToBuilder(commentAuthorBuilder.id);
+                                      }}
+                                      className="font-bold text-fg hover:text-accent transition-colors"
+                                    >
+                                      {c.author}
+                                    </a>
+                                  ) : (
+                                    <span className="font-bold text-fg">{c.author}</span>
+                                  )}
                                   <div className="flex items-center gap-2">
                                     <span className="text-[10px] text-fg-muted">{c.createdAt}</span>
                                     {user.isLoggedIn && (user.id === c.authorId || (user.email && user.email === c.authorEmail)) && (
@@ -378,17 +476,53 @@ export const Community: React.FC = () => {
                             {/* Nested Replies */}
                             {childReplies.length > 0 && (
                               <div className="ml-5 pl-3 border-l-2 border-accent/25 space-y-1.5">
-                                {childReplies.map((r) => (
+                                {childReplies.map((r) => {
+                                  const replyAuthorBuilder = resolveBuilder(builders, {
+                                    id: r.authorId,
+                                    email: r.authorEmail,
+                                  });
+                                  return (
                                   <div key={r.id} className="flex items-start gap-2 p-2 rounded-lg bg-surface-2/60 border border-border/60 text-xs">
                                     <CornerDownRight className="w-3 h-3 text-accent/70 shrink-0 mt-1" />
-                                    <img
-                                      src={r.avatar || '/demon-mascot.png'}
-                                      alt={r.author}
-                                      className="w-4 h-4 rounded-full object-cover shrink-0 mt-0.5 border border-border"
-                                    />
+                                    {replyAuthorBuilder ? (
+                                      <a
+                                        href={`/builders/${encodeURIComponent(replyAuthorBuilder.id)}`}
+                                        onClick={(e) => {
+                                          e.preventDefault();
+                                          navigateToBuilder(replyAuthorBuilder.id);
+                                        }}
+                                        className="shrink-0 mt-0.5"
+                                        title={`${replyAuthorBuilder.name} 프로필 보기`}
+                                      >
+                                        <img
+                                          src={replyAuthorBuilder.avatar || r.avatar || '/demon-mascot.png'}
+                                          alt={r.author}
+                                          className="w-4 h-4 rounded-full object-cover border border-border hover:ring-1 hover:ring-accent"
+                                        />
+                                      </a>
+                                    ) : (
+                                      <img
+                                        src={r.avatar || '/demon-mascot.png'}
+                                        alt={r.author}
+                                        className="w-4 h-4 rounded-full object-cover shrink-0 mt-0.5 border border-border"
+                                      />
+                                    )}
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center justify-between">
-                                        <span className="font-bold text-fg text-[11px]">{r.author}</span>
+                                        {replyAuthorBuilder ? (
+                                          <a
+                                            href={`/builders/${encodeURIComponent(replyAuthorBuilder.id)}`}
+                                            onClick={(e) => {
+                                              e.preventDefault();
+                                              navigateToBuilder(replyAuthorBuilder.id);
+                                            }}
+                                            className="font-bold text-fg text-[11px] hover:text-accent transition-colors"
+                                          >
+                                            {r.author}
+                                          </a>
+                                        ) : (
+                                          <span className="font-bold text-fg text-[11px]">{r.author}</span>
+                                        )}
                                         <div className="flex items-center gap-1.5">
                                           <span className="text-[10px] text-fg-muted">{r.createdAt}</span>
                                           {user.isLoggedIn && (user.id === r.authorId || (user.email && user.email === r.authorEmail)) && (
@@ -422,7 +556,8 @@ export const Community: React.FC = () => {
                                       </button>
                                     </div>
                                   </div>
-                                ))}
+                                  );
+                                })}
                               </div>
                             )}
 
@@ -502,7 +637,8 @@ export const Community: React.FC = () => {
               );
             })()}
           </div>
-        ))
+          );
+        })
         )}
       </div>
     </div>

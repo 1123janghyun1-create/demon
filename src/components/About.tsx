@@ -475,19 +475,16 @@ export const About: React.FC = () => {
         <div className="p-4 rounded-xl border border-border bg-surface/50 max-h-[380px] overflow-y-auto scrollbar-thin">
           <div className="flex flex-wrap gap-1.5">
             {displayedKeywords.map((kw) => (
-              <a
+              <button
                 key={kw}
-                href={`/?q=${encodeURIComponent(kw)}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleKeywordClick(kw);
-                }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-surface-2 hover:bg-accent/15 border border-border hover:border-accent/40 text-fg-secondary hover:text-accent font-medium transition-all group"
+                type="button"
+                onClick={() => handleKeywordClick(kw)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-full bg-surface-2 hover:bg-accent/15 border border-border hover:border-accent/40 text-fg-secondary hover:text-accent font-medium transition-all group cursor-pointer"
                 title={`'${kw}' 관련 사이드 프로젝트 및 메이커 검색`}
               >
                 <span className="text-fg-muted group-hover:text-accent/70 text-[10px]">#</span>
                 <span>{kw}</span>
-              </a>
+              </button>
             ))}
             {displayedKeywords.length === 0 && (
               <div className="w-full text-center py-6 text-xs text-fg-muted">

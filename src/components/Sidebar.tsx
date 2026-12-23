@@ -13,6 +13,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
   const {
     currentTab,
     setCurrentTab,
+    selectedBuilderId,
+    navigateToBuilder,
     darkMode,
     toggleDarkMode,
     user,
@@ -117,7 +119,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             {/* Navigation links (Googlebot Crawlable Anchor Elements) */}
             <nav className="flex flex-col gap-1" aria-label="주 메뉴">
               {navItems.map((item) => {
-                const isActive = currentTab === item.tab;
+                const isActive = !selectedBuilderId && currentTab === item.tab;
                 const href = item.tab === 'test' ? '/' : `/?tab=${item.tab}`;
                 return (
                   <a
@@ -149,22 +151,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             {user.isLoggedIn ? (
               <div className="flex flex-col gap-2 p-2.5 rounded-btn bg-surface-2 border border-border">
                 <div className="flex items-center justify-between">
-                  <div
-                    onClick={() => setIsProfileEditOpen(true)}
+                  <a
+                    href={user.id ? `/builders/${encodeURIComponent(user.id)}` : '/?tab=builders'}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (user.id) {
+                        navigateToBuilder(user.id);
+                      } else {
+                        setIsProfileEditOpen(true);
+                      }
+                      if (onCloseMobile) onCloseMobile();
+                    }}
                     className="flex items-center gap-2 min-w-0 cursor-pointer group"
-                    title="클릭하여 프로필 & 사진 수정"
+                    title="내 빌더 프로필 보기"
                   >
                     <div className="relative">
-                      <img src={user.avatar} alt="user" className="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-border group-hover:ring-accent transition-all" />
-                      <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white">
-                        <Edit3 className="w-3 h-3" />
-                      </div>
+                      <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-border group-hover:ring-accent transition-all" />
                     </div>
                     <div className="flex flex-col min-w-0">
                       <span className="text-xs font-bold text-fg truncate group-hover:text-accent transition-colors">{user.name}</span>
                       <span className="text-[10px] text-accent font-medium truncate">{user.role || '인디 메이커'}</span>
                     </div>
-                  </div>
+                  </a>
                   <button
                     onClick={logout}
                     title="로그아웃"

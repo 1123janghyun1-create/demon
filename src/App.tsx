@@ -8,6 +8,7 @@ import { Leaderboard } from './components/Leaderboard';
 import { SubmitApp } from './components/SubmitApp';
 import { Community } from './components/Community';
 import { About } from './components/About';
+import { BuilderProfile } from './components/BuilderProfile';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { DirectMessageModal } from './components/DirectMessageModal';
 import { DmInboxModal } from './components/DmInboxModal';
@@ -23,6 +24,7 @@ export const AppContent: React.FC = () => {
     setCurrentTab,
     selectedProduct,
     setSelectedProduct,
+    selectedBuilderId,
     activeDmBuilder,
     setActiveDmBuilder,
     isDmInboxOpen,
@@ -51,12 +53,18 @@ export const AppContent: React.FC = () => {
 
         {/* Dynamic Page Body */}
         <main className="flex-1 px-4 py-6 sm:px-6 sm:py-8">
-          {currentTab === 'test' && <AppList />}
-          {currentTab === 'builders' && <Builders />}
-          {currentTab === 'leaderboard' && <Leaderboard />}
-          {currentTab === 'submit' && <SubmitApp />}
-          {currentTab === 'community' && <Community />}
-          {currentTab === 'about' && <About />}
+          {selectedBuilderId ? (
+            <BuilderProfile builderId={selectedBuilderId} />
+          ) : (
+            <>
+              {currentTab === 'test' && <AppList />}
+              {currentTab === 'builders' && <Builders />}
+              {currentTab === 'leaderboard' && <Leaderboard />}
+              {currentTab === 'submit' && <SubmitApp />}
+              {currentTab === 'community' && <Community />}
+              {currentTab === 'about' && <About />}
+            </>
+          )}
         </main>
 
         {/* Minimal Footer */}

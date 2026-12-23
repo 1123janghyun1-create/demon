@@ -3,10 +3,13 @@ import { MessageSquare, ExternalLink, Sparkles, PlusCircle, Eye, ChevronUp, Rock
 import { useApp } from '../AppContext';
 import { Product } from '../types';
 import { ProductLogo } from './ProductLogo';
+import { resolveBuilder } from '../lib/builderUtils';
 
 export const AppList: React.FC = () => {
   const {
     products,
+    builders,
+    navigateToBuilder,
     setSelectedProduct,
     searchQuery,
     setCurrentTab,
@@ -122,6 +125,10 @@ export const AppList: React.FC = () => {
             const remainingMins = Math.floor((remainingMs % (60 * 1000)) / (60 * 1000));
 
             const isBumpedRecently = Boolean(product.bumpedAt && product.bumpedAt !== product.createdAtRaw);
+            const authorBuilder = resolveBuilder(builders, {
+              id: product.authorId,
+              email: product.authorEmail,
+            });
 
             return (
               <div
@@ -191,6 +198,34 @@ export const AppList: React.FC = () => {
                     <p className="mt-1 text-xs sm:text-sm text-fg-muted line-clamp-2 sm:truncate leading-snug">
                       {product.tagline}
                     </p>
+                    {product.author && (
+                      <div className="mt-1 flex items-center gap-1.5 text-[11px] text-fg-muted">
+                        {authorBuilder ? (
+                          <a
+                            href={`/builders/${encodeURIComponent(authorBuilder.id)}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              navigateToBuilder(authorBuilder.id);
+                            }}
+                            className="inline-flex items-center gap-1.5 hover:text-accent font-medium transition-colors"
+                            title={`${authorBuilder.name} 프로필 보기`}
+                          >
+                            <img
+                              src={authorBuilder.avatar || '/demon-mascot.png'}
+                              alt={authorBuilder.name}
+                              className="size-4 rounded-full object-cover border border-border"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                              }}
+                            />
+                            <span className="truncate max-w-[140px]">{authorBuilder.name}</span>
+                          </a>
+                        ) : (
+                          <span className="truncate max-w-[140px]">{product.author}</span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 

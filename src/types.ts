@@ -75,15 +75,6 @@ export interface ProductComment {
   userLiked?: boolean;
 }
 
-export interface ProductTimelineEvent {
-  id: string;
-  productId: string;
-  type: 'launch' | 'bump' | 'milestone' | 'update';
-  title: string;
-  description: string;
-  date: string;
-}
-
 export interface CommunityPost {
   id: string;
   author: string;
@@ -150,6 +141,10 @@ export interface UserProfile {
   website?: string;
   github?: string;
   twitter?: string;
+  youtube?: string;
+  instagram?: string;
+  threads?: string;
+  linkedin?: string;
   isLoggedIn: boolean;
 }
 
@@ -169,8 +164,21 @@ export interface Builder {
   website?: string | null;
   github?: string | null;
   twitter?: string | null;
+  youtube?: string | null;
+  instagram?: string | null;
+  threads?: string | null;
+  linkedin?: string | null;
   joinedAt?: string;
 }
+
+export type BuilderProfileTab =
+  | 'projects'
+  | 'collaborations'
+  | 'liked'
+  | 'badges'
+  | 'community'
+  | 'comments'
+  | 'following';
 
 export interface DirectMessage {
   id: string;

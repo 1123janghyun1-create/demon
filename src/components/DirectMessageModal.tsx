@@ -9,7 +9,7 @@ interface DirectMessageModalProps {
 }
 
 export const DirectMessageModal: React.FC<DirectMessageModalProps> = ({ builder, onClose }) => {
-  const { dmMessages, sendDirectMessage, user } = useApp();
+  const { dmMessages, sendDirectMessage, navigateToBuilder } = useApp();
   const [inputText, setInputText] = useState('');
   const messages = dmMessages[builder.id] || [];
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -57,27 +57,38 @@ export const DirectMessageModal: React.FC<DirectMessageModalProps> = ({ builder,
             >
               <X className="w-5 h-5" />
             </button>
-            <div className="relative shrink-0">
-              <img
-                src={builder.avatar}
-                alt={builder.name}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-1 ring-border"
-              />
-              {builder.online && (
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm font-bold text-fg truncate">{builder.name}</span>
-                <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-brand-subtle text-accent font-semibold shrink-0">
-                  {builder.role}
+            <a
+              href={`/builders/${encodeURIComponent(builder.id)}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onClose();
+                navigateToBuilder(builder.id);
+              }}
+              className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
+              title={`${builder.name} 프로필 보기`}
+            >
+              <div className="relative shrink-0">
+                <img
+                  src={builder.avatar}
+                  alt={builder.name}
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-1 ring-border group-hover:ring-accent transition-all"
+                />
+                {builder.online && (
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-sm font-bold text-fg group-hover:text-accent transition-colors truncate">{builder.name}</span>
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-pill bg-brand-subtle text-accent font-semibold shrink-0">
+                    {builder.role}
+                  </span>
+                </div>
+                <span className="text-[11px] text-fg-muted truncate block">
+                  {builder.buildingApp ? `🔨 ${builder.buildingApp} 빌딩 중` : '인디 메이커'}
                 </span>
               </div>
-              <span className="text-[11px] text-fg-muted truncate block">
-                {builder.buildingApp ? `🔨 ${builder.buildingApp} 빌딩 중` : '인디 메이커'}
-              </span>
-            </div>
+            </a>
           </div>
 
           <div className="flex items-center gap-2">

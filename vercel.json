@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build && node scripts/prepare-vercel-dist.js",
   "outputDirectory": "dist",
   "headers": [
     {
@@ -9,6 +9,41 @@
         {
           "key": "X-Robots-Tag",
           "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(admin|auth|login)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -40,19 +75,52 @@
       "destination": "/api/feed"
     },
     {
-      "source": "/((?!api/|assets/|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|json|xml|txt|woff2?|ttf|map)$).*)",
+      "source": "/builders/:builderId",
       "has": [
         {
           "type": "header",
           "key": "user-agent",
-          "value": "(?i).*(googlebot|google-inspectiontool|adsbot-google|mediapartners-google|bingbot|yeti|naverbot|daumoa|twitterbot|facebookexternalhit|kakaotalk-scrap|slackbot|discordbot|linkedinbot|applebot|duckduckbot|yandexbot|baiduspider|gptbot|perplexitybot).*"
+          "value": "(?i).*(googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|storebot-google|apis-google|bingbot|yeti|naverbot|daumoa|twitterbot|facebookexternalhit|kakaotalk-scrap|slackbot|discordbot|linkedinbot|applebot|duckduckbot|yandexbot|baiduspider|gptbot|oai-searchbot|claudebot|perplexitybot).*"
+        }
+      ],
+      "destination": "/api/seo-render?builder=:builderId"
+    },
+    {
+      "source": "/profile/:builderId",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|storebot-google|apis-google|bingbot|yeti|naverbot|daumoa|twitterbot|facebookexternalhit|kakaotalk-scrap|slackbot|discordbot|linkedinbot|applebot|duckduckbot|yandexbot|baiduspider|gptbot|oai-searchbot|claudebot|perplexitybot).*"
+        }
+      ],
+      "destination": "/api/seo-render?builder=:builderId"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|storebot-google|apis-google|bingbot|yeti|naverbot|daumoa|twitterbot|facebookexternalhit|kakaotalk-scrap|slackbot|discordbot|linkedinbot|applebot|duckduckbot|yandexbot|baiduspider|gptbot|oai-searchbot|claudebot|perplexitybot).*"
         }
       ],
       "destination": "/api/seo-render"
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|assets/|spa\\.html|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|json|xml|txt|woff2?|ttf|map)$).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|storebot-google|apis-google|bingbot|yeti|naverbot|daumoa|twitterbot|facebookexternalhit|kakaotalk-scrap|slackbot|discordbot|linkedinbot|applebot|duckduckbot|yandexbot|baiduspider|gptbot|oai-searchbot|claudebot|perplexitybot).*"
+        }
+      ],
+      "destination": "/api/seo-render"
+    },
+    {
+      "source": "/((?!api/|spa\\.html).*)",
+      "destination": "/spa.html"
     }
   ],
   "crons": [

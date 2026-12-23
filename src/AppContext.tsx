@@ -4,7 +4,7 @@ import initialBuilders from './data/builders_data.json';
 import initialFeedbacks from './data/feedbacks_data.json';
 import initialCommunity from './data/community_data.json';
 import initialQuotes from './data/quotes_data.json';
-import { Product, Feedback, FeedbackReply, CommunityPost, CommunityComment, LeaderboardUser, Quote, NavTab, FilterSort, UserProfile, Builder, DirectMessage, AppNotification } from './types';
+import { Product, Feedback, FeedbackReply, CommunityPost, CommunityComment, LeaderboardUser, Quote, NavTab, FilterSort, UserProfile, Builder, BuilderProfileTab, DirectMessage, AppNotification } from './types';
 import { supabase, isSupabaseConfigured, signOutUser } from './lib/supabase';
 import {
   fetchProductsFromDB,
@@ -23,6 +23,8 @@ import {
   deleteFeedbackFromDB,
   fetchBuildersFromDB,
   upsertBuilderToDB,
+  fetchBuilderFollowsFromDB,
+  toggleBuilderFollowInDB,
   fetchCommunityPostsFromDB,
   insertCommunityPostToDB,
   deleteCommunityPostFromDB,
@@ -37,11 +39,77 @@ import {
   deleteNotificationFromDB,
 } from './lib/database';
 import { pingSearchEngines } from './lib/seoPinger';
+import { getBuilderProfilePath, isValidBuilderProfileTab, resolveBuilder } from './lib/builderUtils';
+
+function parseLocationRoute() {
+  if (typeof window === 'undefined') {
+    return {
+      builderId: null as string | null,
+      builderTab: 'projects' as BuilderProfileTab,
+      navTab: 'test' as NavTab,
+      productId: null as string | null,
+      postId: null as string | null,
+      shouldNormalizeLegacyBuilder: false,
+    };
+  }
+  const path = window.location.pathname || '/';
+  const params = new URLSearchParams(window.location.search);
+  const bMatch = path.match(/^\/(?:builders|profile)\/([^/?#]+)/i);
+  const tabParam = params.get('tab');
+  const productParam = params.get('product');
+  const postParam = params.get('post');
+  const legacyBuilder = params.get('builder');
+
+  if (bMatch) {
+    return {
+      builderId: decodeURIComponent(bMatch[1]),
+      builderTab: isValidBuilderProfileTab(tabParam) ? tabParam : ('projects' as BuilderProfileTab),
+      navTab: 'builders' as NavTab,
+      productId: productParam,
+      postId: null,
+      shouldNormalizeLegacyBuilder: false,
+    };
+  }
+
+  if (legacyBuilder) {
+    return {
+      builderId: legacyBuilder,
+      builderTab: isValidBuilderProfileTab(tabParam) ? tabParam : ('projects' as BuilderProfileTab),
+      navTab: 'builders' as NavTab,
+      productId: productParam,
+      postId: null,
+      shouldNormalizeLegacyBuilder: true,
+    };
+  }
+
+  const validTabs: NavTab[] = ['test', 'builders', 'leaderboard', 'submit', 'community', 'about'];
+  const navTab: NavTab = postParam
+    ? 'community'
+    : tabParam && validTabs.includes(tabParam as NavTab)
+      ? (tabParam as NavTab)
+      : 'test';
+
+  return {
+    builderId: null,
+    builderTab: 'projects' as BuilderProfileTab,
+    navTab,
+    productId: productParam,
+    postId: postParam,
+    shouldNormalizeLegacyBuilder: false,
+  };
+}
 
 interface AppContextType {
   products: Product[];
   currentTab: NavTab;
   setCurrentTab: (tab: NavTab) => void;
+  selectedBuilderId: string | null;
+  activeBuilderTab: BuilderProfileTab;
+  setBuilderProfileTab: (tab: BuilderProfileTab) => void;
+  navigateToBuilder: (builderOrId: string | { id?: string; email?: string }, tab?: BuilderProfileTab) => void;
+  selectedCommunityPostId: string | null;
+  setSelectedCommunityPostId: (id: string | null) => void;
+  navigateToCommunityPost: (postId: string | null) => void;
   selectedProduct: Product | null;
   setSelectedProduct: (p: Product | null) => void;
   updateProduct: (updated: Product) => void;
@@ -81,6 +149,7 @@ interface AppContextType {
   builders: Builder[];
   refreshBuilders: () => Promise<void>;
   isRefreshingBuilders: boolean;
+  followingBuilderIds: string[];
   toggleFollowBuilder: (builderId: string) => void;
   activeDmBuilder: Builder | null;
   setActiveDmBuilder: (b: Builder | null) => void;
@@ -165,8 +234,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   });
 
-  const [currentTab, setCurrentTab] = useState<NavTab>('test');
+  const initialRoute = useMemo(() => parseLocationRoute(), []);
+  const [currentTab, setCurrentTab] = useState<NavTab>(initialRoute.navTab);
+  const [selectedBuilderId, setSelectedBuilderId] = useState<string | null>(initialRoute.builderId);
+  const [activeBuilderTab, setActiveBuilderTab] = useState<BuilderProfileTab>(initialRoute.builderTab);
+  const [selectedCommunityPostId, setSelectedCommunityPostId] = useState<string | null>(initialRoute.postId);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+  const [followingBuilderIds, setFollowingBuilderIds] = useState<string[]>(() => {
+    try {
+      const savedUser = localStorage.getItem('demon_user');
+      if (savedUser) {
+        const parsed = JSON.parse(savedUser);
+        if (parsed?.isLoggedIn && parsed.id) {
+          const saved = localStorage.getItem(`demon_follows_${parsed.id}`);
+          if (saved) return JSON.parse(saved);
+        }
+      }
+    } catch {}
+    return [];
+  });
 
   const [feedbacks, setFeedbacks] = useState<Record<string, Feedback[]>>(() => {
     try {
@@ -251,13 +338,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const dbBuilders = await fetchBuildersFromDB();
       if (dbBuilders && Array.isArray(dbBuilders)) {
+        let followedSet = new Set<string>(followingBuilderIds);
+        if (user.isLoggedIn && user.id) {
+          try {
+            const localSaved = localStorage.getItem(`demon_follows_${user.id}`);
+            if (localSaved) {
+              const parsed = JSON.parse(localSaved);
+              if (Array.isArray(parsed)) parsed.forEach((id: string) => followedSet.add(id));
+            }
+          } catch {}
+        }
         setBuilders((prevLocal) => {
           if (dbBuilders.length === 0) return prevLocal;
-          const localFollowMap = new Map(prevLocal.map((b) => [b.id, b.isFollowing]));
           const remoteIds = new Set(dbBuilders.map((b) => b.id));
           const merged = dbBuilders.map((b) => ({
             ...b,
-            isFollowing: localFollowMap.get(b.id) ?? false,
+            isFollowing: followedSet.has(b.id),
           }));
           const localOnly = prevLocal.filter((b) => !remoteIds.has(b.id));
           const fullList = [...merged, ...localOnly];
@@ -272,7 +368,44 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } finally {
       setIsRefreshingBuilders(false);
     }
-  }, []);
+  }, [user.isLoggedIn, user.id, followingBuilderIds]);
+
+  // Sync logged-in user's following list from builder_follows table (if created) or localStorage
+  useEffect(() => {
+    if (!user.isLoggedIn || !user.id) {
+      setFollowingBuilderIds([]);
+      setBuilders((prev) => prev.map((b) => ({ ...b, isFollowing: false })));
+      return;
+    }
+
+    let cancelled = false;
+    const storageKey = `demon_follows_${user.id}`;
+    try {
+      const cached = localStorage.getItem(storageKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed)) {
+          setFollowingBuilderIds(parsed);
+          const s = new Set(parsed);
+          setBuilders((prev) => prev.map((b) => ({ ...b, isFollowing: s.has(b.id) })));
+        }
+      }
+    } catch {}
+
+    fetchBuilderFollowsFromDB(user.id).then((remoteFollows) => {
+      if (cancelled || remoteFollows === null) return;
+      setFollowingBuilderIds(remoteFollows);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(remoteFollows));
+      } catch {}
+      const s = new Set(remoteFollows);
+      setBuilders((prev) => prev.map((b) => ({ ...b, isFollowing: s.has(b.id) })));
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user.isLoggedIn, user.id]);
 
   // Active DM Chat Modal
   const [activeDmBuilder, setActiveDmBuilder] = useState<Builder | null>(null);
@@ -527,54 +660,132 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterSort, setFilterSort] = useState<FilterSort>('newest');
 
-  // Googlebot & Deep-linking URL Sync (Search Params & Hash)
+  // Googlebot & Deep-linking URL Sync (Clean /builders/:id, /?post=:id, /?product=:id, /?tab=...)
   const handleSetCurrentTab = useCallback((tab: NavTab) => {
+    setSelectedBuilderId(null);
+    setSelectedCommunityPostId(null);
     setCurrentTab(tab);
     try {
-      const url = new URL(window.location.href);
-      if (tab === 'test') {
-        url.searchParams.delete('tab');
-      } else {
+      const url = new URL(window.location.origin + '/');
+      if (tab !== 'test') {
         url.searchParams.set('tab', tab);
       }
-      url.hash = '';
-      window.history.replaceState(null, '', url.pathname + url.search);
+      window.history.pushState(null, '', url.pathname + url.search);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch {}
   }, []);
 
+  const navigateToBuilder = useCallback(
+    (builderOrId: string | { id?: string; email?: string }, tab: BuilderProfileTab = 'projects') => {
+      let targetId = '';
+      if (typeof builderOrId === 'string') {
+        targetId = builderOrId.trim();
+      } else {
+        const resolved = resolveBuilder(builders, builderOrId);
+        targetId = resolved?.id || (builderOrId.id || '').trim();
+      }
+      if (!targetId) return;
+
+      setSelectedProduct(null);
+      setIsNotificationOpen(false);
+      setSelectedCommunityPostId(null);
+      setCurrentTab('builders');
+      setSelectedBuilderId(targetId);
+      setActiveBuilderTab(tab);
+
+      try {
+        const path = getBuilderProfilePath(targetId, tab);
+        window.history.pushState(null, '', path);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {}
+    },
+    [builders]
+  );
+
+  const setBuilderProfileTab = useCallback(
+    (tab: BuilderProfileTab) => {
+      setActiveBuilderTab(tab);
+      if (!selectedBuilderId) return;
+      try {
+        const path = getBuilderProfilePath(selectedBuilderId, tab);
+        window.history.replaceState(null, '', path);
+      } catch {}
+    },
+    [selectedBuilderId]
+  );
+
+  const navigateToCommunityPost = useCallback((postId: string | null) => {
+    setSelectedBuilderId(null);
+    setSelectedProduct(null);
+    setIsNotificationOpen(false);
+    setCurrentTab('community');
+    setSelectedCommunityPostId(postId);
+    try {
+      const url = new URL(window.location.origin + '/');
+      if (postId) {
+        url.searchParams.set('post', postId);
+      } else {
+        url.searchParams.set('tab', 'community');
+      }
+      window.history.pushState(null, '', url.pathname + url.search);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {}
+  }, []);
+
+  // Normalize legacy /?builder=:id -> /builders/:id on initial load
   useEffect(() => {
+    if (initialRoute.shouldNormalizeLegacyBuilder && initialRoute.builderId) {
+      try {
+        const path = getBuilderProfilePath(initialRoute.builderId, initialRoute.builderTab);
+        window.history.replaceState(null, '', path);
+      } catch {}
+    }
+  }, [initialRoute]);
+
+  // Listen to browser Back/Forward (popstate) and hash changes
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const route = parseLocationRoute();
+      setSelectedBuilderId(route.builderId);
+      setActiveBuilderTab(route.builderTab);
+      setCurrentTab(route.navTab);
+      setSelectedCommunityPostId(route.postId);
+      if (route.productId) {
+        const found = products.find((p) => p.id === route.productId || p.slug === route.productId);
+        setSelectedProduct(found || null);
+      } else {
+        setSelectedProduct(null);
+      }
+    };
+
     const handleHash = () => {
       const hash = window.location.hash.replace(/^#/, '');
       const validTabs: NavTab[] = ['test', 'builders', 'leaderboard', 'submit', 'community', 'about'];
       if (validTabs.includes(hash as NavTab)) {
+        setSelectedBuilderId(null);
         setCurrentTab(hash as NavTab);
       }
     };
 
-    handleHash();
+    window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', handleHash);
+    };
+  }, [products]);
 
   const [hasInitializedUrlProductRef, setHasInitializedUrlProductRef] = useState(false);
 
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const tabParam = params.get('tab');
-      if (tabParam && ['test', 'builders', 'leaderboard', 'submit', 'community', 'about'].includes(tabParam)) {
-        setCurrentTab(tabParam as NavTab);
-      }
       const prodParam = params.get('product');
       if (prodParam && products.length > 0) {
         const found = products.find((p) => p.id === prodParam || p.slug === prodParam);
         if (found) {
           setSelectedProduct(found);
         }
-      }
-      const builderParam = params.get('builder');
-      if (builderParam) {
-        setCurrentTab('builders');
       }
       setHasInitializedUrlProductRef(true);
     } catch {
@@ -587,12 +798,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!hasInitializedUrlProductRef) return;
     try {
       const url = new URL(window.location.href);
+      const hadProduct = url.searchParams.has('product');
       if (selectedProduct) {
         url.searchParams.set('product', selectedProduct.id);
-      } else {
+        window.history.replaceState(null, '', url.pathname + url.search);
+      } else if (hadProduct) {
         url.searchParams.delete('product');
+        window.history.replaceState(null, '', url.pathname + url.search);
       }
-      window.history.replaceState(null, '', url.toString());
     } catch {}
   }, [selectedProduct, hasInitializedUrlProductRef]);
 
@@ -1001,9 +1214,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           bio: currentUser.bio || updatedList[idx].bio || '새로운 가치를 코딩하는 메이커입니다.',
           buildingApp: currentUser.buildingApp || updatedList[idx].buildingApp || '',
           tags: currentUser.tags || updatedList[idx].tags || ['개발자'],
-          website: currentUser.website || updatedList[idx].website,
-          github: currentUser.github || updatedList[idx].github,
-          twitter: currentUser.twitter || updatedList[idx].twitter,
+          website: currentUser.website !== undefined ? currentUser.website : updatedList[idx].website,
+          github: currentUser.github !== undefined ? currentUser.github : updatedList[idx].github,
+          twitter: currentUser.twitter !== undefined ? currentUser.twitter : updatedList[idx].twitter,
+          youtube: currentUser.youtube !== undefined ? currentUser.youtube : updatedList[idx].youtube,
+          instagram: currentUser.instagram !== undefined ? currentUser.instagram : updatedList[idx].instagram,
+          threads: currentUser.threads !== undefined ? currentUser.threads : updatedList[idx].threads,
+          linkedin: currentUser.linkedin !== undefined ? currentUser.linkedin : updatedList[idx].linkedin,
           online: true,
         };
       } else {
@@ -1023,6 +1240,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           website: currentUser.website,
           github: currentUser.github,
           twitter: currentUser.twitter,
+          youtube: currentUser.youtube,
+          instagram: currentUser.instagram,
+          threads: currentUser.threads,
+          linkedin: currentUser.linkedin,
           joinedAt: '방금',
         };
         updatedList = [newBuilder, ...prev];
@@ -1341,7 +1562,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     pingSearchEngines().catch(() => {});
   };
 
-  // Follow / Unfollow builder
+  // Follow / Unfollow builder (persisted to builder_follows table when available + localStorage fallback)
   const toggleFollowBuilder = (builderId: string) => {
     requireAuth(() => {
       if (builderId === user.id) {
@@ -1349,18 +1570,39 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return;
       }
 
+      const isAlreadyFollowing = followingBuilderIds.includes(builderId) || Boolean(builders.find((b) => b.id === builderId)?.isFollowing);
+      const nextFollowing = !isAlreadyFollowing;
+      const nextFollowIds = nextFollowing
+        ? Array.from(new Set([...followingBuilderIds, builderId]))
+        : followingBuilderIds.filter((id) => id !== builderId);
+
+      setFollowingBuilderIds(nextFollowIds);
+      if (user.id) {
+        try {
+          localStorage.setItem(`demon_follows_${user.id}`, JSON.stringify(nextFollowIds));
+        } catch {}
+        toggleBuilderFollowInDB(user.id, builderId, nextFollowing).catch(() => {});
+      }
+
       setBuilders((prev) =>
         prev.map((b) => {
           if (b.id === builderId) {
-            const nextFollowing = !b.isFollowing;
             showToast(nextFollowing ? `✨ ${b.name} 님을 팔로우했습니다!` : `${b.name} 님을 언팔로우했습니다.`);
             const updated = {
               ...b,
               isFollowing: nextFollowing,
-              followersCount: nextFollowing ? b.followersCount + 1 : Math.max(0, b.followersCount - 1),
+              followersCount: nextFollowing ? (b.followersCount || 0) + 1 : Math.max(0, (b.followersCount || 0) - 1),
             };
             upsertBuilderToDB(updated).catch(() => {});
             return updated;
+          }
+          if (user.id && b.id === user.id) {
+            const updatedMe = {
+              ...b,
+              followingCount: nextFollowIds.length,
+            };
+            upsertBuilderToDB(updatedMe).catch(() => {});
+            return updatedMe;
           }
           return b;
         })
@@ -1945,7 +2187,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .catch((err: any) => console.warn('Supabase insertProduct error:', err));
 
     // 3. Search Engine & Googlebot Auto-Crawl Ping
-    pingSearchEngines().catch(() => {});
+    pingSearchEngines(created.id).catch(() => {});
 
     // 4. Live platform activity
     addNotification({
@@ -1991,7 +2233,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     updateProductInDB(updated).catch((err: any) => console.warn('Supabase updateProduct error:', err));
-    pingSearchEngines().catch(() => {});
+    pingSearchEngines(updated.id).catch(() => {});
     showToast('✨ 제품 정보가 성공적으로 수정되었습니다!');
   };
 
@@ -2052,7 +2294,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     bumpProductInDB(productId).catch((err: any) => console.warn('Supabase bumpProduct error:', err));
-    pingSearchEngines().catch(() => {});
+    pingSearchEngines(productId).catch(() => {});
     showToast(`🚀 '${targetProduct.title}'이(가) 목록 최상단으로 끌어올려졌습니다! (다음 끌어올리기는 3일 후에 가능합니다)`);
     return true;
   };
@@ -2454,6 +2696,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         products,
         currentTab,
         setCurrentTab: handleSetCurrentTab,
+        selectedBuilderId,
+        activeBuilderTab,
+        setBuilderProfileTab,
+        navigateToBuilder,
+        selectedCommunityPostId,
+        setSelectedCommunityPostId,
+        navigateToCommunityPost,
         selectedProduct,
         setSelectedProduct,
         updateProduct,
@@ -2493,6 +2742,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         builders,
         refreshBuilders,
         isRefreshingBuilders,
+        followingBuilderIds,
         toggleFollowBuilder,
         activeDmBuilder,
         setActiveDmBuilder,

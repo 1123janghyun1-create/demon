@@ -17,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     user,
     setIsLoginModalOpen,
     setIsProfileEditOpen,
+    navigateToBuilder,
     requireAuth,
     setIsDmInboxOpen,
     unreadDmCount,
@@ -121,26 +122,33 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
 
         {/* User Auth Button */}
         {user.isLoggedIn ? (
-          <button
-            type="button"
-            onClick={() => setIsProfileEditOpen(true)}
+          <a
+            href={user.id ? `/builders/${encodeURIComponent(user.id)}` : '/?tab=builders'}
+            onClick={(e) => {
+              e.preventDefault();
+              if (user.id) {
+                navigateToBuilder(user.id);
+              } else {
+                setIsProfileEditOpen(true);
+              }
+            }}
             className="group flex items-center gap-1.5 sm:gap-2 pl-1 rounded-full p-0.5 hover:ring-2 hover:ring-accent transition-all cursor-pointer shrink-0"
-            title={`${user.name} (클릭하여 프로필 & 사진 수정)`}
+            title={`${user.name} (내 빌더 프로필 보기)`}
           >
             <div className="relative size-7 sm:size-8">
               <img
                 src={user.avatar}
                 alt={user.name}
-                className="w-full h-full rounded-full object-cover ring-1 ring-border group-hover:opacity-80 transition-opacity"
+                className="w-full h-full rounded-full object-cover ring-1 ring-border group-hover:opacity-90 transition-opacity"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                }}
               />
-              <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white">
-                <Edit3 className="w-3 h-3" />
-              </div>
             </div>
             <span className="hidden sm:inline text-xs font-bold text-fg max-w-[90px] truncate group-hover:text-accent transition-colors">
               {user.name}
             </span>
-          </button>
+          </a>
         ) : (
           <button
             onClick={() => setIsLoginModalOpen(true)}

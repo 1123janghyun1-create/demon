@@ -9,6 +9,8 @@ export const Builders: React.FC = () => {
     refreshBuilders,
     isRefreshingBuilders,
     toggleFollowBuilder,
+    followingBuilderIds,
+    navigateToBuilder,
     setActiveDmBuilder,
     openDmWithBuilder,
     requireAuth,
@@ -185,7 +187,11 @@ export const Builders: React.FC = () => {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <a
-                        href={`/?builder=${builder.id}`}
+                        href={`/builders/${encodeURIComponent(builder.id)}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateToBuilder(builder.id);
+                        }}
                         className="relative shrink-0 block group"
                         title={`${builder.name} 프로필`}
                       >
@@ -193,6 +199,9 @@ export const Builders: React.FC = () => {
                           src={builder.avatar}
                           alt={`${builder.name} 빌더 프로필`}
                           loading="lazy"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                          }}
                           className="w-12 h-12 rounded-full object-cover ring-2 ring-border group-hover:ring-accent transition-all"
                         />
                         {builder.online && (
@@ -203,7 +212,11 @@ export const Builders: React.FC = () => {
                         <div className="flex items-center gap-1.5">
                           <h3 className="text-base font-bold text-fg tracking-tight truncate">
                             <a
-                              href={`/?builder=${builder.id}`}
+                              href={`/builders/${encodeURIComponent(builder.id)}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                navigateToBuilder(builder.id);
+                              }}
                               className="hover:text-accent transition-colors"
                               title={`${builder.name} 프로필 링크`}
                             >
@@ -273,12 +286,12 @@ export const Builders: React.FC = () => {
                         type="button"
                         onClick={() => toggleFollowBuilder(builder.id)}
                         className={`inline-flex items-center gap-1 rounded-pill px-3 py-1 text-xs font-bold transition-all shrink-0 ${
-                          builder.isFollowing
+                          builder.isFollowing || followingBuilderIds.includes(builder.id)
                             ? 'border border-border bg-surface text-fg-muted hover:border-rose-500 hover:text-rose-500'
                             : 'bg-accent text-white shadow-sm hover:bg-accent-hover'
                         }`}
                       >
-                        {builder.isFollowing ? (
+                        {builder.isFollowing || followingBuilderIds.includes(builder.id) ? (
                           <>
                             <UserCheck className="w-3.5 h-3.5" />
                             <span>팔로잉</span>

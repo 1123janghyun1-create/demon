@@ -26,22 +26,23 @@ import {
   Code,
   Sparkles,
   Heart,
-  Calendar,
   Layers,
   Flag,
 } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { ProductLogo } from './ProductLogo';
-import { Product, ProductComment, ProductTimelineEvent } from '../types';
+import { Product, ProductComment } from '../types';
 import { ImageUploader } from './ImageUploader';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { fetchProductUpvotersFromDB, ProductUpvoterEntry } from '../lib/database';
+import { resolveBuilder } from '../lib/builderUtils';
 
 interface ProductDetailModalProps {
   product: Product;
   onClose: () => void;
 }
 
-type TabType = 'overview' | 'feedback' | 'comments' | 'timeline' | 'insights' | 'collaborators';
+type TabType = 'overview' | 'feedback' | 'comments' | 'insights' | 'collaborators';
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product, onClose }) => {
   const {
@@ -63,7 +64,46 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
     showToast,
     builders,
     openDmWithBuilder,
+    navigateToBuilder,
   } = useApp();
+
+  const productAuthorBuilder = useMemo(
+    () =>
+      resolveBuilder(builders, {
+        id: product.authorId,
+        email: product.authorEmail,
+      }),
+    [builders, product.authorId, product.authorEmail]
+  );
+
+  // Real DB-backed list of builders who liked/upvoted this product
+  const [realUpvoters, setRealUpvoters] = useState<ProductUpvoterEntry[]>([]);
+  const [isLoadingUpvoters, setIsLoadingUpvoters] = useState<boolean>(true);
+  const currentlyUpvoted = isProductUpvoted(product.id);
+
+  useEffect(() => {
+    let cancelled = false;
+    setIsLoadingUpvoters(true);
+
+    const productIds = [product.id, product.slug].filter(Boolean) as string[];
+    fetchProductUpvotersFromDB(productIds, builders)
+      .then((entries) => {
+        if (cancelled) return;
+        setRealUpvoters(entries);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingUpvoters(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [product.id, product.slug, product.upvotes, currentlyUpvoted, builders]);
+
+  const handleOpenBuilderProfile = (targetBuilderId: string) => {
+    onClose();
+    navigateToBuilder(targetBuilderId);
+  };
 
   // Active Tab state
   const [activeTab, setActiveTab] = useState<TabType>('overview');
@@ -142,89 +182,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
       saveComments(updated);
       showToast('댓글이 삭제되었습니다.');
     }
-  };
-
-  // Timeline Events states
-  const [timelineEvents, setTimelineEvents] = useState<ProductTimelineEvent[]>(() => {
-    try {
-      const saved = localStorage.getItem(`demon_timeline_${product.id}`);
-      if (saved) return JSON.parse(saved);
-    } catch {}
-
-    const initial: ProductTimelineEvent[] = [
-      {
-        id: 'tl-launch',
-        productId: product.id,
-        type: 'launch',
-        title: '🚀 공식 런칭 및 등록',
-        description: 'demonst 런치패드에 프로덕트가 공식 등록되어 실사용 검증이 시작되었습니다.',
-        date: product.createdAt || '오늘',
-      },
-    ];
-
-    if (product.bumpedAt) {
-      initial.unshift({
-        id: 'tl-bump',
-        productId: product.id,
-        type: 'bump',
-        title: '⚡ 상단 부스트(끌어올리기)',
-        description: '3일 주기 쿨다운을 거쳐 피드 최상단으로 성공적으로 부스트되었습니다.',
-        date: new Date(product.bumpedAt).toLocaleDateString(),
-      });
-    }
-
-    if ((product.views || 0) >= 10) {
-      initial.unshift({
-        id: 'tl-views',
-        productId: product.id,
-        type: 'milestone',
-        title: '👀 첫 조회수 마일스톤 달성',
-        description: `인디 커뮤니티에서 총 ${product.views}회의 조회를 기록했습니다.`,
-        date: '마일스톤 달성',
-      });
-    }
-
-    if ((product.upvotes || 0) >= 3) {
-      initial.unshift({
-        id: 'tl-upvotes',
-        productId: product.id,
-        type: 'milestone',
-        title: '🔥 추천(Upvote) 3개 돌파',
-        description: `동료 메이커 및 테스터들로부터 ${product.upvotes}개의 추천을 받았습니다.`,
-        date: '마일스톤 달성',
-      });
-    }
-
-    return initial;
-  });
-
-  const [newUpdateTitle, setNewUpdateTitle] = useState('');
-  const [newUpdateDesc, setNewUpdateDesc] = useState('');
-  const [isAddingUpdate, setIsAddingUpdate] = useState(false);
-
-  const handleAddTimelineUpdate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newUpdateTitle.trim() || !newUpdateDesc.trim()) return;
-
-    const newEvt: ProductTimelineEvent = {
-      id: 'tl-' + Date.now(),
-      productId: product.id,
-      type: 'update',
-      title: '📝 ' + newUpdateTitle.trim(),
-      description: newUpdateDesc.trim(),
-      date: new Date().toLocaleDateString(),
-    };
-
-    const next = [newEvt, ...timelineEvents];
-    setTimelineEvents(next);
-    try {
-      localStorage.setItem(`demon_timeline_${product.id}`, JSON.stringify(next));
-    } catch {}
-
-    setNewUpdateTitle('');
-    setNewUpdateDesc('');
-    setIsAddingUpdate(false);
-    showToast('새 업데이트 로그가 기록되었습니다!');
   };
 
   // Insights State
@@ -391,6 +348,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           productId: product.id,
           author: user.name || '데몬테스터',
           authorId: user.id || user.email,
+          authorEmail: user.email || '',
           avatar: user.avatar || '/demon-mascot.png',
           rating,
           content: content.trim(),
@@ -431,12 +389,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
     setTimeout(() => setCopiedBadge(false), 2000);
   };
 
-  // Tab items configuration matching Screenshots
+  // Tab items configuration
   const tabs: Array<{ id: TabType; label: string; count?: number }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'feedback', label: 'Feedback', count: productFeedbacks.length },
     { id: 'comments', label: 'Comments', count: comments.length },
-    { id: 'timeline', label: 'Timeline' },
     { id: 'insights', label: 'Insights' },
     { id: 'collaborators', label: 'Collaborators' },
   ];
@@ -769,7 +726,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     </p>
                     <div className="mt-2.5 flex items-center gap-2.5 text-xs text-zinc-400 flex-wrap">
                       <span className="font-medium text-zinc-300 flex items-center gap-1.5">
-                        <span>제작: <strong className="font-bold text-white">{product.author}</strong></span>
+                        <span>
+                          제작:{' '}
+                          {productAuthorBuilder ? (
+                            <a
+                              href={`/builders/${encodeURIComponent(productAuthorBuilder.id)}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleOpenBuilderProfile(productAuthorBuilder.id);
+                              }}
+                              className="font-bold text-white hover:text-blue-400 hover:underline transition-colors"
+                            >
+                              {productAuthorBuilder.name}
+                            </a>
+                          ) : (
+                            <strong className="font-bold text-white">{product.author}</strong>
+                          )}
+                        </span>
                         {(!user.isLoggedIn || !isAuthor) && (
                           <button
                             type="button"
@@ -1074,19 +1047,46 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     </div>
                   ) : (
                     <div className="flex flex-col gap-3">
-                      {productFeedbacks.map((fb) => (
+                      {productFeedbacks.map((fb) => {
+                        const fbBuilder = resolveBuilder(builders, {
+                          id: fb.authorId,
+                          email: fb.authorEmail,
+                        });
+                        return (
                         <div
                           key={fb.id}
                           className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-2"
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <img
-                                src={fb.avatar || '/demon-mascot.png'}
-                                alt={fb.author}
-                                className="h-6 w-6 rounded-full object-cover border border-zinc-800"
-                              />
-                              <span className="text-xs font-bold text-white">{fb.author}</span>
+                              {fbBuilder ? (
+                                <a
+                                  href={`/builders/${encodeURIComponent(fbBuilder.id)}`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handleOpenBuilderProfile(fbBuilder.id);
+                                  }}
+                                  className="flex items-center gap-2 group"
+                                >
+                                  <img
+                                    src={fbBuilder.avatar || fb.avatar || '/demon-mascot.png'}
+                                    alt={fb.author}
+                                    className="h-6 w-6 rounded-full object-cover border border-zinc-800 group-hover:border-blue-400 transition-colors"
+                                  />
+                                  <span className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors">
+                                    {fb.author}
+                                  </span>
+                                </a>
+                              ) : (
+                                <>
+                                  <img
+                                    src={fb.avatar || '/demon-mascot.png'}
+                                    alt={fb.author}
+                                    className="h-6 w-6 rounded-full object-cover border border-zinc-800"
+                                  />
+                                  <span className="text-xs font-bold text-white">{fb.author}</span>
+                                </>
+                              )}
                               <span className="text-[10px] text-zinc-500">· {fb.deviceInfo}</span>
                               <span className="text-[10px] text-zinc-500">· {fb.createdAt}</span>
                             </div>
@@ -1158,7 +1158,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
                                 {replies.length > 0 && (
                                   <div className="pl-3 border-l-2 border-blue-500/25 space-y-2 mt-1.5">
-                                    {replies.map((reply) => (
+                                    {replies.map((reply) => {
+                                      const replyBuilder = resolveBuilder(builders, {
+                                        id: reply.authorId,
+                                        email: reply.authorEmail,
+                                      });
+                                      return (
                                       <div
                                         key={reply.id}
                                         className="rounded-lg bg-zinc-950 border border-zinc-800/80 p-2.5 flex flex-col gap-1"
@@ -1166,12 +1171,34 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                                         <div className="flex items-center justify-between gap-2">
                                           <div className="flex items-center gap-1.5 min-w-0">
                                             <CornerDownRight className="w-3 h-3 text-blue-400 shrink-0" />
-                                            <img
-                                              src={reply.avatar || '/demon-mascot.png'}
-                                              alt={reply.author}
-                                              className="w-4 h-4 rounded-full object-cover shrink-0 border border-zinc-800"
-                                            />
-                                            <span className="text-[11px] font-bold text-white truncate">{reply.author}</span>
+                                            {replyBuilder ? (
+                                              <a
+                                                href={`/builders/${encodeURIComponent(replyBuilder.id)}`}
+                                                onClick={(e) => {
+                                                  e.preventDefault();
+                                                  handleOpenBuilderProfile(replyBuilder.id);
+                                                }}
+                                                className="flex items-center gap-1.5 min-w-0 group"
+                                              >
+                                                <img
+                                                  src={replyBuilder.avatar || reply.avatar || '/demon-mascot.png'}
+                                                  alt={reply.author}
+                                                  className="w-4 h-4 rounded-full object-cover shrink-0 border border-zinc-800 group-hover:border-blue-400"
+                                                />
+                                                <span className="text-[11px] font-bold text-white group-hover:text-blue-400 truncate">
+                                                  {reply.author}
+                                                </span>
+                                              </a>
+                                            ) : (
+                                              <>
+                                                <img
+                                                  src={reply.avatar || '/demon-mascot.png'}
+                                                  alt={reply.author}
+                                                  className="w-4 h-4 rounded-full object-cover shrink-0 border border-zinc-800"
+                                                />
+                                                <span className="text-[11px] font-bold text-white truncate">{reply.author}</span>
+                                              </>
+                                            )}
                                             {reply.isMaker && (
                                               <span className="rounded-full bg-blue-500/15 text-blue-400 px-1.5 py-0.2 text-[9px] font-bold shrink-0">
                                                 메이커
@@ -1198,7 +1225,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                                           {reply.content}
                                         </p>
                                       </div>
-                                    ))}
+                                      );
+                                    })}
                                   </div>
                                 )}
 
@@ -1244,7 +1272,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                             );
                           })()}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -1287,19 +1316,46 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      {comments.map((comment) => (
+                      {comments.map((comment) => {
+                        const commentBuilder = resolveBuilder(builders, {
+                          id: comment.authorId,
+                          email: comment.authorEmail,
+                        });
+                        return (
                         <div
                           key={comment.id}
                           className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 flex flex-col gap-2"
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <img
-                                src={comment.avatar || '/demon-mascot.png'}
-                                alt={comment.author}
-                                className="w-6 h-6 rounded-full object-cover border border-zinc-800"
-                              />
-                              <span className="text-xs font-bold text-white">{comment.author}</span>
+                              {commentBuilder ? (
+                                <a
+                                  href={`/builders/${encodeURIComponent(commentBuilder.id)}`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handleOpenBuilderProfile(commentBuilder.id);
+                                  }}
+                                  className="flex items-center gap-2 group"
+                                >
+                                  <img
+                                    src={commentBuilder.avatar || comment.avatar || '/demon-mascot.png'}
+                                    alt={comment.author}
+                                    className="w-6 h-6 rounded-full object-cover border border-zinc-800 group-hover:border-blue-400"
+                                  />
+                                  <span className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors">
+                                    {comment.author}
+                                  </span>
+                                </a>
+                              ) : (
+                                <>
+                                  <img
+                                    src={comment.avatar || '/demon-mascot.png'}
+                                    alt={comment.author}
+                                    className="w-6 h-6 rounded-full object-cover border border-zinc-800"
+                                  />
+                                  <span className="text-xs font-bold text-white">{comment.author}</span>
+                                </>
+                              )}
                               <span className="text-[10px] text-zinc-500">· {comment.createdAt}</span>
                             </div>
 
@@ -1346,110 +1402,15 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                             {comment.content}
                           </p>
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
               )}
 
               {/* ============================================================ */}
-              {/* TAB 4: TIMELINE                                              */}
-              {/* ============================================================ */}
-              {activeTab === 'timeline' && (
-                <div className="space-y-6">
-                  {/* Timeline Header & Add Update button for author */}
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-blue-400" />
-                        <span>프로덕트 타임라인 & 개발 일지</span>
-                      </h3>
-                      <p className="text-xs text-zinc-400 mt-0.5">
-                        런칭부터 마일스톤 달성, 업데이트까지의 역사를 한눈에 확인합니다.
-                      </p>
-                    </div>
-
-                    {isAuthor && (
-                      <button
-                        type="button"
-                        onClick={() => setIsAddingUpdate(!isAddingUpdate)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 hover:bg-blue-600 hover:text-white text-blue-400 px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>업데이트 기록</span>
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Add Update Form for Maker */}
-                  {isAddingUpdate && (
-                    <form onSubmit={handleAddTimelineUpdate} className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3">
-                      <div>
-                        <label className="block text-xs font-bold text-zinc-300 mb-1">업데이트 제목</label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="예: v1.1 주요 성능 개선 및 버그 수정"
-                          value={newUpdateTitle}
-                          onChange={(e) => setNewUpdateTitle(e.target.value)}
-                          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-1.5 text-xs text-white focus:border-blue-500 focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-zinc-300 mb-1">업데이트 상세 내용</label>
-                        <textarea
-                          required
-                          rows={2}
-                          placeholder="어떤 기능이 추가되었거나 개선되었는지 메이커 노트를 남겨보세요."
-                          value={newUpdateDesc}
-                          onChange={(e) => setNewUpdateDesc(e.target.value)}
-                          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 p-2.5 text-xs text-white focus:border-blue-500 focus:outline-none leading-relaxed"
-                        />
-                      </div>
-                      <div className="flex items-center justify-end gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setIsAddingUpdate(false)}
-                          className="rounded-lg border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400 hover:text-white"
-                        >
-                          취소
-                        </button>
-                        <button
-                          type="submit"
-                          className="rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer"
-                        >
-                          저장하기
-                        </button>
-                      </div>
-                    </form>
-                  )}
-
-                  {/* Timeline Stream */}
-                  <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-zinc-800">
-                    {timelineEvents.map((evt) => (
-                      <div key={evt.id} className="relative group">
-                        <div className="absolute -left-6 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-zinc-950 border-2 border-blue-500 text-blue-400">
-                          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-                        </div>
-                        <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 transition-colors group-hover:border-zinc-700">
-                          <div className="flex items-center justify-between mb-1">
-                            <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                              {evt.title}
-                            </h4>
-                            <span className="text-[10px] text-zinc-500">{evt.date}</span>
-                          </div>
-                          <p className="text-xs text-zinc-400 leading-relaxed">
-                            {evt.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* ============================================================ */}
-              {/* TAB 5: INSIGHTS (Matches Screenshots 3, 2, 1)                */}
+              {/* TAB 4: INSIGHTS                                              */}
               {/* ============================================================ */}
               {activeTab === 'insights' && (
                 <div className="space-y-6">
@@ -1820,38 +1781,67 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     </div>
                   </div>
 
-                  {/* People who liked this (Matching Screenshot 1) */}
+                  {/* People who liked this (Real Builders from Supabase product_upvotes) */}
                   <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 space-y-3">
-                    <div className="text-xs font-bold text-white flex items-center gap-2">
-                      <Users className="w-3.5 h-3.5 text-blue-400" />
-                      <span>People who liked this</span>
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs font-bold text-white flex items-center gap-2">
+                        <Users className="w-3.5 h-3.5 text-blue-400" />
+                        <span>People who liked this</span>
+                      </div>
+                      <span className="text-[11px] font-semibold text-zinc-400">
+                        {isLoadingUpvoters ? '...' : `${realUpvoters.length}명`}
+                      </span>
                     </div>
 
-                    {product.upvotes && product.upvotes > 0 ? (
-                      <div className="space-y-2.5">
-                        {Array.from({ length: Math.min(product.upvotes, 5) }).map((_, i) => (
-                          <div key={i} className="flex items-center gap-3">
-                            <div className="w-7 h-7 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center text-xs font-bold text-white">
-                              {i === 0 && isProductUpvoted(product.id) ? (
-                                <img src={user.avatar || '/demon-mascot.png'} alt="user" className="w-full h-full rounded-full object-cover" />
-                              ) : (
-                                <span>{String.fromCharCode(65 + i)}</span>
-                              )}
-                            </div>
-                            <div>
-                              <div className="text-xs font-bold text-white">
-                                {i === 0 && isProductUpvoted(product.id) ? (user.name || '나 (Current User)') : `Supporter ${i + 1}`}
-                              </div>
-                              <div className="text-[10px] text-zinc-500">
-                                Verified Demonst Builder
-                              </div>
+                    {isLoadingUpvoters ? (
+                      <div className="space-y-2.5 animate-pulse">
+                        {[1, 2].map((n) => (
+                          <div key={n} className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-zinc-800" />
+                            <div className="space-y-1.5 flex-1">
+                              <div className="h-3 w-28 rounded bg-zinc-800" />
+                              <div className="h-2.5 w-20 rounded bg-zinc-800" />
                             </div>
                           </div>
                         ))}
                       </div>
+                    ) : realUpvoters.length > 0 ? (
+                      <div className="space-y-2">
+                        {realUpvoters.map(({ builder: liker }) => (
+                          <a
+                            key={liker.id}
+                            href={`/builders/${encodeURIComponent(liker.id)}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleOpenBuilderProfile(liker.id);
+                            }}
+                            className="flex items-center gap-3 rounded-lg p-1.5 -mx-1.5 hover:bg-zinc-800/70 transition-colors group"
+                          >
+                            <img
+                              src={liker.avatar || '/demon-mascot.png'}
+                              alt={liker.name}
+                              className="w-8 h-8 rounded-full object-cover border border-zinc-700 group-hover:border-blue-400 transition-colors shrink-0"
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                              }}
+                            />
+                            <div className="min-w-0 flex-1">
+                              <div className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors truncate">
+                                {liker.name}
+                              </div>
+                              <div className="text-[11px] text-zinc-400 truncate">
+                                {liker.role || '인디 메이커'}
+                              </div>
+                            </div>
+                            <span className="text-[10px] font-semibold text-zinc-500 group-hover:text-blue-400 shrink-0">
+                              프로필 →
+                            </span>
+                          </a>
+                        ))}
+                      </div>
                     ) : (
-                      <div className="text-xs text-zinc-500 py-2">
-                        아직 추천한 유저가 없습니다. 상단의 추천 버튼을 눌러 첫 번째 후원자가 되어보세요!
+                      <div className="text-xs text-zinc-400 py-2">
+                        아직 추천한 빌더가 없습니다. 상단의 추천 버튼을 눌러 첫 번째 추천자가 되어보세요!
                       </div>
                     )}
                   </div>
@@ -1876,24 +1866,57 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   {/* Main Maker Profile Card */}
                   <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-5 space-y-4">
                     <div className="flex items-start sm:items-center justify-between gap-4">
-                      <div className="flex items-center gap-3.5">
-                        <img
-                          src={product.icon || '/demon-mascot.png'}
-                          alt={product.author}
-                          className="w-12 h-12 rounded-full object-cover border-2 border-blue-500/30"
-                        />
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="text-sm font-bold text-white">{product.author}</h4>
-                            <span className="rounded-full bg-blue-500/15 text-blue-400 text-[10px] px-2 py-0.5 font-bold border border-blue-500/25">
-                              파운더 / 메이커
-                            </span>
+                      {productAuthorBuilder ? (
+                        <a
+                          href={`/builders/${encodeURIComponent(productAuthorBuilder.id)}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleOpenBuilderProfile(productAuthorBuilder.id);
+                          }}
+                          className="flex items-center gap-3.5 group min-w-0"
+                        >
+                          <img
+                            src={productAuthorBuilder.avatar || product.icon || '/demon-mascot.png'}
+                            alt={productAuthorBuilder.name}
+                            className="w-12 h-12 rounded-full object-cover border-2 border-blue-500/30 group-hover:border-blue-400 transition-colors shrink-0"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                            }}
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+                                {productAuthorBuilder.name}
+                              </h4>
+                              <span className="rounded-full bg-blue-500/15 text-blue-400 text-[10px] px-2 py-0.5 font-bold border border-blue-500/25">
+                                {productAuthorBuilder.role || '파운더 / 메이커'}
+                              </span>
+                            </div>
+                            <p className="text-xs text-zinc-400 mt-0.5 truncate">
+                              {productAuthorBuilder.bio || `'${product.title}'의 제작자입니다.`}
+                            </p>
                           </div>
-                          <p className="text-xs text-zinc-400 mt-0.5">
-                            '{product.title}'의 제작자입니다.
-                          </p>
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-3.5">
+                          <img
+                            src={product.icon || '/demon-mascot.png'}
+                            alt={product.author}
+                            className="w-12 h-12 rounded-full object-cover border-2 border-blue-500/30"
+                          />
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <h4 className="text-sm font-bold text-white">{product.author}</h4>
+                              <span className="rounded-full bg-blue-500/15 text-blue-400 text-[10px] px-2 py-0.5 font-bold border border-blue-500/25">
+                                파운더 / 메이커
+                              </span>
+                            </div>
+                            <p className="text-xs text-zinc-400 mt-0.5">
+                              '{product.title}'의 제작자입니다.
+                            </p>
+                          </div>
                         </div>
-                      </div>
+                      )}
 
                       {(!user.isLoggedIn || !isAuthor) && (
                         <button

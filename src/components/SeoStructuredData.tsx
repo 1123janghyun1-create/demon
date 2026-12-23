@@ -1,12 +1,37 @@
 import React, { useEffect } from 'react';
 import { useApp } from '../AppContext';
-import { ALL_SEO_KEYWORDS, SEO_LONG_TAIL_FAQS } from '../data/seoKeywords';
+import { SEO_LONG_TAIL_FAQS } from '../data/seoKeywords';
+import { getBuilderProfileUrl, getBuilderSocialLinks, sanitizeExternalUrl } from '../lib/builderUtils';
+
+function normalizeAssetUrl(url?: string): string {
+  if (!url) return 'https://demonst.vercel.app/demon-mascot.png';
+  let clean = url.trim().replace(/&amp;/g, '&');
+  if (clean.startsWith('http://demonst.vercel.app')) {
+    clean = clean.replace('http://demonst.vercel.app', 'https://demonst.vercel.app');
+  }
+  if (clean.startsWith('http://') || clean.startsWith('https://')) return clean;
+  return `https://demonst.vercel.app${clean.startsWith('/') ? '' : '/'}${clean}`;
+}
 
 export const SeoStructuredData: React.FC = () => {
-  const { products, builders, selectedProduct, currentTab } = useApp();
+  const {
+    products,
+    builders,
+    communityPosts,
+    selectedProduct,
+    selectedBuilderId,
+    selectedCommunityPostId,
+    currentTab,
+  } = useApp();
+
+  const selectedBuilder = selectedBuilderId
+    ? builders.find((b) => b.id === selectedBuilderId) || null
+    : null;
+  const selectedPost = selectedCommunityPostId
+    ? communityPosts.find((p) => p.id === selectedCommunityPostId) || null
+    : null;
 
   useEffect(() => {
-    // Helper to safely set meta tag content
     const setMetaTag = (selector: string, attr: 'content' | 'href', value: string) => {
       let el = document.querySelector(selector);
       if (!el) {
@@ -30,17 +55,35 @@ export const SeoStructuredData: React.FC = () => {
     };
 
     let title = 'demonst — 인디 메이커 앱 테스트 & 런치패드';
-    let description = '사이드 프로젝트와 인디 메이커를 위한 앱 테스트 & 10초 런치패드 플랫폼. 지금 서비스를 등록하고 실제 테스터들의 피드백을 모으세요.';
+    let description = '사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트 & 10초 런치패드 플랫폼. 지금 서비스를 등록하고 실제 테스터들의 피드백을 모으세요.';
     let ogImage = 'https://demonst.vercel.app/demon-mascot.png';
+    let ogImageAlt = 'demonst 인디 메이커 앱 테스트 및 런치패드 공식 로고';
+    let ogType = 'website';
     let canonicalUrl = 'https://demonst.vercel.app/';
 
     if (selectedProduct) {
-      title = `${selectedProduct.title} — ${selectedProduct.tagline} | demonst`;
-      description = `${selectedProduct.title}: ${selectedProduct.tagline}. ${
-        selectedProduct.description ? selectedProduct.description.slice(0, 140) : 'demonst에서 실제 사용자 피드백을 확인하고 앱을 직접 테스트해보세요.'
+      title = `${selectedProduct.title} | demonst`;
+      description = `${selectedProduct.title}${selectedProduct.tagline ? ` — ${selectedProduct.tagline}` : ''}. ${
+        selectedProduct.description ? selectedProduct.description.replace(/[#*`]/g, '').slice(0, 120) : 'demonst에서 실제 사용자 피드백을 확인하고 앱을 직접 테스트해보세요.'
       }`;
-      ogImage = selectedProduct.screenshot || selectedProduct.icon || ogImage;
-      canonicalUrl = `https://demonst.vercel.app/?product=${selectedProduct.id}`;
+      ogImage = normalizeAssetUrl(selectedProduct.screenshot || selectedProduct.icon);
+      ogImageAlt = `${selectedProduct.title} — ${selectedProduct.tagline || 'demonst 사이드 프로젝트'}`;
+      ogType = 'article';
+      canonicalUrl = `https://demonst.vercel.app/?product=${encodeURIComponent(selectedProduct.id)}`;
+    } else if (selectedBuilder) {
+      title = `${selectedBuilder.name}'s profile (${selectedBuilder.role || '인디 메이커'}) | demonst`;
+      description = `${selectedBuilder.name}: ${selectedBuilder.bio || 'demonst에서 활동 중인 인디 메이커입니다.'}`;
+      ogImage = normalizeAssetUrl(selectedBuilder.avatar);
+      ogImageAlt = `${selectedBuilder.name} 빌더 프로필 사진`;
+      ogType = 'profile';
+      canonicalUrl = getBuilderProfileUrl(selectedBuilder.id);
+    } else if (selectedPost) {
+      title = `${selectedPost.title} | 커뮤니티 | demonst`;
+      description = (selectedPost.content || '').replace(/\s+/g, ' ').trim().slice(0, 155) || `${selectedPost.author}님의 demonst 커뮤니티 게시글입니다.`;
+      ogImage = normalizeAssetUrl(selectedPost.avatar);
+      ogImageAlt = `${selectedPost.title} 작성자 프로필 이미지`;
+      ogType = 'article';
+      canonicalUrl = `https://demonst.vercel.app/?post=${encodeURIComponent(selectedPost.id)}`;
     } else {
       switch (currentTab) {
         case 'builders':
@@ -75,209 +118,186 @@ export const SeoStructuredData: React.FC = () => {
       }
     }
 
-    // Apply Dynamic Meta Tags
     document.title = title;
-    setMetaTag('meta[name="keywords"]', 'content', ALL_SEO_KEYWORDS.join(', '));
     setMetaTag('meta[name="description"]', 'content', description);
+    setMetaTag('meta[property="og:type"]', 'content', ogType);
     setMetaTag('meta[property="og:title"]', 'content', title);
     setMetaTag('meta[property="og:description"]', 'content', description);
     setMetaTag('meta[property="og:image"]', 'content', ogImage);
+    setMetaTag('meta[property="og:image:alt"]', 'content', ogImageAlt);
     setMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
     setMetaTag('meta[name="twitter:title"]', 'content', title);
     setMetaTag('meta[name="twitter:description"]', 'content', description);
     setMetaTag('meta[name="twitter:image"]', 'content', ogImage);
+    setMetaTag('meta[name="twitter:image:alt"]', 'content', ogImageAlt);
     setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
-  }, [selectedProduct, currentTab]);
+  }, [selectedProduct, selectedBuilder, selectedPost, currentTab]);
 
-  // Construct High-Impact Googlebot Schema.org Structured Data
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      // 1. WebSite Schema
-      {
-        '@type': 'WebSite',
-        '@id': 'https://demonst.vercel.app/#website',
-        'url': 'https://demonst.vercel.app/',
-        'name': 'demonst',
-        'alternateName': ['데몬스트', 'Demonst', 'demonst.vercel.app'],
-        'description': '사이드 프로젝트와 인디 메이커를 위한 앱 테스트 & 런치패드 플랫폼',
-        'inLanguage': 'ko-KR',
-        'keywords': ALL_SEO_KEYWORDS.slice(0, 100).join(', '),
-        'potentialAction': {
-          '@type': 'SearchAction',
-          'target': 'https://demonst.vercel.app/?q={search_term_string}',
-          'query-input': 'required name=search_term_string',
+  const structuredDataGraph: any[] = [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://demonst.vercel.app/#website',
+      url: 'https://demonst.vercel.app/',
+      name: 'demonst',
+      alternateName: ['데몬스트', 'Demonst', 'demonst.vercel.app'],
+      description: '사이드 프로젝트와 인디 메이커를 위한 앱 테스트 & 런치패드 플랫폼',
+      inLanguage: 'ko-KR',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://demonst.vercel.app/?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://demonst.vercel.app/#organization',
+      name: 'demonst',
+      url: 'https://demonst.vercel.app/',
+      logo: 'https://demonst.vercel.app/demon-mascot.png',
+      email: 'demonst1004@gmail.com',
+    },
+    {
+      '@type': 'SiteNavigationElement',
+      '@id': 'https://demonst.vercel.app/#navigation',
+      name: ['앱 & 도구', '빌더', '리더보드', '앱 등록', '커뮤니티', 'demonst 소개'],
+      url: [
+        'https://demonst.vercel.app/?tab=test',
+        'https://demonst.vercel.app/?tab=builders',
+        'https://demonst.vercel.app/?tab=leaderboard',
+        'https://demonst.vercel.app/?tab=submit',
+        'https://demonst.vercel.app/?tab=community',
+        'https://demonst.vercel.app/?tab=about',
+      ],
+    },
+  ];
+
+  if (selectedProduct) {
+    structuredDataGraph.push({
+      '@type': 'SoftwareApplication',
+      '@id': `https://demonst.vercel.app/?product=${encodeURIComponent(selectedProduct.id)}#software`,
+      name: selectedProduct.title,
+      headline: selectedProduct.tagline,
+      description: selectedProduct.description || selectedProduct.instructions || selectedProduct.tagline,
+      applicationCategory: selectedProduct.category || 'Productivity',
+      operatingSystem: 'Web, iOS, Android, Windows, macOS',
+      url: `https://demonst.vercel.app/?product=${encodeURIComponent(selectedProduct.id)}`,
+      sameAs: sanitizeExternalUrl(selectedProduct.url) || undefined,
+      image: [selectedProduct.screenshot, selectedProduct.icon].filter(Boolean),
+      author: {
+        '@type': 'Person',
+        name: selectedProduct.author || '인디 메이커',
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'KRW',
+      },
+      interactionStatistic: [
+        {
+          '@type': 'InteractionCounter',
+          interactionType: 'https://schema.org/CommentAction',
+          userInteractionCount: selectedProduct.feedbackCount || 0,
+        },
+        {
+          '@type': 'InteractionCounter',
+          interactionType: 'https://schema.org/LikeAction',
+          userInteractionCount: selectedProduct.upvotes || 0,
+        },
+      ],
+    });
+  } else if (selectedBuilder) {
+    const profileUrl = getBuilderProfileUrl(selectedBuilder.id);
+    const socialUrls = getBuilderSocialLinks(selectedBuilder).map((s) => s.url);
+    structuredDataGraph.push({
+      '@type': 'ProfilePage',
+      '@id': `${profileUrl}#profile`,
+      mainEntity: {
+        '@type': 'Person',
+        name: selectedBuilder.name,
+        jobTitle: selectedBuilder.role || '인디 메이커',
+        description: selectedBuilder.bio || '',
+        image: selectedBuilder.avatar || 'https://demonst.vercel.app/demon-mascot.png',
+        url: profileUrl,
+        ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
+        interactionStatistic: {
+          '@type': 'InteractionCounter',
+          interactionType: 'https://schema.org/FollowAction',
+          userInteractionCount: selectedBuilder.followersCount || 0,
         },
       },
-      // 2. Organization Schema
-      {
-        '@type': 'Organization',
-        '@id': 'https://demonst.vercel.app/#organization',
-        'name': 'demonst',
-        'url': 'https://demonst.vercel.app/',
-        'logo': 'https://demonst.vercel.app/demon-mascot.png',
-        'email': 'demonst1004@gmail.com',
-        'keywords': ALL_SEO_KEYWORDS.slice(100, 200).join(', '),
-        'sameAs': [
-          'https://twitter.com',
-          'https://github.com',
-        ],
+    });
+  } else if (selectedPost) {
+    structuredDataGraph.push({
+      '@type': 'DiscussionForumPosting',
+      '@id': `https://demonst.vercel.app/?post=${encodeURIComponent(selectedPost.id)}#post`,
+      headline: selectedPost.title,
+      articleBody: selectedPost.content,
+      url: `https://demonst.vercel.app/?post=${encodeURIComponent(selectedPost.id)}`,
+      author: {
+        '@type': 'Person',
+        name: selectedPost.author || '인디 메이커',
       },
-      // 3. Site Navigation Element
-      {
-        '@type': 'SiteNavigationElement',
-        '@id': 'https://demonst.vercel.app/#navigation',
-        'name': [
-          '앱 & 도구',
-          '빌더',
-          '리더보드',
-          '앱 등록',
-          '커뮤니티',
-          'demonst 소개',
-        ],
-        'url': [
-          'https://demonst.vercel.app/?tab=test',
-          'https://demonst.vercel.app/?tab=builders',
-          'https://demonst.vercel.app/?tab=leaderboard',
-          'https://demonst.vercel.app/?tab=submit',
-          'https://demonst.vercel.app/?tab=community',
-          'https://demonst.vercel.app/?tab=about',
-        ],
-      },
-      // 4. BreadcrumbList Schema
-      {
-        '@type': 'BreadcrumbList',
-        '@id': 'https://demonst.vercel.app/#breadcrumb',
-        'itemListElement': [
-          {
-            '@type': 'ListItem',
-            'position': 1,
-            'name': '홈',
-            'item': 'https://demonst.vercel.app/',
-          },
-          ...(selectedProduct
-            ? [
-                {
-                  '@type': 'ListItem',
-                  'position': 2,
-                  'name': selectedProduct.category || '앱 & 도구',
-                  'item': `https://demonst.vercel.app/?tab=test`,
-                },
-                {
-                  '@type': 'ListItem',
-                  'position': 3,
-                  'name': selectedProduct.title,
-                  'item': `https://demonst.vercel.app/?product=${selectedProduct.id}`,
-                },
-              ]
-            : [
-                {
-                  '@type': 'ListItem',
-                  'position': 2,
-                  'name': currentTab === 'builders' ? '빌더' : currentTab === 'leaderboard' ? '리더보드' : currentTab === 'submit' ? '앱 등록' : currentTab === 'community' ? '커뮤니티' : '앱 & 도구',
-                  'item': `https://demonst.vercel.app/?tab=${currentTab}`,
-                },
-              ]),
-        ],
-      },
-      // 5. Frequently Asked Questions (FAQPage) Schema — Boosts Google Search SERP Rich Snippets!
-      {
+    });
+  } else {
+    if (currentTab === 'about') {
+      structuredDataGraph.push({
         '@type': 'FAQPage',
         '@id': 'https://demonst.vercel.app/#faq',
-        'mainEntity': SEO_LONG_TAIL_FAQS.map((faq) => ({
+        mainEntity: SEO_LONG_TAIL_FAQS.map((faq) => ({
           '@type': 'Question',
-          'name': faq.q,
-          'acceptedAnswer': {
+          name: faq.q,
+          acceptedAnswer: {
             '@type': 'Answer',
-            'text': faq.a,
+            text: faq.a,
           },
         })),
-      },
-      // 6. Registered Projects (SoftwareApplication ItemList with Rich AggregateRating)
+      });
+    }
+    structuredDataGraph.push(
       {
         '@type': 'ItemList',
         '@id': 'https://demonst.vercel.app/#products',
-        'name': 'demonst에 등록된 사이드 프로젝트 및 앱 목록',
-        'numberOfItems': products.length,
-        'itemListElement': products.map((product, idx) => ({
+        name: 'demonst에 등록된 사이드 프로젝트 및 앱 목록',
+        numberOfItems: products.length,
+        itemListElement: products.slice(0, 100).map((product, idx) => ({
           '@type': 'ListItem',
-          'position': idx + 1,
-          'item': {
-            '@type': 'SoftwareApplication',
-            '@id': `https://demonst.vercel.app/?product=${product.id}#software`,
-            'name': product.title,
-            'headline': product.tagline,
-            'description': product.description || product.instructions || product.tagline,
-            'applicationCategory': product.category || 'Productivity',
-            'operatingSystem': 'Web, iOS, Android, Windows, macOS',
-            'url': product.url,
-            'image': [
-              product.icon,
-              product.screenshot,
-            ].filter(Boolean),
-            'author': {
-              '@type': 'Person',
-              'name': product.author || '인디 메이커',
-            },
-            'offers': {
-              '@type': 'Offer',
-              'price': '0',
-              'priceCurrency': 'KRW',
-            },
-            'aggregateRating': {
-              '@type': 'AggregateRating',
-              'ratingValue': '5.0',
-              'reviewCount': Math.max(1, product.feedbackCount || 1),
-              'bestRating': '5',
-              'worstRating': '1',
-            },
-            'interactionStatistic': [
-              {
-                '@type': 'InteractionCounter',
-                'interactionType': 'https://schema.org/CommentAction',
-                'userInteractionCount': product.feedbackCount || 0,
-              },
-              {
-                '@type': 'InteractionCounter',
-                'interactionType': 'https://schema.org/LikeAction',
-                'userInteractionCount': product.upvotes || 0,
-              },
-            ],
-          },
+          position: idx + 1,
+          url: `https://demonst.vercel.app/?product=${encodeURIComponent(product.id)}`,
+          name: product.title,
         })),
       },
-      // 7. Registered Builders (Person ItemList)
       {
         '@type': 'ItemList',
         '@id': 'https://demonst.vercel.app/#builders',
-        'name': 'demonst 인디 빌더 & 메이커 프로필',
-        'numberOfItems': builders.length,
-        'itemListElement': builders.map((builder, idx) => ({
+        name: 'demonst 인디 빌더 & 메이커 프로필',
+        numberOfItems: builders.length,
+        itemListElement: builders.slice(0, 100).map((builder, idx) => ({
           '@type': 'ListItem',
-          'position': idx + 1,
-          'item': {
+          position: idx + 1,
+          item: {
             '@type': 'Person',
-            '@id': `https://demonst.vercel.app/?builder=${builder.id}#builder`,
-            'name': builder.name,
-            'jobTitle': builder.role || '인디 메이커',
-            'description': builder.bio,
-            'image': builder.avatar || 'https://demonst.vercel.app/demon-mascot.png',
-            'url': builder.website || `https://demonst.vercel.app/?builder=${builder.id}`,
-            'sameAs': [
-              builder.website,
-              builder.github,
-              builder.twitter,
-            ].filter(Boolean),
+            '@id': `${getBuilderProfileUrl(builder.id)}#person`,
+            name: builder.name,
+            jobTitle: builder.role || '인디 메이커',
+            description: builder.bio,
+            image: builder.avatar || 'https://demonst.vercel.app/demon-mascot.png',
+            url: getBuilderProfileUrl(builder.id),
+            sameAs: getBuilderSocialLinks(builder).map((s) => s.url),
           },
         })),
-      },
-    ],
+      }
+    );
+  }
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': structuredDataGraph,
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
     />
   );
 };

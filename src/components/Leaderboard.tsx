@@ -29,6 +29,7 @@ export const Leaderboard: React.FC = () => {
     communityPosts,
     user,
     setCurrentTab,
+    navigateToBuilder,
     setActiveDmBuilder,
     openDmWithBuilder,
     showToast,
@@ -284,19 +285,55 @@ export const Leaderboard: React.FC = () => {
               </div>
 
               {/* Avatar with Ring */}
-              <div className="relative mb-3">
-                <img
-                  src={maker.avatar}
-                  alt={maker.name}
-                  className={`size-16 rounded-full object-cover shadow-sm ${podiumMeta.ring}`}
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = '/demon-mascot.png';
+              {maker.builderId ? (
+                <a
+                  href={`/builders/${encodeURIComponent(maker.builderId)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToBuilder(maker.builderId!);
                   }}
-                />
-              </div>
+                  className="relative mb-3 block group"
+                  title={`${maker.name} 프로필 보기`}
+                >
+                  <img
+                    src={maker.avatar}
+                    alt={maker.name}
+                    className={`size-16 rounded-full object-cover shadow-sm transition-transform group-hover:scale-105 ${podiumMeta.ring}`}
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                    }}
+                  />
+                </a>
+              ) : (
+                <div className="relative mb-3">
+                  <img
+                    src={maker.avatar}
+                    alt={maker.name}
+                    className={`size-16 rounded-full object-cover shadow-sm ${podiumMeta.ring}`}
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                    }}
+                  />
+                </div>
+              )}
 
               {/* Name & Role */}
-              <h3 className="text-base font-extrabold text-fg tracking-tight">{maker.name}</h3>
+              <h3 className="text-base font-extrabold text-fg tracking-tight">
+                {maker.builderId ? (
+                  <a
+                    href={`/builders/${encodeURIComponent(maker.builderId)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToBuilder(maker.builderId!);
+                    }}
+                    className="hover:text-accent transition-colors"
+                  >
+                    {maker.name}
+                  </a>
+                ) : (
+                  maker.name
+                )}
+              </h3>
               <p className="text-[11px] text-fg-muted mt-0.5">{maker.role || '인디 메이커'}</p>
 
               {/* AI Assigned Title Badge */}
@@ -385,17 +422,51 @@ export const Leaderboard: React.FC = () => {
 
                 {/* Maker Profile & AI Insights */}
                 <div className="col-span-6 sm:col-span-5 flex items-center gap-3 min-w-0 pr-2">
-                  <img
-                    src={maker.avatar}
-                    alt={maker.name}
-                    className="size-9 rounded-full object-cover ring-1 ring-border shrink-0"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/demon-mascot.png';
-                    }}
-                  />
+                  {maker.builderId ? (
+                    <a
+                      href={`/builders/${encodeURIComponent(maker.builderId)}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToBuilder(maker.builderId!);
+                      }}
+                      className="shrink-0"
+                      title={`${maker.name} 프로필 보기`}
+                    >
+                      <img
+                        src={maker.avatar}
+                        alt={maker.name}
+                        className="size-9 rounded-full object-cover ring-1 ring-border hover:ring-accent transition-all"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                        }}
+                      />
+                    </a>
+                  ) : (
+                    <img
+                      src={maker.avatar}
+                      alt={maker.name}
+                      className="size-9 rounded-full object-cover ring-1 ring-border shrink-0"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = '/demon-mascot.png';
+                      }}
+                    />
+                  )}
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-bold text-fg truncate text-sm">{maker.name}</span>
+                      {maker.builderId ? (
+                        <a
+                          href={`/builders/${encodeURIComponent(maker.builderId)}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigateToBuilder(maker.builderId!);
+                          }}
+                          className="font-bold text-fg hover:text-accent transition-colors truncate text-sm"
+                        >
+                          {maker.name}
+                        </a>
+                      ) : (
+                        <span className="font-bold text-fg truncate text-sm">{maker.name}</span>
+                      )}
                       {isMe && (
                         <span className="rounded-pill bg-accent text-white text-[10px] font-bold px-1.5 py-0.2 shrink-0">
                           내 순위

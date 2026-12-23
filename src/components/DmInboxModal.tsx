@@ -28,6 +28,7 @@ export const DmInboxModal: React.FC<DmInboxModalProps> = ({ isOpen, onClose }) =
     sendDirectMessage,
     user,
     markDmThreadAsRead,
+    navigateToBuilder,
   } = useApp();
 
   const [inputText, setInputText] = useState('');
@@ -326,35 +327,47 @@ export const DmInboxModal: React.FC<DmInboxModalProps> = ({ isOpen, onClose }) =
                     <span>목록</span>
                   </button>
 
-                  <div className="relative shrink-0">
-                    <img
-                      src={activeDmBuilder.avatar}
-                      alt={activeDmBuilder.name}
-                      className="size-9 sm:size-10 rounded-full object-cover ring-1 ring-border"
-                    />
-                    {activeDmBuilder.online && (
-                      <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
-                    )}
-                  </div>
-
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-sm font-bold text-fg truncate">
-                        {activeDmBuilder.name}
-                      </h3>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-subtle text-accent font-semibold shrink-0">
-                        {activeDmBuilder.role}
-                      </span>
-                      <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-pill border border-emerald-500/20">
-                        🔒 비공개
-                      </span>
+                  <a
+                    href={`/builders/${encodeURIComponent(activeDmBuilder.id)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const bId = activeDmBuilder.id;
+                      handleClose();
+                      navigateToBuilder(bId);
+                    }}
+                    className="flex items-center gap-2 sm:gap-3 min-w-0 group"
+                    title={`${activeDmBuilder.name} 프로필 보기`}
+                  >
+                    <div className="relative shrink-0">
+                      <img
+                        src={activeDmBuilder.avatar}
+                        alt={activeDmBuilder.name}
+                        className="size-9 sm:size-10 rounded-full object-cover ring-1 ring-border group-hover:ring-accent transition-all"
+                      />
+                      {activeDmBuilder.online && (
+                        <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
+                      )}
                     </div>
-                    <p className="text-[11px] text-fg-muted truncate">
-                      {activeDmBuilder.buildingApp
-                        ? `🔨 '${activeDmBuilder.buildingApp}' 프로덕트 빌딩 중`
-                        : activeDmBuilder.bio || '인디 메이커'}
-                    </p>
-                  </div>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="text-sm font-bold text-fg group-hover:text-accent transition-colors truncate">
+                          {activeDmBuilder.name}
+                        </h3>
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-subtle text-accent font-semibold shrink-0">
+                          {activeDmBuilder.role}
+                        </span>
+                        <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-pill border border-emerald-500/20">
+                          🔒 비공개
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-fg-muted truncate">
+                        {activeDmBuilder.buildingApp
+                          ? `🔨 '${activeDmBuilder.buildingApp}' 프로덕트 빌딩 중`
+                          : activeDmBuilder.bio || '인디 메이커'}
+                      </p>
+                    </div>
+                  </a>
                 </div>
 
                 <button
