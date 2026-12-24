@@ -7,6 +7,62 @@
     <image:image><image:loc>https://demonst.vercel.app/logo.png</image:loc><image:title>demonst 공식 로고</image:title></image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/?product=app-1794447209771</loc>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/27abee040_1000013899.jpg/v1/fill/w_1200,h_630/27abee040_1000013899.jpg</image:loc>
+      <image:title>SchoolEcho 대표 스크린샷</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/87f66421f_2026-09-11190505.png</image:loc>
+      <image:title>SchoolEcho 로고 아이콘</image:title>
+      <image:caption>SchoolEcho 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://schoolecho.base44.app</image:loc>
+      <image:title>SchoolEcho 갤러리 스크린샷 #2</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://schoolecho.base44.app</image:loc>
+      <image:title>SchoolEcho 갤러리 스크린샷 #3</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795006990/fnpqzqjx7yu7ldpdryo1.png</image:loc>
+      <image:title>SchoolEcho 테스터 피드백 캡처 #3</image:title>
+      <image:caption>수정완료 되었습니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794453413/ocdkrtohwynxnsvpitth.png</image:loc>
+      <image:title>SchoolEcho 테스터 피드백 캡처 #5</image:title>
+      <image:caption>짱이에요!</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796878950326</loc>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/builder-assets/symbol-orange.png</image:loc>
+      <image:title>솔라리움 대표 스크린샷</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6b0e6b17bc5762bad7476dbb/366fb08d8e9727527eb1c7acd2edf668_logo.png/v1/fit/w_180,h_180/366fb08d8e9727527eb1c7acd2edf668_logo.png</image:loc>
+      <image:title>솔라리움 로고 아이콘</image:title>
+      <image:caption>솔라리움 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
+      <image:title>솔라리움 갤러리 스크린샷 #2</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
+      <image:title>솔라리움 갤러리 스크린샷 #3</image:title>
+      <image:caption>태양계 시뮬레이션</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/?product=app-1798007883031</loc>
     <image:image>
       <image:loc>https://neipkollover.onrender.com/</image:loc>
@@ -657,39 +713,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1794447209771</loc>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/27abee040_1000013899.jpg/v1/fill/w_1200,h_630/27abee040_1000013899.jpg</image:loc>
-      <image:title>SchoolEcho 대표 스크린샷</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/87f66421f_2026-09-11190505.png</image:loc>
-      <image:title>SchoolEcho 로고 아이콘</image:title>
-      <image:caption>SchoolEcho 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://schoolecho.base44.app</image:loc>
-      <image:title>SchoolEcho 갤러리 스크린샷 #2</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://schoolecho.base44.app</image:loc>
-      <image:title>SchoolEcho 갤러리 스크린샷 #3</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794453413/ocdkrtohwynxnsvpitth.png</image:loc>
-      <image:title>SchoolEcho 테스터 피드백 캡처 #1</image:title>
-      <image:caption>짱이에요!</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795006990/fnpqzqjx7yu7ldpdryo1.png</image:loc>
-      <image:title>SchoolEcho 테스터 피드백 캡처 #3</image:title>
-      <image:caption>수정완료 되었습니다.</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/?product=app-1794915128902</loc>
     <image:image>
       <image:loc>https://cozit.app/opengraph-image?f62f20ded988df22</image:loc>
@@ -718,29 +741,6 @@
       <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1796894890/ttddebipeoritmr3jg8t.png</image:loc>
       <image:title>Nano Banana 3 - AI 이미지 스케치 도구 갤러리 스크린샷 #2</image:title>
       <image:caption>AIBanana3</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1796878950326</loc>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/builder-assets/symbol-orange.png</image:loc>
-      <image:title>솔라리움 대표 스크린샷</image:title>
-      <image:caption>태양계 시뮬레이션</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/6b0e6b17bc5762bad7476dbb/366fb08d8e9727527eb1c7acd2edf668_logo.png/v1/fit/w_180,h_180/366fb08d8e9727527eb1c7acd2edf668_logo.png</image:loc>
-      <image:title>솔라리움 로고 아이콘</image:title>
-      <image:caption>솔라리움 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
-      <image:title>솔라리움 갤러리 스크린샷 #2</image:title>
-      <image:caption>태양계 시뮬레이션</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://inquisitive-solaris-orbit-live.base44.app</image:loc>
-      <image:title>솔라리움 갤러리 스크린샷 #3</image:title>
-      <image:caption>태양계 시뮬레이션</image:caption>
     </image:image>
   </url>
   <url>
@@ -1266,18 +1266,10 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
+    <loc>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
       <image:title>장현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/85f833a8-64cd-4cb4-be83-bb83806c1687</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKLzp3v24vvjh_EAZKtfX0ow3x9Lji1z7Llq4u29IC2SLgdy78d=s96-c</image:loc>
-      <image:title>박주형 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
@@ -1290,18 +1282,18 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</loc>
+    <loc>https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</loc>
     <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c</image:loc>
-      <image:title>정우진 빌더 프로필</image:title>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c</image:loc>
+      <image:title>euics 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
+    <loc>https://demonst.vercel.app/builders/9737bd45-4bca-45ec-8062-53edb065d361</loc>
     <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>Hawon Min 빌더 프로필</image:title>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKQhAXMcbJ7Ie1pyiwXe4jT0WqTFtEaRYWyp-zSeqm5e0wQnQ=s96-c</image:loc>
+      <image:title>10202 ID 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
@@ -1314,19 +1306,43 @@
     </image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Hawon Min 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/85f833a8-64cd-4cb4-be83-bb83806c1687</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKLzp3v24vvjh_EAZKtfX0ow3x9Lji1z7Llq4u29IC2SLgdy78d=s96-c</image:loc>
+      <image:title>박주형 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
+      <image:title>장현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c</image:loc>
+      <image:title>정우진 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKYm6PZQaM6a4HgkCT5mwkbiF7Tfa5FybUVXpbDIiNimIlecw=s96-c</image:loc>
       <image:title>신상협 빌더 프로필</image:title>
       <image:caption>1인 개발자</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c</image:loc>
-      <image:title>euics 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>
@@ -1458,14 +1474,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
-      <image:title>장현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/builders/dd194096-bb05-4548-9b09-892b3d4da086</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJmMmiSCxfRMiRoMyPGmnv7Xk1vxtx5Z3toOxI1rwsNPmWFOw=s96-c</image:loc>
@@ -1503,14 +1511,6 @@
       <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
       <image:title>AIBanana3 빌더 프로필</image:title>
       <image:caption>인디 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/9737bd45-4bca-45ec-8062-53edb065d361</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKQhAXMcbJ7Ie1pyiwXe4jT0WqTFtEaRYWyp-zSeqm5e0wQnQ=s96-c</image:loc>
-      <image:title>10202 ID 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>

@@ -7,10 +7,15 @@
 // - Missing product/builder/post -> HTTP 404 with noindex, nofollow (prevents soft-404s)
 
 import { createClient } from '@supabase/supabase-js';
+import {
+  SITE_URL,
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  fetchAllRows,
+} from './_seo-helpers.js';
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://vwtlhgqmndrshjcekhii.supabase.co';
-const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_It2EcGB26YzpEj6vbZQ5-g_GorZe1C5';
-const SITE_URL = 'https://demonst.vercel.app';
+const supabaseUrl = SUPABASE_URL;
+const supabaseKey = SUPABASE_KEY;
 
 const SITE_CATEGORIES = [
   '생산성', 'AI', '개발자 도구', '교육 / 학습', '커뮤니티 / 소셜',
@@ -114,21 +119,21 @@ export default async function handler(req, res) {
   let productUpvotes = [];
 
   try {
-    const [pRes, bRes, fRes, cRes, ccRes, uRes] = await Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(500),
-      supabase.from('builders').select('*').order('updated_at', { ascending: false }).limit(500),
-      supabase.from('feedbacks').select('*').order('created_at', { ascending: false }).limit(500),
-      supabase.from('community_posts').select('*').order('created_at', { ascending: false }).limit(500).then((r) => r, () => ({ data: [] })),
-      supabase.from('community_comments').select('*').order('created_at', { ascending: true }).limit(500).then((r) => r, () => ({ data: [] })),
-      supabase.from('product_upvotes').select('user_id, product_id').limit(2000).then((r) => r, () => ({ data: [] })),
+    const [pData, bData, fData, cData, ccData, uData] = await Promise.all([
+      fetchAllRows(supabase, 'products', '*', 'created_at', false),
+      fetchAllRows(supabase, 'builders', '*', 'updated_at', false),
+      fetchAllRows(supabase, 'feedbacks', '*', 'created_at', false),
+      fetchAllRows(supabase, 'community_posts', '*', 'created_at', false),
+      fetchAllRows(supabase, 'community_comments', '*', 'created_at', true),
+      fetchAllRows(supabase, 'product_upvotes', 'user_id, product_id'),
     ]);
 
-    if (Array.isArray(pRes?.data)) products = pRes.data.filter(isPublicRecord);
-    if (Array.isArray(bRes?.data)) builders = bRes.data.filter(isPublicRecord);
-    if (Array.isArray(fRes?.data)) feedbacks = fRes.data.filter(isPublicRecord);
-    if (Array.isArray(cRes?.data)) communityPosts = cRes.data.filter(isPublicRecord);
-    if (Array.isArray(ccRes?.data)) communityComments = ccRes.data;
-    if (Array.isArray(uRes?.data)) productUpvotes = uRes.data;
+    products = pData.filter(isPublicRecord);
+    builders = bData.filter(isPublicRecord);
+    feedbacks = fData.filter(isPublicRecord);
+    communityPosts = cData.filter(isPublicRecord);
+    communityComments = ccData;
+    productUpvotes = uData;
   } catch (err) {
     console.warn('seo-render supabase warning:', err?.message);
   }

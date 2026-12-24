@@ -1,41 +1,20 @@
 // api/image-sitemap.js
 // Dedicated Google Image Sitemap (/image-sitemap.xml) for Googlebot-Image
-// Indexes EVERY brand image, product icon, product screenshot, gallery screenshot, feedback capture, and builder avatar!
+// Uses .range() pagination so ALL brand, product, gallery, feedback, and builder images are included.
 
 import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.VITE_SUPABASE_URL || 'https://vwtlhgqmndrshjcekhii.supabase.co';
-const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_It2EcGB26YzpEj6vbZQ5-g_GorZe1C5';
-const siteBaseUrl = 'https://demonst.vercel.app';
-
-function escapeXml(unsafe) {
-  if (!unsafe) return '';
-  return String(unsafe)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function normalizeImageUrl(url) {
-  if (!url || typeof url !== 'string') return '';
-  let clean = url.trim().replace(/&amp;/g, '&');
-  if (clean.startsWith('data:') || clean.startsWith('blob:')) return '';
-  if (clean.startsWith('http://demonst.vercel.app')) {
-    clean = clean.replace('http://demonst.vercel.app', 'https://demonst.vercel.app');
-  }
-  if (clean.startsWith('http://') || clean.startsWith('https://')) {
-    try {
-      const u = new URL(clean);
-      if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
-    } catch {
-      return '';
-    }
-    return '';
-  }
-  return `${siteBaseUrl}${clean.startsWith('/') ? '' : '/'}${clean}`;
-}
+import {
+  SITE_URL,
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  fetchAllRows,
+  escapeXml,
+  normalizeImageUrl,
+  isPublicRecord,
+  isValidId,
+  builderProfileUrl,
+  productDetailUrl,
+} from './_seo-helpers.js';
 
 export default async function handler(req, res) {
   let products = [];
@@ -43,49 +22,37 @@ export default async function handler(req, res) {
   let feedbacks = [];
 
   try {
-    const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes, fRes] = await Promise.all([
-      supabase.from('products').select('*').limit(1000),
-      supabase.from('builders').select('id, name, role, bio, avatar').limit(1000),
-      supabase.from('feedbacks').select('id, product_id, author, content, screenshot').limit(1000),
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const [pData, bData, fData] = await Promise.all([
+      fetchAllRows(supabase, 'products', '*', 'created_at', false),
+      fetchAllRows(supabase, 'builders', 'id, name, role, bio, avatar', 'updated_at', false),
+      fetchAllRows(supabase, 'feedbacks', 'id, product_id, author, content, screenshot', 'created_at', false),
     ]);
-    if (Array.isArray(pRes?.data)) products = pRes.data.filter((p) => p && p.id && !p.is_deleted && !p.is_private);
-    if (Array.isArray(bRes?.data)) builders = bRes.data.filter((b) => b && b.id && b.name);
-    if (Array.isArray(fRes?.data)) feedbacks = fRes.data;
+    products = pData.filter((p) => isPublicRecord(p) && isValidId(p.id) && p.title);
+    builders = bData.filter((b) => isPublicRecord(b) && isValidId(b.id) && b.name);
+    feedbacks = fData.filter((f) => isPublicRecord(f));
   } catch (err) {
     console.warn('image-sitemap supabase fetch warning:', err?.message);
   }
 
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- demonst 공식 브랜드 및 아이콘 이미지 -->
-  <url>
-    <loc>${siteBaseUrl}/</loc>
-    <image:image>
-      <image:loc>${siteBaseUrl}/demon-mascot.png</image:loc>
-      <image:title>demonst 공식 마스코트</image:title>
-      <image:caption>인디 메이커 앱 테스트 &amp; 10초 런치패드 demonst 마스코트</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>${siteBaseUrl}/logo.png</image:loc>
-      <image:title>demonst 공식 로고</image:title>
-      <image:caption>사이드 프로젝트 런칭 및 베타 테스터 커뮤니티 demonst 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>${siteBaseUrl}/logo-cropped.png</image:loc>
-      <image:title>demonst 크롭 브랜드 로고</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>${siteBaseUrl}/icon-512.png</image:loc>
-      <image:title>demonst 앱 아이콘 512px</image:title>
-    </image:image>
-  </url>
-`;
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+  xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n`;
+  xml += `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`;
+  xml += `  <url>\n`;
+  xml += `    <loc>${SITE_URL}/</loc>\n`;
+  xml += `    <image:image>\n      <image:loc>${SITE_URL}/demon-mascot.png</image:loc>\n      <image:title>demonst 공식 마스코트</image:title>\n      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드 demonst 마스코트</image:caption>\n    </image:image>\n`;
+  xml += `    <image:image>\n      <image:loc>${SITE_URL}/logo.png</image:loc>\n      <image:title>demonst 공식 로고</image:title>\n      <image:caption>사이드 프로젝트 런칭 및 베타 테스터 커뮤니티 demonst 로고</image:caption>\n    </image:image>\n`;
+  xml += `  </url>\n`;
 
-  // 모든 제품별 아이콘 + 대표 스크린샷 + 갤러리 전체 + 피드백 캡처 이미지
-  products.forEach((p) => {
-    const pUrl = `${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`;
+  const feedbacksByProd = new Map();
+  for (const fb of feedbacks) {
+    if (!fb.product_id || !fb.screenshot) continue;
+    if (!feedbacksByProd.has(fb.product_id)) feedbacksByProd.set(fb.product_id, []);
+    feedbacksByProd.get(fb.product_id).push(fb);
+  }
+
+  for (const p of products) {
+    const pUrl = productDetailUrl(p.id);
     const seen = new Set();
     const imgEntries = [];
 
@@ -105,49 +72,30 @@ export default async function handler(req, res) {
       });
     }
 
-    feedbacks
-      .filter((fb) => fb.product_id === p.id || (p.slug && fb.product_id === p.slug))
-      .forEach((fb, idx) => {
-        if (fb.screenshot) {
-          addImg(fb.screenshot, `${p.title} 테스터 ${fb.author || '유저'} 리뷰 캡처 #${idx + 1}`, fb.content?.slice(0, 120) || p.title);
-        }
-      });
+    const fbList = [
+      ...(feedbacksByProd.get(p.id) || []),
+      ...(p.slug && p.slug !== p.id ? feedbacksByProd.get(p.slug) || [] : []),
+    ];
+    fbList.forEach((fb, idx) => {
+      addImg(fb.screenshot, `${p.title} 테스터 ${fb.author || '유저'} 리뷰 캡처 #${idx + 1}`, fb.content?.slice(0, 120) || p.title);
+    });
 
     if (imgEntries.length > 0) {
-      xml += `  <url>
-    <loc>${escapeXml(pUrl)}</loc>
-`;
-      imgEntries.forEach((img) => {
-        xml += `    <image:image>
-      <image:loc>${escapeXml(img.url)}</image:loc>
-      <image:title>${escapeXml(img.title)}</image:title>
-      <image:caption>${escapeXml(img.caption)}</image:caption>
-    </image:image>
-`;
-      });
-      xml += `  </url>
-`;
+      xml += `  <url>\n    <loc>${escapeXml(pUrl)}</loc>\n`;
+      for (const img of imgEntries) {
+        xml += `    <image:image>\n      <image:loc>${escapeXml(img.url)}</image:loc>\n      <image:title>${escapeXml(img.title)}</image:title>\n      <image:caption>${escapeXml(img.caption)}</image:caption>\n    </image:image>\n`;
+      }
+      xml += `  </url>\n`;
     }
-  });
+  }
 
-  // 모든 빌더 프로필 아바타 이미지 (/builders/:id)
-  builders.forEach((b) => {
+  for (const b of builders) {
     const avatarUrl = normalizeImageUrl(b.avatar);
-    if (!avatarUrl) return;
-    const bUrl = `${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`;
-    xml += `  <url>
-    <loc>${escapeXml(bUrl)}</loc>
-    <image:image>
-      <image:loc>${escapeXml(avatarUrl)}</image:loc>
-      <image:title>${escapeXml(b.name)} 빌더 프로필 사진</image:title>
-      <image:caption>${escapeXml(b.name)} (${escapeXml(b.role || '인디 메이커')}) - ${escapeXml(b.bio || 'demonst 메이커')}</image:caption>
-    </image:image>
-  </url>
-`;
-  });
+    if (!avatarUrl) continue;
+    xml += `  <url>\n    <loc>${escapeXml(builderProfileUrl(b.id))}</loc>\n    <image:image>\n      <image:loc>${escapeXml(avatarUrl)}</image:loc>\n      <image:title>${escapeXml(b.name)} 빌더 프로필 사진</image:title>\n      <image:caption>${escapeXml(b.name)} (${escapeXml(b.role || '인디 메이커')}) - ${escapeXml(b.bio || 'demonst 메이커')}</image:caption>\n    </image:image>\n  </url>\n`;
+  }
 
-  xml += `</urlset>
-`;
+  xml += `</urlset>\n`;
 
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'index, follow');
