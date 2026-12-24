@@ -1559,7 +1559,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setUser(updatedUser);
     localStorage.setItem('demon_user', JSON.stringify(updatedUser));
     syncUserToBuilders(updatedUser);
-    pingSearchEngines().catch(() => {});
+    pingSearchEngines({ builderId: updatedUser.id }).catch(() => {});
   };
 
   // Follow / Unfollow builder (persisted to builder_follows table when available + localStorage fallback)
@@ -1826,7 +1826,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Save to Supabase DB in background
     insertCommunityPostToDB(newPost).catch((err) => console.warn('Supabase community save error:', err));
-    pingSearchEngines().catch(() => {});
+    pingSearchEngines({ postId: newPost.id }).catch(() => {});
 
     // Live platform activity
     addNotification({
@@ -2370,6 +2370,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return next;
     });
     deleteCommunityPostFromDB(postId).catch((err: any) => console.warn('Supabase deleteCommunityPost error:', err));
+    pingSearchEngines().catch(() => {});
     showToast('게시글이 삭제되었습니다.');
   };
 

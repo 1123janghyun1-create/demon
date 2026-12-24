@@ -1,12 +1,31 @@
 /**
  * Googlebot & Search Engine Auto-Crawl Pinger
- * demonst에 신규 프로젝트나 프로필이 등록/수정될 때 구글봇에 즉시 재크롤링 신호를 전송합니다.
+ * 신규 프로젝트 / 빌더 프로필 / 커뮤니티 글 등록·수정 시 즉시 검색엔진 갱신 신호를 전송합니다.
+ * INDEXNOW_KEY 미설정 시 서버에서 IndexNow 전송은 조용히 건너뜁니다.
  */
 
-export async function pingSearchEngines(productId?: string): Promise<boolean> {
-  const sitemapUrl = 'https://demonst.vercel.app/sitemap.xml';
-  const productUrl = productId ? `https://demonst.vercel.app/?product=${encodeURIComponent(productId)}` : undefined;
-  console.log('🤖 [SEO] 구글봇 및 검색엔진 자동 크롤링 핑 신호 발송 중...', productUrl || '');
+export interface PingTarget {
+  productId?: string;
+  builderId?: string;
+  postId?: string;
+}
+
+export async function pingSearchEngines(target?: string | PingTarget): Promise<boolean> {
+  const siteBaseUrl = 'https://demonst.vercel.app';
+  const sitemapUrl = `${siteBaseUrl}/sitemap.xml`;
+
+  const resolved: PingTarget =
+    typeof target === 'string' ? { productId: target } : target || {};
+
+  const productUrl = resolved.productId
+    ? `${siteBaseUrl}/?product=${encodeURIComponent(resolved.productId)}`
+    : undefined;
+  const builderUrl = resolved.builderId
+    ? `${siteBaseUrl}/builders/${encodeURIComponent(resolved.builderId)}`
+    : undefined;
+  const postUrl = resolved.postId
+    ? `${siteBaseUrl}/?post=${encodeURIComponent(resolved.postId)}`
+    : undefined;
 
   let success = false;
 
@@ -15,11 +34,9 @@ export async function pingSearchEngines(productId?: string): Promise<boolean> {
     const res = await fetch('/api/ping', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ sitemapUrl, productUrl }),
+      body: JSON.stringify({ sitemapUrl, productUrl, builderUrl, postUrl }),
     });
     if (res.ok) {
-      const data = await res.json();
-      console.log('✅ [SEO] Vercel Serverless를 통한 검색엔진 핑 완료:', data);
       success = true;
     }
   } catch {
@@ -30,7 +47,7 @@ export async function pingSearchEngines(productId?: string): Promise<boolean> {
   try {
     const feedBody = new URLSearchParams({
       'hub.mode': 'publish',
-      'hub.url': 'https://demonst.vercel.app/feed.xml',
+      'hub.url': `${siteBaseUrl}/feed.xml`,
     });
     fetch('https://pubsubhubbub.appspot.com/', {
       method: 'POST',
