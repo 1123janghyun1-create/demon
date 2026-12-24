@@ -38,6 +38,22 @@ function formatDate(iso) {
   return d.toISOString().split('T')[0];
 }
 
+async function fetchAllRows(supabase, table, select = '*', orderCol = null) {
+  const PAGE_SIZE = 1000;
+  const rows = [];
+  let from = 0;
+  while (true) {
+    let q = supabase.from(table).select(select).range(from, from + PAGE_SIZE - 1);
+    if (orderCol) q = q.order(orderCol, { ascending: false });
+    const { data, error } = await q;
+    if (error || !Array.isArray(data) || data.length === 0) break;
+    rows.push(...data);
+    if (data.length < PAGE_SIZE) break;
+    from += PAGE_SIZE;
+  }
+  return rows;
+}
+
 async function generate() {
   console.log('🤖 Googlebot & Googlebot-Image용 정제된 sitemap.xml & image-sitemap.xml 생성 중...');
 
@@ -48,16 +64,16 @@ async function generate() {
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes, fRes, cRes] = await Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }).limit(1000),
-      supabase.from('builders').select('id, name, role, avatar, updated_at').order('updated_at', { ascending: false }).limit(1000),
-      supabase.from('feedbacks').select('id, product_id, content, screenshot, created_at').limit(1000),
-      supabase.from('community_posts').select('id, title, created_at').order('created_at', { ascending: false }).limit(1000),
+    const [pData, bData, fData, cData] = await Promise.all([
+      fetchAllRows(supabase, 'products', '*', 'created_at'),
+      fetchAllRows(supabase, 'builders', 'id, name, role, avatar, updated_at', 'updated_at'),
+      fetchAllRows(supabase, 'feedbacks', 'id, product_id, content, screenshot, created_at', 'created_at'),
+      fetchAllRows(supabase, 'community_posts', 'id, title, created_at', 'created_at'),
     ]);
-    if (Array.isArray(pRes?.data)) products = pRes.data.filter((p) => p && p.id && p.title && !p.is_deleted && !p.is_private);
-    if (Array.isArray(bRes?.data)) builders = bRes.data.filter((b) => b && b.id && b.name);
-    if (Array.isArray(fRes?.data)) feedbacks = fRes.data;
-    if (Array.isArray(cRes?.data)) communityPosts = cRes.data.filter((c) => c && c.id && c.title);
+    products = pData.filter((p) => p && p.id && p.title && !p.is_deleted && !p.is_private);
+    builders = bData.filter((b) => b && b.id && b.name);
+    feedbacks = fData;
+    communityPosts = cData.filter((c) => c && c.id && c.title);
   } catch (err) {
     console.warn('Supabase fetch failed during sitemap generation, using local cache:', err?.message);
   }

@@ -8,6 +8,20 @@ const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_It2EcG
 const siteBaseUrl = 'https://demonst.vercel.app';
 const INDEXNOW_KEY = 'a1b2c3d4e5f64789a0b1c2d3e4f56789';
 
+async function fetchAllIds(supabase, table) {
+  const PAGE_SIZE = 1000;
+  const rows = [];
+  let from = 0;
+  while (true) {
+    const { data, error } = await supabase.from(table).select('id').range(from, from + PAGE_SIZE - 1);
+    if (error || !Array.isArray(data) || data.length === 0) break;
+    rows.push(...data);
+    if (data.length < PAGE_SIZE) break;
+    from += PAGE_SIZE;
+  }
+  return rows;
+}
+
 async function pingSearchEngines() {
   console.log('🚀 검색엔진에 IndexNow & Google WebSub 자동 크롤링 요청 전송 중...');
 
@@ -25,26 +39,20 @@ async function pingSearchEngines() {
 
   try {
     const supabase = createClient(supabaseUrl, supabaseKey);
-    const [pRes, bRes, cRes] = await Promise.all([
-      supabase.from('products').select('id').limit(500),
-      supabase.from('builders').select('id').limit(500),
-      supabase.from('community_posts').select('id').limit(500),
+    const [pData, bData, cData] = await Promise.all([
+      fetchAllIds(supabase, 'products'),
+      fetchAllIds(supabase, 'builders'),
+      fetchAllIds(supabase, 'community_posts'),
     ]);
-    if (Array.isArray(pRes?.data)) {
-      pRes.data.forEach((p) => {
-        if (p?.id) urlList.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`);
-      });
-    }
-    if (Array.isArray(cRes?.data)) {
-      cRes.data.forEach((c) => {
-        if (c?.id) urlList.push(`${siteBaseUrl}/?post=${encodeURIComponent(c.id)}`);
-      });
-    }
-    if (Array.isArray(bRes?.data)) {
-      bRes.data.forEach((b) => {
-        if (b?.id) urlList.push(`${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`);
-      });
-    }
+    pData.forEach((p) => {
+      if (p?.id) urlList.push(`${siteBaseUrl}/?product=${encodeURIComponent(p.id)}`);
+    });
+    cData.forEach((c) => {
+      if (c?.id) urlList.push(`${siteBaseUrl}/?post=${encodeURIComponent(c.id)}`);
+    });
+    bData.forEach((b) => {
+      if (b?.id) urlList.push(`${siteBaseUrl}/builders/${encodeURIComponent(b.id)}`);
+    });
   } catch (err) {
     console.warn('  ℹ Supabase URL fetch warning:', err?.message);
   }
