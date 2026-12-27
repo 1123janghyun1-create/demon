@@ -776,8 +776,11 @@ export default async function handler(req, res) {
   <meta name="googlebot" content="${esc(robotsDirective)}" />
   <meta name="google-site-verification" content="iZ6VZNowD0Vd0tA5xgO_Djd5W5j0domZLYzSkZ4ZN84" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <link rel="alternate" hreflang="ko" href="${esc(canonicalUrl)}" />
+  <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}" />
   <link rel="alternate" type="application/rss+xml" title="demonst 최신 사이드 프로젝트 피드" href="${SITE_URL}/feed.xml" />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="${SITE_URL}/sitemap.xml" />
+  <link rel="sitemap" type="application/xml" title="Google Image Sitemap" href="${SITE_URL}/image-sitemap.xml" />
 
   <meta property="og:type" content="${ogType}" />
   <meta property="og:site_name" content="demonst" />
@@ -785,6 +788,7 @@ export default async function handler(req, res) {
   <meta property="og:description" content="${esc(pageDesc)}" />
   <meta property="og:url" content="${esc(canonicalUrl)}" />
   <meta property="og:image" content="${esc(ogImage)}" />
+  ${ogImage.startsWith('https://') ? `<meta property="og:image:secure_url" content="${esc(ogImage)}" />` : ''}
   <meta property="og:image:alt" content="${esc(ogImageAlt)}" />
   <meta property="og:locale" content="ko_KR" />
   ${publishedTime ? `<meta property="article:published_time" content="${esc(publishedTime)}" />` : ''}
@@ -831,7 +835,6 @@ export default async function handler(req, res) {
       <ul>
         ${products
           .filter((p) => !targetProduct || p.id !== targetProduct.id)
-          .slice(0, 20)
           .map((p) => `<li><a href="${SITE_URL}/?product=${encodeURIComponent(p.id)}">${esc(p.title)}</a> — ${esc(p.tagline || p.category || '사이드 프로젝트')}</li>`)
           .join('')}
       </ul>

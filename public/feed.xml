@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>demonst — 인디 메이커 앱 테스트 &amp; 런치패드</title>
     <link>https://demonst.vercel.app/</link>
-    <description>사이드 프로젝트와 인디 메이커를 위한 앱 테스트 &amp; 런치패드 플랫폼. 실제 피드백을 모으고 함께 성장하세요.</description>
+    <description>사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트, 베타 피드백, 10초 런치패드 실시간 피드</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 24 Dec 2026 09:54:40 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:41:27 GMT</lastBuildDate>
     <atom:link href="https://demonst.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://demonst.vercel.app/demon-mascot.png</url>
@@ -13,7 +15,740 @@
       <link>https://demonst.vercel.app/</link>
     </image>
     <item>
-      <title>우리집 모아성 — 집안일을 눈에 보이게 하는 방법</title>
+      <title>[신규 앱] PageRivet — AI와 MCP로 협업하는 웹 에디터</title>
+      <link>https://demonst.vercel.app/?product=app-1798364222212</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798364222212</guid>
+      <description>### 💡 서비스 핵심 개요
+**PageRivet**(pagerivet.app)은(는) 정적 웹 프로젝트의 개발과 AI 협업을 하나로 연결합니다.
+
+PageRivet은 정적 웹 프로젝트의 편집과 확인, 그리고 사용자가 선택한 AI와의 협업을 하나의 흐름으로 연결합니다.
+
+PageRivet 소개 주요 기능 MCP &amp; AI 협업
+
+웹 프로젝트 제작과 AI 협업을 하나의 안전한 작업 흐름으로 연결합니다.
+
+AI만으로도 웹사이트의 코드를 만들고 수정할 수 있습니다.
+
+PageRivet은 AI를 대신하는 프로그램이 아니라, AI가 수정한 내용을 사용자가 직접 확인하고 관리할 수 있도록 도와주는 도구 입니다.
+
+### ✨ 실제 사이트 심층 분석 — 핵심 기능 및 상세 구성
+1. **소개 · PageRivet**: 메</description>
+      <category>AI</category>
+      <pubDate>Sun, 27 Dec 2026 09:36:55 GMT</pubDate>
+      <media:content url="https://image.thum.io/get/width/1280/crop/800/noanimate/https://pagerivet.app/" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Cozit — Meet users. Build together.</title>
+      <link>https://demonst.vercel.app/?product=app-1794915128902</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794915128902</guid>
+      <description>안녕하세요. 저는 사이드 프로젝트를 만들어 공유하고, 사용자를 모으며 피드백을 얻을 수 있는 플랫폼 cozit을 만들고 있는 개발자 hawon min입니다. 프로젝트를 올린 뒤에도 지속적으로 사용자와 연결될 수 있는 것을 목표로 하고 있습니다.
+
+사이드 프로젝트를 만들면서 이런 경험 한 번쯤 있으셨을 것 같습니다.
+
+열심히 만들어서 런칭은 했는데 막상 첫 사용자를 찾기가 어렵고, 어디에 홍보해야 할지도 막막하고요. 어렵게 사용자를 만나도 피드백이 한두 번 오고 끝나버리는 경우도 많습니다.
+저 역시 프로젝트를 운영하면서 가장 어려웠던 게 만드는 것보다 사람을 모으고, 그 사람들과 계속 이야기를 이어가는 것이었습니다.
+
+그래서 Cozit은 단순히 프로젝트를 한 번 올리고 끝나는 곳이 아니라, 올린 이후의 과정을</description>
+      <category>커뮤니티 / 소셜</category>
+      <pubDate>Sun, 27 Dec 2026 00:38:36 GMT</pubDate>
+      <media:content url="https://cozit.app/opengraph-image?f62f20ded988df22" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 위드아이 — 수유실·기저귀 교환대·유모차로 거르는 전국 1,514곳 나들이 지도 — 출발지 기준 이동 시간까지</title>
+      <link>https://demonst.vercel.app/?product=app-1798271199698</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798271199698</guid>
+      <description>## 이런 분께
+
+아이 데리고 주말에 어디 갈지 고를 때마다 수유실·유모차·기저귀 교환대를 하나씩 검색하고 있다면.
+
+## 무엇을 하나요
+
+- 출발지를 넣으면 전국 1,514곳까지 차로 몇 분 걸리는지 붙습니다.
+- 수유실·기저귀 교환대·유모차 여부·실내외로 거를 수 있습니다.
+- 서울 주요 장소는 실시간 인구데이터로 혼잡도도 보여 줍니다.
+- 새 앱을 설치하지 않아도 토스 앱에서 &apos;위드아이&apos;를 검색하면 바로 열립니다. 회원가입 없이 무료입니다.
+
+## 묻고 싶은 것
+
+아이와 나들이 갈 때 가장 먼저 보는 조건은 무엇인가요?</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Sat, 26 Dec 2026 07:46:39 GMT</pubDate>
+      <media:content url="https://s3.ap-northeast-2.amazonaws.com/s3.apps-in-toss-bucket/appsintoss/share-og/125886/v4/ff6e8ab4b0667022554dfbf035479ba901b49fd65cc881aac856838a975e6e65.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 입국 면세 도우미 — 16개국 입국 면세 한도·관부가세·항공 지연 보상까지 한 화면에 정리한 무료 계산기</title>
+      <link>https://demonst.vercel.app/?product=app-1798271100220</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798271100220</guid>
+      <description>## 이런 분께
+
+해외여행 다녀와서 사 온 선물이나 해외직구 물품이 면세 한도를 넘는지 매번 검색하고 있다면.
+
+## 무엇을 하나요
+
+- 출국국과 여행국만 고르면 16개국 입국 면세 한도와 택스리펀 기준, 귀국 세관 한도가 나옵니다.
+- 관부가세 계산 결과를 바로 볼 수 있습니다.
+- EU261·UK261·한국 국제선 지연 보상 기준도 같이 확인할 수 있습니다.
+- 새 앱을 설치하지 않아도 토스 앱에서 &apos;입국 면세 도우미&apos;를 검색하면 바로 열립니다. 회원가입 없이 무료입니다.
+
+## 묻고 싶은 것
+
+면세 한도가 헷갈릴 때 어떤 계산부터 해보시나요?</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Sat, 26 Dec 2026 07:45:00 GMT</pubDate>
+      <media:content url="https://s3.ap-northeast-2.amazonaws.com/s3.apps-in-toss-bucket/appsintoss/share-og/124086/v4/e70535836edd4e673d00026bbaa28363214eeaaba2e01a4ce6fb48cd6fabc3ea.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 서울쉘프 한국여행 — 테마와 일수만 고르면 일별 코스·이동 동선·예상 비용표가 나오는 국내 여행 플래너 (24개 지역)</title>
+      <link>https://demonst.vercel.app/?product=app-1798271003940</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798271003940</guid>
+      <description>## 이런 분께
+
+지방에서 올라온 친구가 서울 3일 일정을 짜 달라고 해서, 검색을 몇 번 돌리다 지쳤다면.
+
+## 무엇을 하나요
+
+- 지역과 테마, 일수만 고르면 전국 24개 지역의 일별 추천 코스가 나옵니다.
+- 이동 동선과 구간별 이동 방법, 예상 비용표를 한 화면에서 볼 수 있습니다.
+- 새 앱을 설치하지 않아도 토스 앱에서 &apos;서울쉘프 한국여행&apos;을 검색하면 바로 열립니다. 회원가입 없이 무료입니다.
+
+## 묻고 싶은 것
+
+국내여행 일정을 짤 때 날짜와 동선 중 어느 쪽을 먼저 정하시나요?</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Sat, 26 Dec 2026 07:43:24 GMT</pubDate>
+      <media:content url="https://s3.ap-northeast-2.amazonaws.com/s3.apps-in-toss-bucket/appsintoss/share-og/123496/v4/b3dd61eb43726020042ad18f06e57d5d809a4d361496ffcf0c031c93321414ab.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 트립쉘프 해외여행 — 해외여행 일정·경비를 토스 안에서 바로 (21개국 73개 도시)</title>
+      <link>https://demonst.vercel.app/?product=app-1798270894650</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798270894650</guid>
+      <description>## 이런 분께
+
+해외여행 일정표를 만들다가 엑셀을 닫아 버린 적이 있다면.
+
+## 무엇을 하나요
+
+- 여행지와 일수, 인원만 고르면 21개국 73개 도시의 일별 추천 코스가 나옵니다.
+- 구간별 이동 시간과 방법, 예상 비용표를 한 화면에서 볼 수 있습니다.
+- 일정을 더하거나 순서를 바꾸고, 시작 시각과 체류 시간을 조정할 수 있습니다.
+- 새 앱을 설치하지 않아도 토스 앱에서 &apos;트립쉘프 해외여행&apos;을 검색하면 바로 열립니다. 회원가입 없이 무료입니다.
+
+## 묻고 싶은 것
+
+일정을 짤 때 이동 시간과 비용 중 어느 쪽을 더 먼저 보시나요?</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Sat, 26 Dec 2026 07:41:34 GMT</pubDate>
+      <media:content url="https://s3.ap-northeast-2.amazonaws.com/s3.apps-in-toss-bucket/appsintoss/share-og/123495/v4/ee882d3081366a04daef822e1109082e8fd017d097c90043064cbbe82478d468.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 똑디 (DDOK&apos;D) 견적 스튜디오 — 인쇄·제조·인테리어·에이전시 견적서 자동 계산·A4 PDF 발행</title>
+      <link>https://demonst.vercel.app/?product=app-1798251570084</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798251570084</guid>
+      <description>인쇄·제조·인테리어·에이전시 등 옵션 조합이 많은 견적서를 자동 계산하고 회사 로고를 넣은 A4 PDF로 바로 발행하는 도구입니다. 가입 없이 샘플 견적과 DEMO PDF(최대 5개 품목)를 무료 체험할 수 있으며 정식 구독은 월 29,000원(VAT 포함)입니다. 제작사: 똑디(DDOK&apos;D).
+
+## 주요 기능
+- **회사 단가표·옵션 설정**: 품목, 규격, 수량 조건, 옵션 조합별 단가를 등록하거나 CSV·구글 시트로 가져옵니다.
+- **금액 자동 계산**: 품목 금액, 할인 적용 후 공급가액, 부가세, 총 견적금액을 계산합니다.
+- **견적서 검토·PDF 발행**: 회사 로고와 발행자 정보를 반영한 A4 미리보기 후 PDF로 받습니다.
+
+## 무료 체험과 구독
+- 가입 없이 샘플 견적과 DEMO PD</description>
+      <category>생산성</category>
+      <pubDate>Sat, 26 Dec 2026 02:19:30 GMT</pubDate>
+      <media:content url="https://ddokd.com/assets/solutions/quote.webp" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] demonst — 인디 메이커 앱 테스트 &amp; 런치패드</title>
+      <link>https://demonst.vercel.app/?product=app-1794438607026</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794438607026</guid>
+      <description>### 💡 서비스 핵심 개요
+**demonst**은(는) 사이드 프로젝트와 인디 메이커를 위한 앱 테스트 &amp; 런치패드 플랫폼. 실제 사용자 피드백을 모으고 함께 성장하세요.
+
+인터넷과 디지털 도구가 고도화됨에 따라 사용자가 직면하는 복잡한 절차와 정보 파편화 문제를 해결하고, 누구나 웹 브라우저에서 가장 직관적이고 매끄럽게 핵심 목적을 달성할 수 있도록 설계되었습니다. 메이커의 정밀한 개발 철학과 사용자 피드백을 기반으로 지속적인 개선을 이어가고 있습니다.
+
+### ✨ 사이트 분석 기반 주요 핵심 기능 &amp; 시스템
+1. **demonst 핵심 엔진 &amp; 직관적 접근성**: 별도의 프로그램 설치 없이 모바일 및 PC 브라우저에서 즉시 접속하여 모든 핵심 기능을 편리하게 이용할 수 있습니다.
+2. **실시간 인터</description>
+      <category>생산성</category>
+      <pubDate>Sat, 26 Dec 2026 00:59:37 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] roket box — 3D 로켓 제작·우주 비행 시뮬레이터</title>
+      <link>https://demonst.vercel.app/?product=app-1796166153620</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796166153620</guid>
+      <description>### 💡 서비스 핵심 개요
+**roket box**(roketbox.vercel.app)은(는) 빈 발사대에서 로켓을 직접 설계하고, 엔진·연료·중력을 계산하는 3D 우주 비행 시뮬레이션을 경험하세요.
+
+### ✨ 실제 사이트 심층 분석 — 핵심 기능 및 상세 구성
+- 현재 `https://roketbox.vercel.app`에서 직접 접속해 핵심 기능을 체험할 수 있으며, 아래 멀티 페이지 탐색 결과와 스크린샷을 통해 실제 구성을 확인할 수 있습니다.
+
+### 🛠️ 요금제 · 기술 환경 · 연동 정보
+- **감지된 기술 스택 &amp; 인프라**: Vercel
+- **구조화 메타데이터**: 카테고리: GameApplication
+
+### 🔍 베타 테스터 집중 점검 포인트
+- **[핵심 온보딩 경험]**: </description>
+      <category>생산성</category>
+      <pubDate>Sat, 26 Dec 2026 00:59:32 GMT</pubDate>
+      <media:content url="https://roketbox.vercel.app/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] NEON SPIRE — 2D Canvas Platformer</title>
+      <link>https://demonst.vercel.app/?product=app-1795503632914</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795503632914</guid>
+      <description>### 💡 서비스 핵심 개요
+**NEON SPIRE**(hawonmin.base44.app)은(는) 캔버스와 바닐라 자바스크립트로 만든 네온 2D 플랫포머 점프맵. 가변 점프, 코요테 타임, 점프 버퍼링과 1000개 스테이지, 구글 로그인 진행 저장.
+
+1000 stages · canvas platformer
+
+1000개의 스테이지를 돌파해 정상에 닿으세요.
+
+갈수록 좁아지고, 빨라지고, 잔혹해집니다.
+
+로그인은 선택 사항 입니다. 로그인하지 않아도 모든 스테이지를 플레이할 수 있습니다. 로그인하면 도달한 스테이지가 계정에 저장되어 접속을 끊거나 다른 기기에서 접속해도 이어서 플레이할 수 있고, 저장된 진행 상황을 초기화할 수도 있습니다.
+
+로그인은 화면 우측 상단의 계정 버튼에서 언제든 할 수 있습니다.</description>
+      <category>생산성</category>
+      <pubDate>Sat, 26 Dec 2026 00:59:30 GMT</pubDate>
+      <media:content url="https://image.thum.io/get/width/480/crop/854/noanimate/https://hawonmin.base44.app" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 세이챗 (SayChat) — 30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</title>
+      <link>https://demonst.vercel.app/?product=app-1795640249987</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795640249987</guid>
+      <description>### 세이챗(SayChat) — 30~70대 100% 수락제 동네친구 채팅앱
+
+안녕하세요, 30~70대 성인을 위한 동네친구·일상 대화 채팅앱 &apos;세이챗(SayChat)&apos;을 직접 만들어 출시했습니다.
+
+무작정 날아오는 랜덤채팅이나 부담스러운 오픈채팅이 아니라, 내가 수락한 사람과만 대화하는 100% 수락제 채팅앱입니다.
+
+### 주요 기능
+- 30대~70대 연령대별·동네 기반 친구 찾기
+- 원치 않는 쪽지·메시지 차단 (100% 수락제)
+- 매일 업데이트되는 별자리 운세·바이오리듬 궁합 점수
+- 사진 전송, 유튜브 링크 공유, 구글/카카오 간편가입
+
+### 이런 분께 권합니다
+- 랜덤채팅·데이팅앱의 무차별 접근이 부담스러운 분
+- 비슷한 나이, 가까운 동네 친구와 편하게 이야기하고 싶은 분
+- 가입은 무료이</description>
+      <category>커뮤니티 / 소셜</category>
+      <pubDate>Sat, 26 Dec 2026 00:18:35 GMT</pubDate>
+      <media:content url="https://play-lh.googleusercontent.com/eJD-yTjpAdx_dGD6zNAU9Nq9JKb5gOC8ny0HTcfpywG7mSUgFr6p-ABzMhTCUJ83oNQJFuh0lMYAAAJjeHCM_w=s0-br30" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 달도장 - 운세·사주·궁합·만세력 — 생일만 넣으면 무료로 보는 내 사주, 2027 정미년 신년운세·토정비결·궁합.</title>
+      <link>https://demonst.vercel.app/?product=app-1798201746683</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798201746683</guid>
+      <description>### 💡 서비스 핵심 개요
+**달도장 · 무료 사주·2027 신년운세**(saju.xipicks.com)은(는) 생일만 넣으면 무료로 보는 내 사주, 2027 정미년 신년운세·토정비결·궁합. 절기까지 맞춘 만세력으로 셈해요.
+
+Daldojang saju readings are available in Korean only.
+
+Play fortune games › Read the saju guide in English ›
+
+태어난 날의 하늘에 새겨진 당신만의 결로, 인연과 오늘, 다가올 때를 함께 읽어 드려요.
+
+생일은 이 기기에서만 계산해요 ·기본 풀이는 늘 무료
+
+생일 없이 먼저 둘러볼게요 › 명리 보는 분이세요? 전문가 모드로 시작 ›
+
+### ✨ 실제 사이트 심층 분석 — 핵심 기능 및 상세 구성
+1</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Fri, 25 Dec 2026 12:29:06 GMT</pubDate>
+      <media:content url="https://saju.xipicks.com/og.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 와글와글 세포전 — 이동과 집결 한 박자로 30종 특수 세포 군단을 지휘하는 실시간 웹 PvP</title>
+      <link>https://demonst.vercel.app/?product=app-1798192271393</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798192271393</guid>
+      <description>### 🧬 와글와글 세포전 — 싸움은 세포가, 승부는 움직임이
+**와글와글 세포전**(waggle.games)은 설치나 회원가입 없이 PC·모바일 브라우저에서 게스트로 10초 만에 입장할 수 있는 **실시간 멀티플레이어 세포 군집 PvP 생존 게임**입니다.
+
+지렁이류 io 게임의 직관적인 조작감은 살리면서, 몸길이 대신 세포 군단의 머릿수를 불리고 30종 특수 세포를 조합하는 로그라이크 전술을 결합했습니다.
+
+### 🎮 핵심 플레이 재미
+- **이동 + 집결, 단 두 가지 조작:** 대장 세포가 움직이면 세포 군단이 뒤따르며 가까운 적과 자동으로 교전합니다. **집결(Space / 좌클릭 / 모바일 버튼)**을 누르면 세포들이 공격을 멈추고 대장 주위로 뭉쳐 안전하게 후퇴하거나, 빈틈이 열릴 때 집결을</description>
+      <category>게임 / 엔터</category>
+      <pubDate>Fri, 25 Dec 2026 09:51:11 GMT</pubDate>
+      <media:content url="https://www.waggle.games/open-graph.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 차트 감 잡기 — 지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</title>
+      <link>https://demonst.vercel.app/?product=app-1797227148437</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797227148437</guid>
+      <description>### 지난 차트로 다음 봉을 맞혀 보는 연습 앱
+
+미국 지수 ETF의 실제 지난 차트를 보여 주고, 가려진 다음 날 움직임을 매수·관망·매도 중 하나로 맞혀 보는 연습 앱입니다. 모두 이미 지나간 구간이라 부담 없이 연습할 수 있습니다.
+
+### 이렇게 동작해요
+- 하루 10문제가 나오고, 고르면 가려진 다음 봉과 비슷한 과거 구간의 흐름을 함께 보여 줍니다.
+- 연속으로 맞히면 점수가 커지고, 봇 점수와 비교할 수 있습니다.
+- 이동평균·RSI 같은 지표는 켜고 끌 수 있습니다.
+- 푼 만큼 도토리를 모아 내 방을 꾸밀 수 있습니다.
+### 여는 방법
+휴대폰 토스 앱에서 아래 링크를 열면 설치나 회원가입 없이 바로 실행됩니다. PC 브라우저에서 열면 토스 홈으로 이동하니 휴대폰에서 열어 주세요. 토스 검</description>
+      <category>금융 / 핀테크</category>
+      <pubDate>Fri, 25 Dec 2026 05:39:00 GMT</pubDate>
+      <media:content url="https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_1.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 파랑새 상담실 — 하루 한 번, 하고 싶은 이야기부터 천천히 들어줘요</title>
+      <link>https://demonst.vercel.app/?product=app-1798123970901</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798123970901</guid>
+      <description>나를 알아가는 루시의 상담, 파랑새 상담실.
+
+하루 한 번, 하고 싶은 이야기부터 천천히 들어줘요. 끝나면 파랑새의 편지가 와요.
+
+· 하루 한 번의 상담 세션 — 하고 싶은 이야기부터 천천히 들어줘요
+· 끝나면 파랑새의 편지가 도착해요
+
+이곳은 마음 정리 도구예요. 실제 상담사를 대체하지 않아요.
+위기 상황이면 109 · 1577-0199
+카카오 로그인으로 시작해요.
+
+https://simrisangdamsil-app.onrender.com
+
+#파랑새상담실 #AI상담 #심리상담 #마음정리 #루시</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Thu, 24 Dec 2026 14:52:51 GMT</pubDate>
+      <media:content url="https://image.thum.io/get/width/1280/crop/800/noanimate/https://simrisangdamsil-app.onrender.com" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] SchoolEcho — 중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</title>
+      <link>https://demonst.vercel.app/?product=app-1794447209771</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794447209771</guid>
+      <description>### 💡 서비스 핵심 개요
+**SchoolEcho**은(는) 중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미. 실시간 급식 정보와 시간표 확인부터 우리 반만의 소중한 추억을 영구 보관하는 프라이빗 커뮤니티를 한곳에서 경험하세요.
+
+인터넷과 디지털 도구가 고도화됨에 따라 사용자가 직면하는 복잡한 절차와 정보 파편화 문제를 해결하고, 누구나 웹 브라우저에서 가장 직관적이고 매끄럽게 핵심 목적을 달성할 수 있도록 설계되었습니다. 메이커의 정밀한 개발 철학과 사용자 피드백을 기반으로 지속적인 개선을 이어가고 있습니다.
+
+### ✨ 사이트 분석 기반 주요 핵심 기능 &amp; 시스템
+1. **SchoolEcho**: 직관적인 인터페이스와 실시간 웹 기술을 바탕으로, 사용자가 필요로 하는 </description>
+      <category>교육 / 학습</category>
+      <pubDate>Thu, 24 Dec 2026 07:40:58 GMT</pubDate>
+      <media:content url="https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/27abee040_1000013899.jpg/v1/fill/w_1200,h_630/27abee040_1000013899.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 솔라리움 — 태양계 시뮬레이션</title>
+      <link>https://demonst.vercel.app/?product=app-1796878950326</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796878950326</guid>
+      <description>### 💡 서비스 핵심 개요
+**솔라리움**(inquisitive-solaris-orbit-live.base44.app)은(는) 실제 공전 주기로 돌아가는 태양계를 탐험하세요. 행성을 클릭해 정보를 보고, 3D 표면을 가까이에서 감상하세요.
+
+공전 주기는 실제 비율입니다. 시간 배속만 조절됩니다.
+
+### ✨ 실제 사이트 심층 분석 — 핵심 기능 및 상세 구성
+1. **태양계 시뮬레이션**: 화면을 터치하면 시작합니다
+   - 2026년 12월 01일
+   - 행성을 클릭해 정보를 보세요
+   - 헤일-밥 혜성
+
+### 🛠️ 요금제 · 기술 환경 · 연동 정보
+- **요금 및 이용 안내**: 2026년 12월 01일
+- **감지된 기술 스택 &amp; 인프라**: React, Cloudflare
+
+### 🔍 </description>
+      <category>생산성</category>
+      <pubDate>Thu, 24 Dec 2026 05:06:23 GMT</pubDate>
+      <media:content url="https://media.base44.com/images/public/builder-assets/symbol-orange.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 네잎콜로버 — 타로×사주 AI 전화상담</title>
+      <link>https://demonst.vercel.app/?product=app-1798007883031</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1798007883031</guid>
+      <description>🍀 네잎콜로버예요.
+생년월일 넣고 목소리로 말하면 전화하듯 상담해줘요.
+타로 네 장(과거·현재·앞으로·조언)까지 전부 무료예요.
+끝나면 행운 부적도 받아요.
+처음 열 때 영어 로딩 화면이 뜨면 서버 깨는 중이니 1분만 기다려주세요.
+https://neipkollover.onrender.com
+써보고 어땠는지 알려주면 고마워요.
+
+#사주 #타로 #AI사주 #AI타로 #무료사주 #무료타로 #운세 #네잎콜로버</description>
+      <category>AI</category>
+      <pubDate>Wed, 23 Dec 2026 06:38:03 GMT</pubDate>
+      <media:content url="https://neipkollover.onrender.com/" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 클래스모트 (Classmote) — 발표자 뽑기-자리뽑기-팀 나누기를 한 곳에서 - 무료 교실 랜덤 도구</title>
+      <link>https://demonst.vercel.app/?product=app-1797875323038</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797875323038</guid>
+      <description>### 💡 서비스 핵심 개요
+**클래스모트 · 교실 랜덤 도구**(classmote.xyz)은(는) 클래스모트(Classmote)는 교사가 수업에서 바로 쓰는 무료 랜덤 도구입니다. 인형뽑기·룰렛으로 발표자를 뽑고, 자리뽑기·팀 나누기·사다리타기·제비뽑기·타이머까지 한 곳에서 쓸 수 있어요.
+
+클래스모트(Classmote)는 선생님이 수업에서 바로 쓰는 교실 랜덤 도구입니다. 인형뽑기·룰렛으로 발표자를 뽑고, 자리뽑기·팀 나누기·사다리타기·제비뽑기·카드뽑기·타이머까지 8가지 도구를 설치 없이 브라우저에서 무료로 쓸 수 있어요.
+
+클래스모트 시작하기 →사용법 먼저 보기
+
+집게를 옮겨 캡슐을 뽑으면 발표자 번호가 나와요. 한 번 뽑힌 번호는 다시 나오지 않아요.
+
+번호를 정하고 룰렛을 돌리면 당첨 번호가 큼직</description>
+      <category>교육 / 학습</category>
+      <pubDate>Mon, 21 Dec 2026 17:48:43 GMT</pubDate>
+      <media:content url="https://classmote.xyz/og-image.png?v=2" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Whisper Web — 브라우저에서 100개 이상 언어의 음성을 텍스트로 전사하고 SRT·VTT 자막을 만드는 AI 도구</title>
+      <link>https://demonst.vercel.app/?product=app-1797849618196</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797849618196</guid>
+      <description>Whisper Web (https://whisperweb.art/)은 브라우저에서 오디오와 동영상을 텍스트로 변환하고 자막을 만드는 AI 음성 인식 도구입니다. 영상 제작자, 언론인, 연구자, 학생, 원격 근무 팀이 녹음 내용을 읽고 검색하기 쉬운 형태로 바꿀 수 있습니다. 별도의 데스크톱 프로그램을 설치할 필요 없이 웹사이트에서 파일을 올리고 작업을 시작할 수 있습니다.
+
+Whisper Web은 100개 이상의 언어와 다양한 억양을 지원합니다. 자동 문장 부호로 문장을 읽기 쉽게 정리하고, 단어와 구간별 타임스탬프로 텍스트를 원본 녹음과 맞춰 볼 수 있습니다. 필요한 발언을 찾거나 자막이 표시되는 시점을 확인할 때 유용합니다. 자막은 SRT 또는 VTT 파일로, 녹취록은 TXT 파일로 내려받을 수 있습니다</description>
+      <category>AI</category>
+      <pubDate>Mon, 21 Dec 2026 10:40:20 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797849558/xf7soe6vrk4ukclgcfpj.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 인생 책갈피 — 태어난 해만 넣으면 내 인생이 한 권의 책으로 펼쳐지고, 선배의 조언이 책갈피처럼 꽂히는 무료 웹앱</title>
+      <link>https://demonst.vercel.app/?product=app-1797846244751</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797846244751</guid>
+      <description>### 인생 책갈피 — 0살부터 지금까지, 내 인생을 한 권의 책으로
+
+「인생 책갈피」는 정식 오픈 전 베타 테스트 중인 무료 웹앱입니다. 가입 없이 태어난 해와 이름만 넣으면 0살부터 오늘까지의 가로 타임라인(&apos;나의 인생 책&apos;)이 펼쳐집니다.
+
+책 속 문장만 모으는 앱이 아니라, 부모님·은사님·직장 선배처럼 먼저 살아본 &apos;진짜 인생 선배&apos;에게 링크로 질문을 보내고, 받은 답을 내 인생 책의 그 자리에 책갈피처럼 꽂아 두는 앱이에요.
+
+### 이런 점을 봐 주시면 제일 궁금해요
+1. 처음 들어왔을 때 5초 안에 &apos;무슨 앱인지&apos; 이해되는지
+2. 첫 안내(투어)에서 헷갈리거나 멈칫한 화면
+3. &apos;오늘의 한 줄&apos;·&apos;선배의 한마디&apos;·&apos;선배님께 질문&apos;·&apos;내 목표 곡선&apos; 중 막힌 곳·오류·오탈자
+4. 모바일 화면에서 </description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Mon, 21 Dec 2026 09:44:05 GMT</pubDate>
+      <media:content url="https://lifebookmark.kr/og.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 트래블픽 3.0 (Travel Pick) — 여행지 뽑기부터 AI 맞춤 일정·동행·준비·경비·기록까지 한 곳에서</title>
+      <link>https://demonst.vercel.app/?product=app-1797839374673</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797839374673</guid>
+      <description>### 여행의 시작부터 마지막까지, 한 곳에서
+
+**트래블픽(Travel Pick)**은 제로픽(ZeroPick)이 운영하는 종합 여행 플랫폼입니다. 여행지 탐색부터 일정·준비·경비·기록까지 한 흐름으로 이어집니다.
+
+### 핵심 기능
+
+- **여행지 탐색·랜덤 여행**: 국내·해외 여행지 347곳(국내 154곳). 테마·동행·계절 조건으로 한 곳을 뽑고, 마음에 안 들면 다시 뽑기(뽑기는 AI 이용 횟수를 차감하지 않아요).
+- **AI 맞춤 일정**: 한 문장을 적으면 날짜별 일정 초안이 나오고, 장소 하나·하루 단위로 다시 짤 수 있어요.
+- **지도·동선**: 일정 속 장소를 지도에서 핀·번호로 보고, 하루 동선을 이어지는 선으로 확인해요.
+- **동행 여행**: 초대 링크로 함께 편집하고 장소 투표</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Mon, 21 Dec 2026 07:49:34 GMT</pubDate>
+      <media:content url="https://travelpick.io.kr/og/travelpick-3.0-og-v2.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Fish Voice — 감정 조절이 가능한 다국어 AI 음성 합성(TTS) 및 제로샷 음성 복제 스튜디오</title>
+      <link>https://demonst.vercel.app/?product=app-1797800558081</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797800558081</guid>
+      <description>### 💡 서비스 핵심 개요
+**Fish Voice AI Voice Generator &amp; Text to Speech**(fishvoices.com)은(는) Use the Fish Voice AI Voice Generator to audition public voices, turn text to speech, design a speaker, or build a consent-first private clone.
+
+My Voice ModelsMy CreationsSaving 50%Upgrade to Pro 1,000 chars per run
+
+AI Voice CloningAI Voice GeneratorVoice LibraryMy Voice ModelsMy Creations
+
+AI-Powered Voice C</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 21:02:38 GMT</pubDate>
+      <media:content url="https://fishvoices.com/preview.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] CiteRepair — ChatGPT·Gemini·Google AI Overviews 무료 AI 검색 노출 점검 및 GEO 도구</title>
+      <link>https://demonst.vercel.app/?product=app-1797785712741</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797785712741</guid>
+      <description>CiteRepair(https://citerepair.com/)는 SaaS, B2B 및 콘텐츠 팀을 위한 무료 AI 검색 노출 점검 및 생성형 엔진 최적화(GEO) 도구입니다. 웹사이트 주소, 구매자 질문, 대상 국가를 선택하면 ChatGPT Search, Gemini, Google AI Overviews가 내 사이트를 언급하거나 링크하는지, 아니면 경쟁사를 인용하는지 한눈에 확인할 수 있습니다. 모든 AI 답변 전문을 나란히 읽어 노출 격차를 파악하고, AI 인용과 브랜드 언급 개선을 위한 바로 게시 가능한 구조화 수정 파일을 생성할 수 있습니다. 계정 없이 무료 점검이 가능합니다.
+
+### 💡 서비스 핵심 개요
+**CiteRepair**(https://citerepair.com/)은(는) Free AI</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 16:55:14 GMT</pubDate>
+      <media:content url="https://citerepair.com/preview.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] PoseLoop — 브라우저에서 사진 한 장으로 원본 오디오를 살린 세로 영상을 만드는 AI 모션 트랜스퍼</title>
+      <link>https://demonst.vercel.app/?product=app-1797776287201</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797776287201</guid>
+      <description>PoseLoop(https://poseloop.app/)는 숏폼 영상 제작자와 마케팅 팀, 디지털 아티스트를 위한 브라우저 기반 AI 모션 트랜스퍼 및 캐릭터 리캐스팅 스튜디오입니다. 레퍼런스 영상과 캐릭터 사진 한 장을 올리면 영상 속 전신 안무, 동작의 타이밍, 카메라 구도와 리듬을 선택한 캐릭터에 옮깁니다. 레퍼런스의 원본 오디오를 유지하고 움직임을 비트에 맞추기 때문에 음악이나 대사가 새 영상에서도 자연스럽게 이어집니다.
+
+인기 숏폼 동작 템플릿으로 시작하거나 직접 고른 레퍼런스 영상을 업로드할 수 있습니다. 9:16 세로 결과물은 TikTok, Instagram Reels, YouTube Shorts에 바로 활용하기 좋습니다. 캐릭터의 외형은 영상 전체에서 일관되게 유지되며, 공개하기 전에 미리보기</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 14:18:08 GMT</pubDate>
+      <media:content url="https://poseloop.app/logo-mark.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Nano Banana 3 — 최대 8K AI 이미지 생성기 및 사진 편집기. 레이어를 분해해 투명 PNG를 만들고 정밀한 텍스트를 넣을</title>
+      <link>https://demonst.vercel.app/?product=app-1797773471948</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797773471948</guid>
+      <description>Nano Banana 3 (https://nanabanana3.com/)는 그래픽 디자이너, 브랜드 마케터, 디지털 크리에이터를 위한 온라인 AI 이미지 생성기이자 사진 편집기입니다. 브라우저에서 최대 8K 해상도의 이미지를 만들고, 자연어로 원하는 변경 사항을 설명해 구도와 디테일을 여러 차례 다듬을 수 있습니다. 처음 만든 시안을 수정하고 작업에 쓸 파일을 내보내는 과정도 같은 곳에서 이어집니다.
+
+스마트 레이어 분해 기능은 인물이나 제품 같은 전경 요소를 배경과 분리합니다. 분리한 요소를 배경이 투명한 PNG로 내보내면 Figma나 Canva에서 스티커, 아이콘, 편집 가능한 디자인 소재로 재사용하거나 온라인 쇼핑몰에 올릴 수 있습니다. 여러 이미지를 생성할 때 같은 캐릭터와 제품을 알아볼 수 있도록 </description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 13:31:14 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1797773437/psbpyczulbb5haapizvl.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 외주개미 — 웹사이트·웹앱·앱·업무 자동화 맞춤 개발 — 홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지.</title>
+      <link>https://demonst.vercel.app/?product=app-1797770278826</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797770278826</guid>
+      <description>### 💡 서비스 핵심 개요
+**외주개미**(antdev.site)은(는) 홈페이지·웹·앱·프로그램 신규 제작부터 기존 서비스의 기능 추가·오류 수정, AI로 만든 시제품의 출시까지. 외주개미에서 개발 견적을 상담하세요.
+
+서비스진행 방식자주 묻는 질문개발 블로그견적 문의
+
+홈페이지·앱·프로그램을 새로 만들고, 기존 웹앱에 기능을 더하거나 오류를 고칩니다. AI로 만든 시제품도 실제 서비스로 출시할 수 있게 마무리합니다.
+
+누가 쓰고 어디에서 시간이 걸리는지 살핀 뒤, 꼭 필요한 기능과 순서를 정합니다.
+
+중간 화면과 기능을 공유하고, 실제 사용 흐름에 맞춰 함께 확인합니다.
+
+사용할 환경에 배포하고, 운영에 필요한 내용을 정리해 전달합니다.
+
+### 🎯 공식 사이트 SEO 키워드 및 검색 포지셔닝
+- </description>
+      <category>개발자 도구</category>
+      <pubDate>Sun, 20 Dec 2026 12:37:59 GMT</pubDate>
+      <media:content url="https://www.antdev.site/assets/og-logo.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] PresellKit — DTC 광고용 AI 광고형 기사·리스트 페이지 제작, 화면 편집 및 HTML/CSS ZIP 내보내기</title>
+      <link>https://demonst.vercel.app/?product=app-1797766129327</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797766129327</guid>
+      <description>PresellKit (https://presellkit.com/)은 소비자에게 직접 판매하는 DTC 브랜드와 전자상거래 퍼포먼스 마케팅 팀을 위한 AI 광고형 기사 및 리스트형 프리셀 페이지 제작 도구입니다. 상품 URL을 붙여 넣거나 상품 정보를 직접 입력하면, 독자가 제품을 처음 접하는 데 필요한 내용을 광고형 기사 또는 번호가 붙은 리스트 형식으로 구성한 초안을 만들 수 있습니다. 의류, 스킨케어, 웰니스, 식음료, 생활용품, 반려동물용품, 소비자 전자제품을 홍보할 때 사용할 수 있습니다.
+
+초안이 생성되면 화면에서 문구와 제안 내용을 검토하고 수정할 수 있습니다. 상품 가격이 바뀌면 한 곳에서 가격을 수정해 페이지 전체에 같은 가격을 적용할 수 있습니다. 작업을 마친 페이지는 HTML과 CSS가 들어</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 11:28:51 GMT</pubDate>
+      <media:content url="https://presellkit.com/preview.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Banana Pro AI — 브라우저에서 바로 쓰는 4K AI 이미지 생성기와 대화형 사진 편집기, 인물과 제품의 일관성까지 유지</title>
+      <link>https://demonst.vercel.app/?product=app-1797762491428</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797762491428</guid>
+      <description>Banana Pro AI (https://bananaproai.app/)는 디자이너, 온라인 판매자, 마케터, 콘텐츠 제작자를 위한 브라우저 기반 4K AI 이미지 생성 및 대화형 사진 편집 도구입니다. 원하는 장면을 문장으로 설명해 새 이미지를 만들거나 기존 사진을 올린 뒤 바꾸고 싶은 부분을 자연어로 요청할 수 있습니다. 마스크를 직접 그리거나 레이어를 관리하지 않아도 되며, 여러 차례 지시를 이어가면서 결과물을 단계별로 다듬을 수 있습니다.
+
+여러 장의 참조 이미지를 함께 사용하면 장면이 달라져도 인물과 제품의 특징, 전체적인 시각적 스타일을 일관되게 유지하는 데 도움이 됩니다. 제품 사진의 배경을 스튜디오 분위기로 바꾸고 조명을 조정하거나, 인물의 의상과 소품을 교체할 수 있습니다. 읽기 쉬운 문구와</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 10:28:13 GMT</pubDate>
+      <media:content url="https://bananaproai.app/preview.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Modelfy 3D — 사진과 텍스트로 깔끔한 3D 메시와 PBR 텍스처를 만들고 STL·GLB·OBJ로 내보내는 AI</title>
+      <link>https://demonst.vercel.app/?product=app-1797760625560</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797760625560</guid>
+      <description>Modelfy 3D (https://modelfy.art/)는 사진 한 장이나 텍스트 프롬프트를 바탕으로 웹 브라우저에서 바로 3D 모델을 만드는 AI 도구입니다. 3D 프린팅을 즐기는 메이커, 인디 게임 개발자, 제품 디자이너, AR과 VR 콘텐츠 제작자가 복잡한 CAD 모델링이나 스컬프팅을 처음부터 하지 않고도 아이디어를 실제로 활용할 수 있는 3D 에셋으로 발전시킬 수 있습니다.
+
+생성된 모델은 깔끔한 메시 토폴로지와 고해상도 PBR 텍스처를 갖추고 있습니다. 다운로드하기 전에 실시간 3D 뷰포트에서 모델을 여러 방향으로 돌려 보면서 전체 모양과 표면의 세부 표현을 확인할 수 있습니다. 3D 프린팅에는 STL을 내보내 Bambu Studio, PrusaSlicer, Cura 같은 슬라이서에서 사용할 수</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 09:57:07 GMT</pubDate>
+      <media:content url="https://modelfy.art/og.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Muart API — AI 에이전트용 통합 멀티모달 미디어 API 게이트웨이 및 원격 MCP 서버, 키 하나로 연동</title>
+      <link>https://demonst.vercel.app/?product=app-1797752349535</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797752349535</guid>
+      <description>Muart API (https://muart.ai/)는 개발자, SaaS 제작팀, 자율형 AI 에이전트를 위한 통합 멀티모달 AI 미디어 API 게이트웨이이자 상태를 저장하지 않는 원격 MCP 서버입니다. 이미지, 동영상, 오디오, 3D 모델을 사용하기 위해 공급업체별 SDK와 결제 계정을 관리하거나 각 작업 대기열을 따로 운영할 필요가 없습니다. 일관된 REST API에 한 번 연동하거나 원격 MCP 엔드포인트(https://muart.ai/mcp)에 직접 연결하면 됩니다.
+
+API 키 하나로 텍스트 및 이미지 기반 이미지 생성, 텍스트 및 이미지 기반 동영상 생성, 모션 전이, 음성 합성, 음악 및 3D 생성을 사용할 수 있습니다. 요금은 사용량 기반의 정액 크레딧으로 계산되며 실패한 요청에는 비용이 부</description>
+      <category>개발자 도구</category>
+      <pubDate>Sun, 20 Dec 2026 07:39:10 GMT</pubDate>
+      <media:content url="https://muart.ai/media/home-hero.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Spritemo — 텍스트와 캐릭터 그림을 걷기·점프·공격 모션으로 바꾸는 프레임 일관성 AI 2D 스프라이트 시트</title>
+      <link>https://demonst.vercel.app/?product=app-1797748317689</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797748317689</guid>
+      <description>Spritemo (https://spritemo.com/)는 인디 게임 개발자, 픽셀 아티스트, 2D 게임 프로토타입 제작팀을 위한 브라우저 기반 AI 스프라이트 시트 생성기이자 게임 애니메이션 스튜디오입니다. 원하는 캐릭터를 텍스트로 설명하거나 기존 캐릭터 일러스트를 올리면 대기, 걷기, 달리기, 점프, 공격, 방향 전환에 필요한 연속 프레임을 만들 수 있습니다. 한 캐릭터의 기본 동작을 먼저 만든 뒤 게임에 직접 넣어 조작감과 화면에서의 가독성을 확인하기에도 좋습니다.
+
+동작이 바뀌는 동안에도 캐릭터의 비율, 색상, 그림체가 여러 프레임에 걸쳐 일관되도록 만드는 데 초점을 맞췄습니다. 결과물은 정렬된 스프라이트 그리드와 투명 배경의 PNG로 제공됩니다. 또렷한 픽셀 아트와 손그림 느낌의 2D 스타일을 모</description>
+      <category>AI</category>
+      <pubDate>Sun, 20 Dec 2026 06:31:58 GMT</pubDate>
+      <media:content url="https://spritemo.com/preview.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] CineSpot — 영화관 좌석 리뷰 &amp; 명당 찾기</title>
+      <link>https://demonst.vercel.app/?product=app-1797747904547</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797747904547</guid>
+      <description>### 💡 서비스 핵심 개요
+**CineSpot**(cinespot.co.kr)은(는) 생생한 관람 후기를 확인하고 나만의 영화관 명당을 찾아보세요.
+
+홈 화면에서 바로 좌석 정보를 확인해 보세요
+
+CineSpot을 이용하며 궁금한 점을 찾아보세요.
+
+전체 서비스 소개 좌석 리뷰 티켓 스캔 계정 관리 데이터 및 정책
+
+CineSpot은 CGV, 롯데시네마, 메가박스 등 국내 주요 영화관의 좌석별 시야 리뷰와 상영관 정보를 나누는 서비스예요. 실제 관람객이 남긴 리뷰를 보고 관람 전에 나에게 맞는 좌석을 고를 수 있어요.
+
+CGV, 롯데시네마, 메가박스를 포함한 국내 주요 영화관의 지점과 상영관 정보를 제공하고 있어요. IMAX, Dolby Cinema, ScreenX 같은 특별관 정보도 있으며, 등록된 영</description>
+      <category>생산성</category>
+      <pubDate>Sun, 20 Dec 2026 06:25:04 GMT</pubDate>
+      <media:content url="https://cinespot.co.kr/og-default.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 운세한장 — 무료 사주·별자리 운세 (guidepick.kr) — 생년월일로 만세력 사주와 별자리 운세를 함께 보는 무료 사이트</title>
+      <link>https://demonst.vercel.app/?product=app-1797645893565</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797645893565</guid>
+      <description>생년월일(태어난 시간·도시는 선택)을 넣으면 만세력 사주와 서양 별자리 운세를 한 화면에서 함께 보여줍니다. 오늘·내일·주간·연간 운세와 사주 종합·대운을 볼 수 있고, 회원가입·결제·앱 설치 없이 브라우저에서 바로 열립니다. 입력한 출생 정보는 서버로 보내지 않고 브라우저 안에서만 계산합니다. &apos;홈 화면에 추가&apos;로 앱처럼 저장할 수 있습니다. 전문 감정이 아닌 참고용으로 봐 주세요.
+
+이렇게 봐 주시면 좋겠어요:
+- 첫 화면에서 어떤 사이트인지 바로 이해되는지
+- 생년월일 입력 과정이 휴대폰에서 헷갈리는 곳 없이 이어지는지
+- 사주와 별자리 결과를 함께 읽을 때 읽는 순서가 자연스러운지
+
+운세 이야기·질문은 카카오톡 오픈채팅방에서도 받아요: https://open.kakao.com/o/pcJYyT1i</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Sat, 19 Dec 2026 02:04:54 GMT</pubDate>
+      <media:content url="https://unsehanjang.guidepick.kr/assets/og-unse-v1.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 일하잡 — 사장님 무료 구인구직 — 공고 등록·끌어올리기·1:1 채팅</title>
+      <link>https://demonst.vercel.app/?product=app-1797592418528</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797592418528</guid>
+      <description>### 💡 서비스 핵심 개요
+**일하잡**(ilhajob.com)은(는) 지역과 업종별로 내국인·외국인 채용공고를 찾아보세요. 일하잡에서 급여와 근무조건을 확인하고 관심 있는 일자리에 지원할 수 있습니다.
+
+Home PostShortsChat Activity
+
+Chat Post a job Log in Sign up
+
+Post a job Job posting Log in Sign up 한
+
+Work location City / district Industry Job category Visa status
+
+Job Shorts · Videos See the workplace on video ViewResume · Free Post your terms, get offers ViewJob News · Wages W</description>
+      <category>커뮤니티 / 소셜</category>
+      <pubDate>Fri, 18 Dec 2026 11:13:38 GMT</pubDate>
+      <media:content url="https://ilhajob.com/ilhajob-share.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] VibeNow - AI 뉴스 위젯 — 홈 화면 위젯과 크롬 확장으로 AI 뉴스와 키워드를 보는 앱</title>
+      <link>https://demonst.vercel.app/?product=app-1797478358480</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797478358480</guid>
+      <description>안녕하세요. 회사 다니면서 1인 개발로 사이드 프로젝트 앱을 하나 만들고 있습니다. 폰 홈 화면에 AI 뉴스 위젯을 띄워 두고, 키워드와 주요 소식을 한눈에 보는 안드로이드 앱입니다.
+
+만든 계기는 단순했습니다. 출근길에 뉴스 앱을 여러 개 번갈아 열다가 지쳐서, 폰만 켜면 오늘 올라온 소식이 한 화면에 보이면 좋겠다는 생각이었습니다. 그렇게 쓰다 보니 하루 중 제일 오래 붙잡고 있는 건 PC였습니다. 코딩하다가 궁금해서 탭을 열었다가 흐름이 끊기는 게 계속 아쉬웟습니다.
+
+그래서 크롬 확장 프로그램을 하나 더 만들었습니다. 구글과 네이버, 유튜브를 보다가 상단 티커나 목록, 두 줄짜리 위젯 중에 골라서 띄울 수 있고, 탭을 옮겨도 창이 그대로 남습니다. 앱과 같은 데이터를 보고, 확장 쪽은 로그인 없이 바</description>
+      <category>AI</category>
+      <pubDate>Thu, 17 Dec 2026 03:32:38 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 만화 번역 사이트 - TranslateManga — 만화·망가·웹툰 이미지를 올리면 말풍선 그대로 번역해 주는 웹앱</title>
+      <link>https://demonst.vercel.app/?product=app-1797339996327</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1797339996327</guid>
+      <description>### 어떤 서비스인가요?
+만화 페이지를 올리면 말풍선 속 대사를 인식해 지우고, 같은 자리에 번역문을 넣어 주는 웹 서비스입니다. 그림과 컷 배치는 그대로 유지됩니다. 브라우저에서 바로 [만화 번역](https://translatemanga.net/ko)을 해 볼 수 있습니다.
+
+### 이럴 때 쓰세요
+- 일본 만화를 원서로 읽는데 대사가 막힐 때
+- 웹툰·만화 이미지를 여러 장 한꺼번에 번역하고 싶을 때
+- 만화 사이트를 보면서 페이지 위에서 바로 번역하고 싶을 때
+
+### 주요 기능
+- 일본어 세로쓰기와 컬러 페이지 지원
+- 50개 이상의 언어로 번역
+- 여러 장 또는 ZIP 파일 일괄 번역
+- 설치 없이 사용, [만화 번역 크롬 확장 프로그램](https://translatemanga.net/ko/m</description>
+      <category>AI</category>
+      <pubDate>Tue, 15 Dec 2026 13:06:37 GMT</pubDate>
+      <media:content url="https://translatemanga.net/images/translation-examples/manga-original.webp" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Nano Banana 3 - AI 이미지 스케치 도구 — AIBanana3</title>
+      <link>https://demonst.vercel.app/?product=app-1796894917778</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796894917778</guid>
+      <description>### 작업 방식
+Nano Banana 3는 텍스트로 이미지 시안을 만들고 참고 사진을 편집할 수 있는 독립형 웹 도구입니다. 새 시안은 피사체와 조명, 구성 등을 문장으로 설명해 시작합니다. 기존 사진을 수정할 때는 참고 이미지를 넣고 그대로 둘 부분과 바꿀 부분을 지정합니다.
+
+### 주로 쓰는 사람과 장면
+작은 마케팅 팀은 상품 컷의 배경이나 광고 이미지의 구도를 비교할 수 있습니다. 디자이너와 콘텐츠 제작자는 썸네일과 표지의 초안을 여러 개 검토하고 필요한 부분을 새 지시로 다듬을 수 있습니다.
+
+### 제공 모델
+현재 선택할 수 있는 모델은 Nano Banana 2.1과 Nano Banana Pro입니다. 이용은 크레딧 방식이며 모델과 설정에 따라 출력 옵션이 달라집니다.</description>
+      <category>AI</category>
+      <pubDate>Thu, 10 Dec 2026 09:28:35 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1796894883/wfgpakn06lcs6ei3k5eb.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천 — 요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.</title>
+      <link>https://demonst.vercel.app/?product=app-1796779119968</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796779119968</guid>
+      <description>### 💡 서비스 핵심 개요
+**AnimeRouter / 오늘의 애니 편성표, 국내 OTT 시청처, 취향 추천**(animerouter.com)은(는) 요일별 방영작과 국내 OTT 시청처 확인, 가입 없이 다음 볼 애니 찾기, 나만의 시청 기록과 무대탐방까지 한곳에서.
+
+애니메이션을 보고, 기록하고, 다음에 볼 작품을 찾는 곳입니다.
+
+AnimeRouter 는 애니메이션 작품 정보를 살펴보고, 내 시청 기록과 평점, 메모를 정리하며, 다음에 볼 작품을 찾도록 돕는 개인 아카이브입니다. 로그인하지 않아도 작품 목록과 소개, 방영 분기, 국내 시청처, 공개 한줄평을 볼 수 있습니다.
+
+작품 속 배경을 실제 장소와 함께 둘러보는 무대탐방, 오프라인 이벤트, 다음 볼 애니 찾기도 같은 곳에서 이용할 수 있습니다.</description>
+      <category>게임 / 엔터</category>
+      <pubDate>Wed, 09 Dec 2026 01:18:41 GMT</pubDate>
+      <media:content url="https://animerouter.com/og" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 마트다모아 — 이번 주 마트 전단, 품목마다 제일 싼 곳</title>
+      <link>https://demonst.vercel.app/?product=app-1796730300648</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796730300648</guid>
+      <description>## 이번 주 장보기, 어디가 제일 쌀까
+
+마트다모아는 이마트·롯데마트·홈플러스·코스트코(트레이더스)와 동네 기업형 슈퍼의 전단을 매주 모아, 자주 사는 품목을 같은 기준으로 비교해 주는 웹앱입니다.
+
+- 전단마다 용량이 달라 그냥은 비교가 안 되기 때문에, **1구당·100g당·100ml당 단가로 환산**해서 보여줍니다.
+- 품목마다 이번 주 최저가 마트와, 다음으로 싼 마트와의 차이를 함께 표시합니다.
+- &apos;내 장바구니&apos;에 품목을 담으면 **한 마트에서 다 살 때 총액**을 비교합니다.
+- 대형마트 휴무일 디데이(이번 달 12/13, 12/27)와 전단이 갱신되는 목요일 아침 최저가 알림이 있습니다.
+- 가입 없이 무료로 쓸 수 있고, 동네를 설정하면 근처 마트 위주로 보여줍니다.
+
+### 이번 주(12</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Tue, 08 Dec 2026 11:45:01 GMT</pubDate>
+      <media:content url="https://mart-damooa.vercel.app/api/og/home?v=f22c5f5" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] SOLAR TRADE 솔라트레이드 — 태양광발전소 매매·감정평가·M&amp;A, 무료설계, 사업성검토</title>
+      <link>https://demonst.vercel.app/?product=app-1796704629007</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796704629007</guid>
+      <description>### 💡 서비스 핵심 개요
+**SOLAR TRADE 솔라트레이드**(solartrade.co.kr)은(는) 태양광발전소 매매·중개거래·M&amp;A 전문 SOLAR TRADE. 100% 현장 실사 기반의 투명한 가치 평가와 안전 거래 솔루션. 및 태양광발로알기 사업성검토등 무료도구 회원가입없이 사용
+
+TEAM SOLAR TRADE새로 짓기운영·관리시세·정보상담·커뮤니티회사·안내
+
+운영 4/512345제도 변화 대비 다음: 설비 교체·개선 ›다른 순서로 보기: 사기×
+
+REC 현물시장이 무엇인지, 고정가격계약과 어떻게 다른지, 회원가입부터 세금계산서 발행까지 공식 동영상 가이드를 모아 안내합니다.
+
+한국전력거래소가 운영하는 &quot;신재생 원스톱 사업정보 통합포털(onerec.kmos.kr)&quot;에서 직접 확인한 공식 정보</description>
+      <category>생산성</category>
+      <pubDate>Tue, 08 Dec 2026 04:37:09 GMT</pubDate>
+      <media:content url="https://www.solartrade.co.kr/images/og_solartrade.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 큐바주(큐알바로주문) · QR 테이블 주문 서비스 — 무료 QR 테이블오더! 기존 키오스크와 병행 사용 가능</title>
+      <link>https://demonst.vercel.app/?product=app-1796704579872</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796704579872</guid>
+      <description>### 💡 서비스 핵심 개요
+**큐바주(큐알바로주문) · QR 테이블 주문 서비스**(order.solartrade.co.kr)은(는) 앱 설치·가입 없이 QR로 주문. 사장님은 키오스크 없이 폰으로 주문 받기.
+
+큐바주(큐알바로주문) 도입을 고민하는 사장님께 가장 많이 받는 질문입니다. 여기에 없는 내용은 문의해 주세요.
+
+손님이 앱을 설치하거나 가입해야 하나요?
+
+아니요. 테이블에 붙은 QR을 폰 카메라로 찍으면 바로 메뉴판이 열리고 주문할 수 있습니다. 설치도 로그인도 없습니다.
+
+키오스크나 POS 단말기가 따로 필요한가요?
+
+필요 없습니다. 사장님이 쓰는 폰·태블릿·PC의 인터넷 브라우저만 있으면 됩니다. 사장님 화면은 앱처럼 설치(홈 화면에 추가)해서 쓸 수 있습니다.
+
+### ✨ 실제 사이트 심</description>
+      <category>생산성</category>
+      <pubDate>Tue, 08 Dec 2026 04:36:20 GMT</pubDate>
+      <media:content url="https://order.solartrade.co.kr/promo/og.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 우리집 모아성 — 집안일을 눈에 보이게 하는 방법</title>
       <link>https://demonst.vercel.app/?product=app-1794472799159</link>
       <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794472799159</guid>
       <description>💡 서비스 핵심 개요
@@ -30,169 +765,819 @@ C : 뭘 해야할지 생각하는 것도 설명하는 것도 힘들어요
 혼자 살아도, 가족·동거인(메이트)과 함께 살아도 하나의 모아성에서 같이 쓸 수 있습니다.
 해낸 일이 눈에 보이는 건물로 남습니다. 
 
-✨ 사이트 분석 기반 주요 핵심 기능 &amp; 시스템
-집안일 쌓기:  8개 대분류 · 기본 할 일 454개. 집안일에 필요한 항목들은 미리 넣어놨어요. 체크하거나 검색하거나, 그래도 없는 할 일은 직접 추가할 수 있습니다.
-우리 집 상황별 추천 시작 패키지: 처음 접속하면 우리집 상황에 따라 오늘 시작할 5개 할 일을 추천받습니다. 454개 전체를 한꺼번에 마주하는 부담이 없습니다.
-닦기 · 꾸미기 · 쪽지달기: 가구를 반짝이게 닦아주거나 벽·바닥·가구 테마로 방을 꾸미고, 메이트에게 쪽지를 남겨 풍령(바람종)을 울릴 수 있습니다. 
-메이트 연결 &amp; 함께 쌓는 집: 초대 코드로 가족·동거인(메이트)와 연결하면 같은 모아성 화면을 공유해요. 완성한 모아성은 이미지로 저장·공유할 수 있습니다.
-주기 리포트 &amp; 업적 테마: 설정한 주기가 끝날 때마다 리포트가 도착하고, 숨겨진 업적 달성할 때마다 새로운 가구 테마가 하나씩 열립니다.
-
-🚀 실전 워크플로우 &amp; 주요 활용 시나리오
-1단계: 둘러보기로 입주: https://moaseong-web.pages.dev/에 접속해 우리 집 상황을 고르면 추천 할 일 5개와 함께 나만의 모아성이 만들어집니다.
-2단계: 하고 쌓고 꾸미기: 집안일을 하나 끝낼 때마다 체크하면 방이 한 층 올라가고, 반복하면 가구가 채워집니다. 
-3단계: 함께 쓰고 이어가기: 로그인하면 내 모아성이 사라지지않아요. (게스트로 쓰면 데이터가 날아갈수 있어요 ㅜㅜ)
-
-🎯 추천합니다!
-집안일이 쌓이기만 하고 성취감이 없어 번번이 포기하는 자취생·1인 가구
-가족·동거인과 집안일을 눈에 보이게 나누고, 서로 고마움을 쪽지로 전하고 싶은 2인 이상 가정
-반려동물·식물 돌봄, 육아, 부모님 돌봄처럼 챙길 일이 많아 &apos;오늘 할 일&apos;부터 정리하고 싶은 분
-아기자기하게 꾸미고 수집하는 걸 좋아하시는 분 (~귀여움이 세상을 구한다~)
-
-🛠️ UI/UX 및 기술적 인터랙션 특징
-집 단면도 메타포: 남색 외곽선의 2D 단면도 건물에 층과 가구가 쌓이는 방식이라, 진행 상황이 한눈에 보입니다.
-체험 먼저, 가입은 나중에: 가입 없이 게스트로 시작하고, 기록 저장·메이트 연결·테마 해금이 필요해질 때 로그인으로 자연스럽게 이어집니다.
-모바일 우선 웹앱: 설치 없이 브라우저에서 바로 열리고, 길게 누르기·끌어서 선택 같은 터치 제스처를 지원합니다. 서버(Supabase)에 저장되어 다른 기기에서도 내 집을 불러올 수 있고, 메이트와는 실시간으로 반영됩니다.
-
-🔍 베타 테스터를 위한 집중 피드백 요청 포인트
-[핵심 경험 검증] &apos;층 쌓기&apos;: 할 일을 체크할 때 방이 올라가고 가구가 늘어나는 재미가 반복해서 쓰고 싶을 만큼 느껴지는지
-[온보딩 검증] &apos;추천 시작 패키지&apos;: 상황 선택 후 추천된 5개 할 일이 우리 집에 실제로 맞는지, 처음 진입이 막힘없는지
-[메이트 연결]: 초대 코드로 연결하고 기록이 합쳐지는 과정이 이해하기 쉬운지, 쪽지·활동 알림이 부담 없는지
-[기기별 렌더링]: 모바일과 데스크톱(Chrome, Safari 등)에서 건물·가구 그림이 깨지거나 레이아웃이 어긋나지 않는지
-[개선 및 제안]: 있었으면 하는 할 일, 테마, 기능 아이디어</description>
+</description>
       <category>라이프스타일 / 건강</category>
-      <author>demonst1004@gmail.com (New Era 404)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <pubDate>Thu, 03 Dec 2026 09:50:08 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1794472329/sukklaeg1didkuqnuwgt.png" medium="image" />
     </item>
     <item>
-      <title>SchoolEcho — 중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</title>
-      <link>https://demonst.vercel.app/?product=app-1794447209771</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794447209771</guid>
-      <description>### 💡 서비스 핵심 개요
-**SchoolEcho**은(는) 중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미. 실시간 급식 정보와 시간표 확인부터 우리 반만의 소중한 추억을 영구 보관하는 프라이빗 커뮤니티를 한곳에서 경험하세요.
+      <title>[신규 앱] 모멘트리 (Momentree) — 반려동물 사진과 돌봄 기록을 가족이 함께 모으는 공동 앨범</title>
+      <link>https://demonst.vercel.app/?product=app-1796260881069</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796260881069</guid>
+      <description>가족이 번갈아 반려동물을 돌볼 때, 사진과 돌봄 기록을 한 앨범에서 함께 확인하세요.
 
-인터넷과 디지털 도구가 고도화됨에 따라 사용자가 직면하는 복잡한 절차와 정보 파편화 문제를 해결하고, 누구나 웹 브라우저에서 가장 직관적이고 매끄럽게 핵심 목적을 달성할 수 있도록 설계되었습니다. 메이커의 정밀한 개발 철학과 사용자 피드백을 기반으로 지속적인 개선을 이어가고 있습니다.
+**웹 무료 플랜**에서 앨범 1개, 하루 사진 5장, 대표 보호자를 포함해 앨범당 3명까지 이용할 수 있어요.
 
-### ✨ 사이트 분석 기반 주요 핵심 기능 &amp; 시스템
-1. **SchoolEcho**: 직관적인 인터페이스와 실시간 웹 기술을 바탕으로, 사용자가 필요로 하는 본질적인 가치와 결과를 군더더기 없이 신속하게 전달합니다.
-2. **Pages**: 직관적인 인터페이스와 실시간 웹 기술을 바탕으로, 사용자가 필요로 하는 본질적인 가치와 결과를 군더더기 없이 신속하게 전달합니다.
-3. **중학생 개발자 Hyun이 만든 전국 초**: 개발자가 겪는 반복적인 설정 번거로움을 최소화하고, 안정적인 API 인터페이스와 통합 환경을 바탕으로 생산성을 비약적으로 높입니다.
-
-### 🚀 실전 워크플로우 &amp; 주요 활용 시나리오
-- **1단계: 진입 및 온보딩**: 사용자는 schoolecho.base44.app에 접속하여 랜딩 페이지에서 제공하는 핵심 가치와 인터랙션을 즉시 확인하고 탐색을 시작합니다.
-- **2단계: 핵심 기능 실행 및 탐색**: 본인에게 필요한 정보를 조회하거나, 서비스를 통해 원하는 작업(데이터 확인, 커뮤니티 토론, 자동화 실행 등)을 원활하게 수행합니다.
-- **3단계: 가치 실현 및 피드백 순환**: 도출된 결과물과 인사이트를 실생활이나 업무, 투자 등에 바로 적용하고, 개선점이나 새로운 아이디어를 동료 유저들과 나눕니다.
-
-### 🎯 최적 타겟 고객군 &amp; 추천 대상
-- 불필요한 번거로움 없이 직관적이고 실용적인 웹 서비스를 통해 일상이나 업무의 생산성을 극대화하고 싶은 분
-- 군더더기 없는 심플한 인터페이스와 빠른 반응 속도를 중요하게 생각하는 사용자
-- 새로운 인디 프로젝트를 가장 먼저 경험하고 창작자와 적극적으로 피드백을 주고받는 테스터
-
-### 🛠️ UI/UX 및 기술적 인터랙션 특징
-- **모던 웹 아키텍처**: 가벼운 번들 크기와 빠른 초기 로딩 속도를 유지하여 어떤 환경에서도 쾌적하게 렌더링됩니다.
-- **심미적 시각 계층 구조**: 주요 버튼, 텍스트 배지, 카드 형태의 레이아웃이 유기적으로 배치되어 사용자의 시선 피로도를 낮춥니다.
-- **모바일 퍼스트 반응형**: 터치 기반 모바일 뷰에서도 손쉬운 제스처와 명확한 탭 인터랙션을 완벽 지원합니다.
-
-### 🔍 베타 테스터를 위한 집중 피드백 요청 포인트
-- **[핵심 기능 검증] &apos;SchoolEcho&apos;**: 실제 사용 시 기대했던 결과가 정확하고 매끄럽게 도출되는지
-- **[사용성 검증] &apos;Pages&apos;**: 해당 기능의 UI 배치와 조작 방식이 직관적이고 쉬운지
-- **[기기별 렌더링]**: 데스크톱(Chrome, Safari 등) 및 모바일 환경에서 폰트 깨짐이나 레이아웃 어긋남이 없는지
-- **[개선 및 제안]**: 실제 사용자 입장에서 보완되었으면 하는 추가 기능이나 UI 아이디어</description>
-      <category>교육 / 학습</category>
-      <author>demonst1004@gmail.com (장현)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+- **함께 쓰는 반려동물 앨범** · 웹 앨범의 ‘권한 및 공유’에서 초대 링크나 6자리 코드를 보내세요. 대표 보호자는 ‘앨범 이관’에서 이미 참여한 보호자에게 대표 권한을 넘길 수 있어요. 웹에서 강아지·고양이·토끼·햄스터·새 앨범을 만들고, 각자 올린 사진을 촬영일별 달력·목록·그리드에서 볼 수 있어요. 웹과 iPhone·Android 앱에서 참여 앨범 상단의 ‘나가기’를 눌러 참여를 끝낼 수 있어요. Android 앱에서는 ‘앨범 → 참여 앨범’에서 대상 앨범을 엽니다. 남긴 사진과 댓글은 앨범에 남</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Thu, 03 Dec 2026 01:21:23 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1796348329/kst49bhzczezuexwhceu.jpg" medium="image" />
     </item>
     <item>
-      <title>demonst — 인디 메이커 앱 테스트 &amp; 런치패드</title>
-      <link>https://demonst.vercel.app/?product=app-1794438607026</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794438607026</guid>
-      <description>### 💡 서비스 핵심 개요
-**demonst**은(는) 사이드 프로젝트와 인디 메이커를 위한 앱 테스트 &amp; 런치패드 플랫폼. 실제 사용자 피드백을 모으고 함께 성장하세요.
+      <title>[신규 앱] 냥손 스튜디오 (Nyangson Studio) — 커미션 작가용 무료 가격표·수수료 계산 웹툴 (가입 없이 1분)</title>
+      <link>https://demonst.vercel.app/?product=app-1795877925353</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795877925353</guid>
+      <description>### 냥손 스튜디오 — 커미션 작가의 사무 일을 1분으로
 
-인터넷과 디지털 도구가 고도화됨에 따라 사용자가 직면하는 복잡한 절차와 정보 파편화 문제를 해결하고, 누구나 웹 브라우저에서 가장 직관적이고 매끄럽게 핵심 목적을 달성할 수 있도록 설계되었습니다. 메이커의 정밀한 개발 철학과 사용자 피드백을 기반으로 지속적인 개선을 이어가고 있습니다.
+커미션을 여는 작가가 가격표 이미지를 만들고, 수수료를 계산하고, 세금을 정리하느라 쓰던 시간을 줄여 주는 무료 웹툴입니다. 설치와 회원가입 없이 브라우저에서 바로 쓰고, 올린 그림은 서버로 보내지 않고 기기 안에서만 처리합니다.
 
-### ✨ 사이트 분석 기반 주요 핵심 기능 &amp; 시스템
-1. **demonst 핵심 엔진 &amp; 직관적 접근성**: 별도의 프로그램 설치 없이 모바일 및 PC 브라우저에서 즉시 접속하여 모든 핵심 기능을 편리하게 이용할 수 있습니다.
-2. **실시간 인터랙티브 데이터 처리**: 사용자의 액션과 입력에 기민하게 반응하며 최신 데이터와 상태를 실시간으로 동기화합니다.
-3. **사용자 맞춤형 워크플로우**: 군더더기 없는 모던 UI 레이아웃을 통해 초보자부터 숙련된 유저까지 직관적인 조작이 가능합니다.
-4. **멀티 디바이스 반응형 최적화**: 스마트폰, 태블릿, 와이드 모니터 등 다양한 화면 해상도에서 완벽한 가독성과 심미성을 유지합니다.
-
-### 🚀 실전 워크플로우 &amp; 주요 활용 시나리오
-- **1단계: 진입 및 온보딩**: 사용자는 demonst.vercel.app에 접속하여 랜딩 페이지에서 제공하는 핵심 가치와 인터랙션을 즉시 확인하고 탐색을 시작합니다.
-- **2단계: 핵심 기능 실행 및 탐색**: 본인에게 필요한 정보를 조회하거나, 서비스를 통해 원하는 작업(데이터 확인, 커뮤니티 토론, 자동화 실행 등)을 원활하게 수행합니다.
-- **3단계: 가치 실현 및 피드백 순환**: 도출된 결과물과 인사이트를 실생활이나 업무, 투자 등에 바로 적용하고, 개선점이나 새로운 아이디어를 동료 유저들과 나눕니다.
-
-### 🎯 최적 타겟 고객군 &amp; 추천 대상
-- 불필요한 번거로움 없이 직관적이고 실용적인 웹 서비스를 통해 일상이나 업무의 생산성을 극대화하고 싶은 분
-- 군더더기 없는 심플한 인터페이스와 빠른 반응 속도를 중요하게 생각하는 사용자
-- 새로운 인디 프로젝트를 가장 먼저 경험하고 창작자와 적극적으로 피드백을 주고받는 테스터
-
-### 🛠️ UI/UX 및 기술적 인터랙션 특징
-- **모던 웹 아키텍처**: 가벼운 번들 크기와 빠른 초기 로딩 속도를 유지하여 어떤 환경에서도 쾌적하게 렌더링됩니다.
-- **심미적 시각 계층 구조**: 주요 버튼, 텍스트 배지, 카드 형태의 레이아웃이 유기적으로 배치되어 사용자의 시선 피로도를 낮춥니다.
-- **모바일 퍼스트 반응형**: 터치 기반 모바일 뷰에서도 손쉬운 제스처와 명확한 탭 인터랙션을 완벽 지원합니다.
-
-### 🔍 베타 테스터를 위한 집중 피드백 요청 포인트
-- **[첫인상 및 직관성]**: 사이트 진입 후 5초 이내에 서비스의 핵심 가치와 사용 방법이 명확하게 이해되는지
-- **[동작 완성도]**: 주요 버튼 클릭 및 데이터 조회 과정에서 버그나 로딩 지연 현상이 발생하지 않는지
-- **[기기별 렌더링]**: 데스크톱(Chrome, Safari 등) 및 모바일 환경에서 폰트 깨짐이나 레이아웃 어긋남이 없는지
-- **[개선 및 제안]**: 실제 사용자 입장에서 보완되었으면 하는 추가 기능이나 UI 아이디어</description>
+**이런 걸 할 수 있어요**
+- **커미션 가격표**: 활동 닉네임과 그림 종류별 가격만 적으면 X(트위터) 타래용 1200×900 가격표가 1분 만에 완성됩니다. 샘플 그림 1~3장을 넣을 수 있고, 환불 규정·작업 기간·저작권·수정 횟수를 고른 공지 카드를 같은 톤으로 한 장 더 만들어 줍니다.
+- **AI 학습 금지 워터마크**: 그림에 닉네임·샘플 표시·재사용 금지·AI 학습 금지 문구를 넣어 PNG로 저장합니</description>
       <category>생산성</category>
-      <author>demonst1004@gmail.com (demonst)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 00:11:47 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795877747/kiaqog359annxdbbheax.png" medium="image" />
     </item>
     <item>
-      <title>빌더 프로필: demonst (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</guid>
+      <title>[신규 앱] 엉클데스크 (UncleDesk) — 논문 원문과 발췌를 연결하는 연구 작업실</title>
+      <link>https://demonst.vercel.app/?product=app-1796100661079</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796100661079</guid>
+      <description>DanLABs 제작팀
+
+논문에서 저장한 문장을 나중에 다시 인용하려면 원문 맥락부터 확인해야 해서, 발췌를 누르면 해당 PDF 쪽으로 돌아가는 연구 작업실을 만들었어요. 원문과 번역을 나란히 읽고, 메모와 발췌를 프로젝트에 모을 수 있어요. 저장한 문장을 다시 찾는 흐름이 자연스러운지 피드백을 부탁드립니다.</description>
+      <category>교육 / 학습</category>
+      <pubDate>Tue, 01 Dec 2026 04:51:01 GMT</pubDate>
+      <media:content url="https://uncledesk.kr/assets/landing/workspace/literature-poster.webp" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Roamovie — 여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집합니다.</title>
+      <link>https://demonst.vercel.app/?product=app-1796092987691</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796092987691</guid>
+      <description>여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집합니다.
+
+Roamovie 팀이 만든 여행 영상 편집 앱입니다. Android, iPhone, iPad에서 사용할 수 있습니다.
+
+예를 들어 부산 여행에서 찍은 시장 간판 사진과 바닷가 짧은 영상을 함께 넣고, 원하는 완성 길이를 골라 보세요. 선택된 장면은 촬영 순서를 유지합니다. 첫 영상에서 여행 장소가 잘 드러나는지, 길이 선택과 결과 저장 중 헷갈리는 단계가 있는지 알려 주시면 개선에 참고하겠습니다.
+
+무료 버전은 워터마크가 포함되며 최대 720p·30fps로 내보냅니다. Pro는 선택 사항인 일회성 구매이며 구독이 아닙니다. 장면·음성 분석은 기기에서 처리하며 소요 시간은 파일과 기기에 따라 달라집니다.
+
+설치: [iPhone·iPad A</description>
+      <category>AI</category>
+      <pubDate>Tue, 01 Dec 2026 02:43:07 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1796092695/bv5miwrj0ku7vvcsxogg.webp" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 라이브브릿지 — 동영상 위에서 음성 원문과 내 언어의 번역 자막을 함께 읽는 Android 앱</title>
+      <link>https://demonst.vercel.app/?product=app-1796038018616</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1796038018616</guid>
+      <description>라이브브릿지를 만든 제작자입니다. 자막이 없는 외국어 동영상을 보다가 한 문장을 놓쳤을 때, 보던 화면에서 원문과 번역을 함께 읽을 수 있도록 만들었습니다. 듣는 언어와 읽을 언어를 따로 고를 수 있습니다. Android 11 이상, 인터넷 연결이 필요하고 재생 소리 캡처를 허용한 앱에서 동작합니다. 배경음이 크거나 여러 사람이 동시에 말하면 인식 오류나 지연이 생길 수 있습니다. 무료 설치이며 광고와 선택형 구독이 있습니다.</description>
+      <category>유틸리티 / 도구</category>
+      <pubDate>Mon, 30 Nov 2026 11:26:58 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1796037922/w2zp49xipgfeknbwitwq.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Fleeting World (시세서) - 3D 포토북 스튜디오 — 회원가입 없이 사진과 글로 3D 포토북과 PDF·인쇄 파일을 무료 제작</title>
+      <link>https://demonst.vercel.app/?product=app-1795890938650</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795890938650</guid>
+      <description>## 서비스 소개
+
+**Fleeting World(시세서)**는 별도의 회원가입이나 프로그램 설치 없이, 웹 브라우저에서 바로 사진과 이야기를 한 권의 입체 포토북으로 만들고 교정용 PDF와 인쇄용 파일까지 무료로 내보낼 수 있는 온라인 포토북 스튜디오입니다.
+
+## 주요 기능
+
+- **WebGL 3D 책장 쇼케이스**: 25종의 식물·자연 테마 표지 샘플을 3D 서가에서 고르고, 실제 책장을 넘기듯 입체적으로 펼쳐볼 수 있습니다. (https://fleetingworld.com/)
+- **빠른 로컬 배치 &amp; AI 사진 레이아웃**: 최대 85장의 JPG·PNG·WebP 이미지뿐 아니라 카메라 **RAW 파일까지 브라우저 로컬(WebAssembly)에서 직접 디코딩**하여 자동 레이아웃을 구성합니다.
+- *</description>
+      <category>유틸리티 / 도구</category>
+      <pubDate>Sat, 28 Nov 2026 18:35:39 GMT</pubDate>
+      <media:content url="https://fleetingworld.com/assets/covers/meadow-preview.webp" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Bridgelight(브릿지라이트) — 그리운 아이를 기억하는 정원</title>
+      <link>https://demonst.vercel.app/?product=app-1795764537004</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795764537004</guid>
+      <description>### 💡 서비스 핵심 개요
+**브릿지라이트(Bridgelight)**는 무지개다리를 건넌 반려동물을 위한 **무료 3D 온라인 추모 정원**입니다. 사진 몇 장을 붙이는 추모관과 달리, 아이와 닮은 품종을 고르면 약 1분 만에 브라우저에 작은 3D 정원이 열리고 그 안에 아이의 모습이 머뭅니다.
+
+- 무료 · 광고 없음 · 기간 제한 없음 · 회원가입 없음
+- 가족과 친구는 링크 하나로 찾아와 촛불을 켜고 꽃과 편지를 남길 수 있어요
+- 한국어 · 영어 · 일본어 · 중국어(번체) · 베트남어 5개 언어 지원
+
+### 🐾 이렇게 만들어져요
+1. 아이의 이름과 종류를 적어요.
+2. 마음에 드는 사진과 짧은 이야기를 담아요.
+3. 완성된 정원 링크를 가족과 친구에게 보내요.
+
+### ✨ 브릿지라이트가 다른</description>
+      <category>라이프스타일 / 건강</category>
+      <pubDate>Fri, 27 Nov 2026 07:28:57 GMT</pubDate>
+      <media:content url="https://www.bridgelight.pet/api/og?lang=ko&amp;page=home" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] MangaTranslate — Manga Translator</title>
+      <link>https://demonst.vercel.app/?product=app-1795757995443</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795757995443</guid>
+      <description>내가 만든 웹툰의 대사를 다른 언어로 옮겨 보고 싶다면? MangaTranslate(mangatranslate.com)는 AI 만화 번역기로, 가입 없이 매일 무료 체험 크레딧 5개를 제공합니다. Chrome v3.2.7·Firefox v3.2.1 확장 프로그램과 브라우저에서 글자를 지우고 새 대사를 배치하는 TextCover Studio도 이용할 수 있습니다.
+
+작업을 고를 때
+• 우선 웹 체험으로 원본 이미지와 번역문을 나란히 확인해 보세요.
+• 브라우저에서 읽는 흐름에는 확장 프로그램을 검토할 수 있습니다.
+• 번역 뒤 글자 배치를 다듬는 단계에는 TextCover Studio가 있습니다.
+
+소개 페이지는 한국어로 볼 수 있습니다. 본인 작품이나 사용 허락을 받은 이미지를 사용하고, 인물 이름·말투·말</description>
+      <category>AI</category>
+      <pubDate>Fri, 27 Nov 2026 05:39:56 GMT</pubDate>
+      <media:content url="https://www.mangatranslate.com/static/default/images/og-image.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Atelier Lanucn | 가상 주민 — Atelier Launch</title>
+      <link>https://demonst.vercel.app/?product=app-1795504890425</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795504890425</guid>
+      <description>### 💡 서비스 핵심 개요
+**Atelier Launch | 가상 주민**(atelierlaunch.kr/residents)은 서비스 주소를 넣으면 가상 주민 100명이 그 화면을 둘러보고, 어디서 무슨 생각을 하다 나갔는지 보여 주는 서비스예요.
+
+만든 사람은 내 서비스를 처음 온 사람의 눈으로 볼 수 없어요. 가상 주민은 나이·직업·들어온 경로가 다른 100명의 눈을 빌려, 첫 화면에서 왜 나가는지 실제 사람을 만나기 전에 먼저 좁혀 줘요.
+
+### ✨ 핵심 기능 및 상세 구성
+1. **주소만 넣으면 끝**: 실제 화면을 한 번 열어 찍어 오고, 주민 100명이 그 화면을 둘러봐요. 가입 없이 무료예요.
+   - 속도는 x0.5 · x1 · x2로 바꾸거나, 바로 결과로 건너뛸 수 있어요.
+2. **</description>
+      <category>AI</category>
+      <pubDate>Tue, 24 Nov 2026 07:21:30 GMT</pubDate>
+      <media:content url="https://atelierlaunch.kr/og-residents.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Donevio(던비오) — 코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</title>
+      <link>https://demonst.vercel.app/?product=app-1795497588791</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795497588791</guid>
+      <description>이제 누구나 AI에게 말하는 것만으로 서비스를 만들 수 있어요. 하지만 그 서비스가 정말 안전한지 비전공자가 판단하기는 쉽지 않아요.
+
+로그인한 다른 사용자가 내 고객의 데이터를 볼 수 있지는 않은지
+결제하지 않은 사람에게 유료 기능이 열리지는 않는지
+코드에 남은 키 하나, 제한 없는 호출 하나가 비용 폭탄으로 돌아오지는 않는지
+
+회사라면 시니어 개발자가 코드 리뷰로 걸러 내는 문제들이에요. 하지만 1인 창업자와 바이브코더에게는 코드를 봐 줄 개발자도 팀도 없어요. Donevio는 그 빈자리를 채워요.
+
+GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리고 인증과 권한, 결제 흐름, 데이터 접근, 비용이 새는 곳처럼 사고가 나면 되돌리기 어려운 곳부터 확인해요.
+
+① 근거로 말해요. 모</description>
+      <category>개발자 도구</category>
+      <pubDate>Tue, 24 Nov 2026 05:20:00 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497555/bgaqqw9vmzmxwmb5bunx.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Novastart - The Infinite Canvas OS — Novastart는 앱과 파일을 무한 캔버스로 가져와 사람과 AI 에이전트가 함께 일할 수 있게 합니다.</title>
+      <link>https://demonst.vercel.app/?product=app-1795476489048</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795476489048</guid>
+      <description>Novastart는 무한 캔버스를 중심으로 구축된 운영체제입니다. 앱, 파일, 공유 캔버스, AI 에이전트가 나란히 존재하여 사람과 에이전트가 함께 일할 수 있습니다. Windows, Mac, Linux에서 사용할 수 있습니다.</description>
+      <category>생산성</category>
+      <pubDate>Mon, 23 Nov 2026 23:28:09 GMT</pubDate>
+      <media:content url="https://novastart.com/og.png" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 카드세이프 (CardSafe) — 사기 문자 검사기와 손해 계산기로 카드 관련 피해 예방을 돕는 무료 도구</title>
+      <link>https://demonst.vercel.app/?product=app-1795286051008</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795286051008</guid>
+      <description>카드세이프는 신용카드현금화·카드깡 관련 피해를 예방하기 위한 한국어 정보 사이트입니다. 사기 문자 검사기, 손해 계산기, 금융 용어 사전, 상황별 대처 안내와 익명 커뮤니티를 제공합니다. 대출이나 현금화 서비스를 중개하지 않습니다.</description>
+      <category>교육 / 학습</category>
+      <pubDate>Sat, 21 Nov 2026 18:34:11 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795286003/d3o8oyjw6vhckzlvvld4.jpg" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] 줍줍영어 — 노션 대신 가볍게 복습하는 무료 영어회화 표현 노트 웹앱</title>
+      <link>https://demonst.vercel.app/?product=app-1795245987283</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1795245987283</guid>
+      <description>### 💡 줍줍영어 (JupJup English)
+유튜브나 책, 일상에서 본 영어 표현을 가볍게 적어 두고 출근길에 스피킹으로 복습하는 무료 영어회화 표현 노트 웹앱입니다.
+
+### ✨ 핵심 기능
+1. **내 표현 노트**: 한국어 뜻, 내가 먼저 떠올린 문장, 원어민이 자주 쓰는 자연스러운 표현을 나란히 적어 카드로 쌓아요. 출처 링크도 함께 저장할 수 있습니다.
+2. **아이스블루 가리기 복습**: 영어 문장을 가리고 먼저 말해 본 뒤, 박스를 눌러 정답을 확인하고 예문 음성으로 따라 말해요.
+3. **단어장 자동 밑줄 연결**: 단어장에 저장한 단어는 노트 문장에 자동으로 밑줄이 생겨, 누르면 뜻과 예문을 바로 볼 수 있습니다.
+4. **오늘의 패턴 &amp; 추천 표현 200선**: 매일 오늘의 패턴을 받</description>
+      <category>교육 / 학습</category>
+      <pubDate>Sat, 21 Nov 2026 07:26:27 GMT</pubDate>
+      <media:content url="https://english.oilater.com/og?v=f085b25" medium="image" />
+    </item>
+    <item>
+      <title>[신규 앱] Free AI Clothes Changer Online: Change Clothes in Any Photo — Free AI clothes changer online: upload your photo, pick...</title>
+      <link>https://demonst.vercel.app/?product=app-1794916251122</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?product=app-1794916251122</guid>
+      <description>### 💡 서비스 핵심 개요
+**Free AI Clothes Changer Online: Change Clothes in Any Photo**은(는) Free AI clothes changer online: upload your photo, pick a top, dress or jacket, and get a private preview of the new look. Try a sample with no sign-in.
+
+인터넷과 디지털 도구가 고도화됨에 따라 사용자가 직면하는 복잡한 절차와 정보 파편화 문제를 해결하고, 누구나 웹 브라우저에서 가장 직관적이고 매끄럽게 핵심 목적을 달성할 수 있도록 설계되었습니다. 메이커의 정밀한 개발 철학과 사용자 피드백을 기반으로 지속적인 개선을 이어가고 있습니다.
+
+</description>
+      <category>AI</category>
+      <pubDate>Tue, 17 Nov 2026 11:52:12 GMT</pubDate>
+      <media:content url="https://weartryon.com/images/home/ai-clothes-changer-og.webp" medium="image" />
+    </item>
+    <item>
+      <title>[커뮤니티/질문] Demonst</title>
+      <link>https://demonst.vercel.app/?post=c-1795828165370</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?post=c-1795828165370</guid>
+      <description>혹시 demonst를 사용하시면서 불편했던 점이나 개선해야 할 사항이 있나요? 알려주시면 demonst 개발에 큰 도움이 됩니다. 감사합니다. -demonst developer hyun 드림-</description>
+      <category>질문</category>
+      <pubDate>Sat, 28 Nov 2026 01:09:25 GMT</pubDate>
+    </item>
+    <item>
+      <title>[커뮤니티/팁] 📢 demonst 서비스 업데이트 안내 (검색엔진 크롤링, 상세 가독성, 작성자 권한 강화)</title>
+      <link>https://demonst.vercel.app/?post=c-1795600681105</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?post=c-1795600681105</guid>
+      <description>안녕하세요, 인디 메이커 여러분! 더 쾌적하고 공정한 서비스 이용을 위해 주요 기능 개선 및 버그 수정 업데이트를 진행했습니다.
+
+1. 🔍 프로젝트 개별 링크(URL) 검색엔진 수집 최적화
+각 프로젝트별 고유 상세 주소(?product=app-...)로 접속 시 모달이 바로 열리도록 개선했습니다.
+구글봇 및 검색엔진이 신규 등록된 프로젝트 상세 페이지와 스크린샷 이미지를 놓치지 않고 빠르게 크롤링할 수 있도록 사이트맵 실시간 동기화 및 자동 알림 시스템을 강화했습니다.
+2. ✨ AI 프로젝트 상세 분석 텍스트 가독성 개선
+모달 내 &quot;제품 상세 소개 및 심층 분석&quot; 섹션의 어두운 글자 색상을 밝고 또렷한 고대비 화이트/그레이 톤으로 수정하여, 모바일과 PC 모두에서 편안하게 읽으실 수 있습니다.
+3. 🔒 </description>
+      <category>팁</category>
+      <pubDate>Wed, 25 Nov 2026 09:58:04 GMT</pubDate>
+    </item>
+    <item>
+      <title>[커뮤니티/잡담] Demonst</title>
+      <link>https://demonst.vercel.app/?post=c-1795504656108</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?post=c-1795504656108</guid>
+      <description>Hi my name is hyun. I&apos;m demonst developer. Please give me feedback for me. Thanks 😊</description>
+      <category>잡담</category>
+      <pubDate>Tue, 24 Nov 2026 07:17:36 GMT</pubDate>
+    </item>
+    <item>
+      <title>[커뮤니티/런치] Schoolecho 런칭했어요!</title>
+      <link>https://demonst.vercel.app/?post=c-1794447261033</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/?post=c-1794447261033</guid>
+      <description>https://schoolecho.base44.app 많이 응원해주세요</description>
+      <category>런치</category>
+      <pubDate>Thu, 12 Nov 2026 01:34:21 GMT</pubDate>
+    </item>
+    <item>
+      <title>[인디 메이커] H.S KIM (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/c22c963f-ad94-4bb7-9c97-e4ed757bfdce</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/c22c963f-ad94-4bb7-9c97-e4ed757bfdce</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (demonst)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:38:15 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJqS9uSVwaxvHd2KfzvFV5Th5WI_R55kQJsJzlGjGY0NCD4Ig=s96-c" medium="image" />
     </item>
     <item>
-      <title>빌더 프로필: New Era 404 (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/b42f02d8-9177-481e-92b5-975b1b481c39</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/b42f02d8-9177-481e-92b5-975b1b481c39</guid>
-      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (New Era 404)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <title>[인디 메이커] 윤여훈 (하루글방 운영팀)</title>
+      <link>https://demonst.vercel.app/builders/e8671322-25a8-4276-87d1-cdf8e350eed3</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/e8671322-25a8-4276-87d1-cdf8e350eed3</guid>
+      <description>주제 한 줄이면 키워드 추천부터 내 말투로 쓴 네이버 블로그 초안까지 10분 만에 끝내는 글쓰기 서비스입니다. 네이버에서 하루글방을 검색하면 공식 블로그에서도 글 예시를 볼 수 있어요.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:37:15 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKj2_BK3-s78sxFBPGfll1NwJFzqgpJblD6msIM8DX4UDqlNg=s96-c" medium="image" />
     </item>
     <item>
-      <title>빌더 프로필: 장현 (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</guid>
-      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (장현)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
-    </item>
-    <item>
-      <title>빌더 프로필: Hawon Min (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</guid>
-      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (Hawon Min)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
-    </item>
-    <item>
-      <title>빌더 프로필: 장현 (demonst 메이커)</title>
+      <title>[인디 메이커] 장현 (demonst 메이커)</title>
       <link>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</link>
       <guid isPermaLink="true">https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (장현)</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:35:12 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c" medium="image" />
     </item>
     <item>
-      <title>빌더 프로필: 서민아 (PrevitLAB) (demonst 메이커)</title>
+      <title>[인디 메이커] Hawon Min (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</guid>
+      <description>founder</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:20:36 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] demonst (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:15:18 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJemdKovTQZ8nsEar4pKlyo-ysSlFeSfrjSFbjLM8ezbgUqEdk=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] euics (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 09:01:58 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 종신계약 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/b1bc604e-3e5d-4b1c-9acd-4ef98584390d</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/b1bc604e-3e5d-4b1c-9acd-4ef98584390d</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 08:52:39 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKPkWW_Wq4PyFpN_A5LN0NhDfALuOUTv7jrv3pva9DiEAZYdrc=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Roket box (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/75982081-04d1-4b1e-89a9-fa5a94a1f21a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/75982081-04d1-4b1e-89a9-fa5a94a1f21a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 06:37:03 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocL9LpIIjgGdpFPfwUbYaqKNQw-kdJ-66UBV2y5LCt2HLR5luA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Dev An (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/d5f0336b-8e21-40f3-9f2e-6262de15552f</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/d5f0336b-8e21-40f3-9f2e-6262de15552f</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 27 Dec 2026 02:58:07 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocK_8-iOfOcaoYQIxQaRsGt2d7rMjz5_nwfxY4m5ZYb8yhkxew=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 서울쉘프 (1인 메이커)</title>
+      <link>https://demonst.vercel.app/builders/82521dff-5ae3-4371-a17e-a1dff40532d6</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/82521dff-5ae3-4371-a17e-a1dff40532d6</guid>
+      <description>여행·육아·면세 미니앱을 만듭니다. 토스 앱에서 앱 설치 없이 바로 여는 무료 미니앱 4종을 운영하고 있어요.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 26 Dec 2026 07:55:39 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJjjpi_8PzfoeZcp1eeo7EiqHdI5RtuNtWUSUO349yxqpC-Qg=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] DDOK&apos;D (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1798251259201-24h8</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1798251259201-24h8</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 26 Dec 2026 02:20:48 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 정우진 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 26 Dec 2026 00:16:11 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 일레븐테크놀로지 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/9410898a-4ddb-445e-862b-851877d8b19c</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/9410898a-4ddb-445e-862b-851877d8b19c</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Fri, 25 Dec 2026 12:29:25 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKXmYBbdY-SuEQ2rENnE7lG-RvB6eMvjrHqzTLbnaOy5SMNVct9=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 신상협 (1인 개발자)</title>
+      <link>https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</guid>
+      <description>토스 미니앱을 만드는 1인 개발자. 만든 것과 막힌 곳을 기록합니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Fri, 25 Dec 2026 05:39:22 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKYm6PZQaM6a4HgkCT5mwkbiF7Tfa5FybUVXpbDIiNimIlecw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 박주형 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/85f833a8-64cd-4cb4-be83-bb83806c1687</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/85f833a8-64cd-4cb4-be83-bb83806c1687</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 24 Dec 2026 19:09:44 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKLzp3v24vvjh_EAZKtfX0ow3x9Lji1z7Llq4u29IC2SLgdy78d=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 1학년 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/3027c944-2cd2-409d-8f6b-872b644b0ea3</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/3027c944-2cd2-409d-8f6b-872b644b0ea3</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 24 Dec 2026 13:05:00 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJ0fJadT8rN-CBT2M0kJxssZKXJRY8EvjrkI7HRS0_W6HCWYp-V=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 장현 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 24 Dec 2026 09:45:52 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 10202 ID (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/9737bd45-4bca-45ec-8062-53edb065d361</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/9737bd45-4bca-45ec-8062-53edb065d361</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 24 Dec 2026 05:06:01 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKQhAXMcbJ7Ie1pyiwXe4jT0WqTFtEaRYWyp-zSeqm5e0wQnQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 정지후 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/66f61fb4-8265-47ac-80c3-17478b1dabbb</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/66f61fb4-8265-47ac-80c3-17478b1dabbb</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 21 Dec 2026 17:47:48 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocIt6BqlsIReifJPp4SDj_6HpFh6K0B1o1u43QUkrZNSPN2oRQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Daniel Brooks (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797849547491-kmmo</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797849547491-kmmo</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 21 Dec 2026 10:39:08 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Daniel Brooks (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797766029908-8l4s</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797766029908-8l4s</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 21 Dec 2026 10:38:13 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 박형억 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/0eb9f371-6660-474a-ae84-f05da38a5193</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/0eb9f371-6660-474a-ae84-f05da38a5193</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 21 Dec 2026 09:41:35 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocK07F0o_oJaSvuw6-G9dgj3lVFeSNOMmkWSkuXP1kmZs__1Dg=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] ZeroPick (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/8b52436b-f2bd-439d-8825-67d168ee3c4c</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/8b52436b-f2bd-439d-8825-67d168ee3c4c</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 21 Dec 2026 08:15:35 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKI6CPl7zhmHswDJXN4wJMpWELgV98HcolPQTMYQVcLZqKoJow=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Robin Park (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797800493946-qgus</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797800493946-qgus</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 21:01:35 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Robin Park (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797785623418-tei9</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797785623418-tei9</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 20:59:50 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Maya Patel (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797776186051-uuby</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797776186051-uuby</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 14:16:27 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Maya Patel (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797760516185-xh0p</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797760516185-xh0p</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 14:15:49 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Rebecca Chen (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797773408597-2tpm</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797773408597-2tpm</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 13:30:12 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 최민성 (1인 풀스택 개발자)</title>
+      <link>https://demonst.vercel.app/builders/a1b26c39-426f-45a0-a4d2-efb4c30a751b</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/a1b26c39-426f-45a0-a4d2-efb4c30a751b</guid>
+      <description>분야 상관없이 웹사이트·웹앱·모바일 앱·업무 자동화까지 직접 만드는 1인 개발자</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 12:38:15 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJG-K_U430472TxSPy670HArAnwqt1be7B5c2Vi9wxaBqDLiA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Daniel Brooks (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797762398538-5bt7</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797762398538-5bt7</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 10:35:33 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Daniel Brooks (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797748223054-ioro</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797748223054-ioro</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 10:25:45 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Robin Park (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1797752281447-izp6</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1797752281447-izp6</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 20 Dec 2026 07:50:33 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 임용빈 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/10e48c34-668f-4f22-ad9e-28a802eb4090</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/10e48c34-668f-4f22-ad9e-28a802eb4090</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 19 Dec 2026 02:02:45 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKdTMjetcz88m8Rz2TOpwCb5ifSAaRtzBEF3i7NyQefoEc8sw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 안종한 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/1a82f4c1-508a-4fc1-b0cd-0b052778108a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/1a82f4c1-508a-4fc1-b0cd-0b052778108a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Fri, 18 Dec 2026 11:12:32 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocI9xsMyzIKkrrgtS8-jciv5eEtkkBuMP44mhdZO7jVOh7I5zA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] VibeNow (1인 앱 개발자)</title>
+      <link>https://demonst.vercel.app/builders/dd194096-bb05-4548-9b09-892b3d4da086</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/dd194096-bb05-4548-9b09-892b3d4da086</guid>
+      <description>안드로이드 AI 뉴스 홈 위젯 앱을 만드는 1인 개발자입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 17 Dec 2026 03:25:59 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJmMmiSCxfRMiRoMyPGmnv7Xk1vxtx5Z3toOxI1rwsNPmWFOw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Eric (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/a4ffe645-410d-4cdf-a922-7f6189585eda</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/a4ffe645-410d-4cdf-a922-7f6189585eda</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Tue, 15 Dec 2026 13:05:15 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLnjnq7SkBkjCdL4qrf5f0jhk0W4MES6BxoleeVaruCMuSgZvE=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 10324 ID (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/14a89ea6-219b-44db-b652-126868c68c2a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/14a89ea6-219b-44db-b652-126868c68c2a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Tue, 15 Dec 2026 05:38:53 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLTVZzR_SHCSaRqto2hutoDYwmM9sF8YaFBgwTLsOa_FNSvXA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Roamovie (Roamovie 제작팀)</title>
+      <link>https://demonst.vercel.app/builders/a565bff0-5467-4f4f-8ac2-580a77d0df17</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/a565bff0-5467-4f4f-8ac2-580a77d0df17</guid>
+      <description>여행 영상과 사진을 넣으면 장면을 알아서 골라 한 편으로 편집하는 Roamovie를 만듭니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 13 Dec 2026 17:27:00 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJlRrqucSalzGOUHEJdyhfYsMuXZh2DTtrm7RJELpPMIVROVw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] AIBanana3 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1796894721310-3pc7</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1796894721310-3pc7</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 10 Dec 2026 09:31:43 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 유경찬 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/d1a4211f-e0f5-4a12-b608-2ccca39a879a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/d1a4211f-e0f5-4a12-b608-2ccca39a879a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 09 Dec 2026 01:19:15 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocIJnTRCuEYKK3TTCTOaYmFUbtaPWCtpN6TpYOGz737zzf_HXD3j=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] boo817 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/f43c782a-20f8-4fd9-aaaa-c224bbcc50fc</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/f43c782a-20f8-4fd9-aaaa-c224bbcc50fc</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Tue, 08 Dec 2026 18:33:45 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJGuc5gaodBJvK760LwPtH6pdTxgDTSd7rB6j8Qnc6DtIdw07Rh=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 형이야!_ 사십대가 되고보니 알게된 것들 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/e3b866ef-e064-4008-bd0e-2eee4a4e5b59</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/e3b866ef-e064-4008-bd0e-2eee4a4e5b59</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Tue, 08 Dec 2026 06:56:59 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLFTlRwEV-wilEuHhiWlj-Qc-wPT4zKqeyA4mv__47Je2xKdWN9=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] DanLABs (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/5cc2e794-471d-4a36-9e89-1523dd0362c6</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/5cc2e794-471d-4a36-9e89-1523dd0362c6</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 05 Dec 2026 08:12:39 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKyQNPO7qOmedmWsRYjzHWcTpuabocBS-Jnvfd0u6jb3tw7IVM=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] tester14480 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/89c8b540-bac8-4c1d-89f4-391bb021d1e9</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/89c8b540-bac8-4c1d-89f4-391bb021d1e9</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 05 Dec 2026 00:08:45 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 정시원 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/b51b3a97-6bae-4494-82f9-fa22ec7e2831</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/b51b3a97-6bae-4494-82f9-fa22ec7e2831</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 05 Dec 2026 00:08:44 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocIpmFEussb28d0R-3WJFhgryItV-807USVzPIyxOsffSmW-Ed5l=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 냥손 스튜디오 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1795877650798-n9xv</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1795877650798-n9xv</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 05 Dec 2026 00:08:39 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] New Era 404 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/b42f02d8-9177-481e-92b5-975b1b481c39</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/b42f02d8-9177-481e-92b5-975b1b481c39</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 05 Dec 2026 00:08:26 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocK8Q8sCthWb-mQ4tHCmaZmI0IAZ_7DGJWvAHUYN0GelFKHDINI=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 기호 (라이브브릿지 제작자)</title>
+      <link>https://demonst.vercel.app/builders/3fbf8ce9-b628-48b5-95bc-206a38d614f5</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/3fbf8ce9-b628-48b5-95bc-206a38d614f5</guid>
+      <description>자막 없는 동영상을 원하는 언어로 볼 수 있도록 Android용 라이브브릿지를 만들고 있습니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 02 Dec 2026 13:59:03 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKnzyof7Ztdg4X6a2EC0yGFvRivAtjEfCqSrKzOlEcYH5ZnsQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Shu Wen (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/79da233f-1b82-42dc-9e5a-3bc7863297c0</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/79da233f-1b82-42dc-9e5a-3bc7863297c0</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Mon, 30 Nov 2026 06:26:39 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJq5W965u7xnXAJc6M6UDCqJZ8JU0GlH74ny5vmgXA8cxm_gg=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 정영현 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/e7623233-813a-4afc-a6a6-591001eda31a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/e7623233-813a-4afc-a6a6-591001eda31a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 28 Nov 2026 03:27:08 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKqjxe0ptrWBaCARsp4uYYS_nNCWbrvCMx7xtUBUbIIuQ4wCw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 김태준 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/88b7496b-d6c8-441b-b327-01a334b41413</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/88b7496b-d6c8-441b-b327-01a334b41413</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sat, 28 Nov 2026 00:18:07 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJChXL2__M5TBy4NXMgJqcF3N9U0U4iAuUfbYs0AwlRXxua4wU=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] joub (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/fd354bc6-4db2-4883-8b6c-e161b40c5b80</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/fd354bc6-4db2-4883-8b6c-e161b40c5b80</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Fri, 27 Nov 2026 06:37:01 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKmQjreL0X11l5AuHbe74ohKt019anWI0Qaff2mUt42IelhBTY=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] atlier (1인 개발자)</title>
+      <link>https://demonst.vercel.app/builders/4bd1c9cb-f76a-407e-8925-3f96cbbcfae1</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/4bd1c9cb-f76a-407e-8925-3f96cbbcfae1</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Fri, 27 Nov 2026 03:30:42 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocI9d9x5MvTPnYCFSKBbXr73xKKrnxibJurW8VpX1ruCzYyABA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 테스트메이커 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1795093053747-rbjb</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1795093053747-rbjb</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 11:24:44 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Nova Start (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/6fb0bfe0-4bcb-487b-8067-8784c284a20b</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/6fb0bfe0-4bcb-487b-8067-8784c284a20b</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 11:24:42 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKqA4XZVw-3sNff46q88Z5-pzakuSDB3pk-r8velLyv1Lg-kg=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Team donevio (ceo)</title>
+      <link>https://demonst.vercel.app/builders/916b0aa4-113f-47a7-9c4e-30c1321e2fd3</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/916b0aa4-113f-47a7-9c4e-30c1321e2fd3</guid>
+      <description>코드를 리뷰해 줄 개발자가 없는 1인 창업자를 위해, AI로 만든 서비스를 출시 전에 검증합니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 11:24:01 GMT</pubDate>
+      <media:content url="https://res.cloudinary.com/xi7gmxxu/image/upload/v1795497370/rd2kt278ljnyijglpnmx.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 테스트메이커 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1795092333773-86rt</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1795092333773-86rt</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 11:22:06 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] summer aiyi (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/c5bc1402-fd9d-460e-aec9-d7bfe2149be2</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/c5bc1402-fd9d-460e-aec9-d7bfe2149be2</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 09:58:25 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocIQsIwUzNbrHi7oLcV2Ea-k_7UrxGXr0kpX2hdwWZ5CayYlYQ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 검증유저 (인디 메이커)</title>
+      <link>https://demonst.vercel.app/builders/user-1795127325288-2hol</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/user-1795127325288-2hol</guid>
+      <description>demonst 사이드 프로젝트 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 25 Nov 2026 09:03:42 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 서민아 (PrevitLAB) (demonst 메이커)</title>
       <link>https://demonst.vercel.app/builders/277b1372-2429-46a8-87ce-56749ca20257</link>
       <guid isPermaLink="true">https://demonst.vercel.app/builders/277b1372-2429-46a8-87ce-56749ca20257</guid>
       <description>demonst 사이드 프로젝트 메이커입니다.</description>
-      <category>빌더 / 메이커</category>
-      <author>demonst1004@gmail.com (서민아 (PrevitLAB))</author>
-      <pubDate>Thu, 24 Dec 2026 09:54:40 GMT</pubDate>
+      <category>인디메이커</category>
+      <pubDate>Mon, 23 Nov 2026 10:20:56 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJzl50FaYUjrS0mZrejeWLm-XicXO7TGJC16-xZoBiN48dLcJw=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 김성현 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/b4d8a8ba-6923-400c-82e1-0adc0e981612</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/b4d8a8ba-6923-400c-82e1-0adc0e981612</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 22 Nov 2026 23:20:13 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLT6qTkkZ2z5Uk9o73xkICLVOcJHkO_yshCZoqZos2IyyPzzvA=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 슝페이이 (카드세이프 운영진)</title>
+      <link>https://demonst.vercel.app/builders/c9cefc24-7fc9-4337-b8db-6a9f1c42be64</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/c9cefc24-7fc9-4337-b8db-6a9f1c42be64</guid>
+      <description>카드 관련 피해 예방 정보와 무료 도구를 제공하는 카드세이프 운영진입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Sun, 22 Nov 2026 23:20:09 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocL-kd_obvbBo6V6WeD4EFkiuMu5dEq9BU-ggpKySa1VLeSFFg=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 킴호박고구마 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/5baa0db7-208a-4890-8c74-5eb46874e83e</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/5baa0db7-208a-4890-8c74-5eb46874e83e</guid>
+      <description>뷁</description>
+      <category>인디메이커</category>
+      <pubDate>Thu, 19 Nov 2026 10:04:29 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJid_qTs97_JwVShvegPA6qNattLexgeBGBuyOze-8dzhsLxv8=s96-c" medium="image" />
     </item>
   </channel>
 </rss>
