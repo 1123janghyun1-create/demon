@@ -718,9 +718,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     sizeClass="size-14 sm:size-16"
                   />
                   <div className="min-w-0 flex-1">
-                    <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight break-words">
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight break-words">
                       {product.title}
-                    </h1>
+                    </h2>
                     <p className="mt-1 text-xs sm:text-sm text-zinc-400 break-words leading-relaxed">
                       {product.tagline}
                     </p>

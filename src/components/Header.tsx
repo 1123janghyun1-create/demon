@@ -1,8 +1,9 @@
-import React from 'react';
-import { Menu, Search, Quote as QuoteIcon, LogIn, LogOut, Edit3, MessageSquare, Bell } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Menu, Search, Quote as QuoteIcon, LogIn, MessageSquare, Bell, Eye } from 'lucide-react';
 import { useApp } from '../AppContext';
 import { GoogleTranslate } from './GoogleTranslate';
 import { NotificationDropdown } from './NotificationDropdown';
+import { recordAndFetchSiteVisits, SiteVisitStats } from '../lib/database';
 
 interface HeaderProps {
   onOpenMobileMenu: () => void;
@@ -25,6 +26,27 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
     setIsNotificationOpen,
     unreadNotificationCount,
   } = useApp();
+
+  const [visitorStats, setVisitorStats] = useState<SiteVisitStats | null>(null);
+  const hasRecordedVisitRef = useRef(false);
+
+  useEffect(() => {
+    if (hasRecordedVisitRef.current) return;
+    hasRecordedVisitRef.current = true;
+
+    let cancelled = false;
+    recordAndFetchSiteVisits()
+      .then((stats) => {
+        if (!cancelled && stats) {
+          setVisitorStats(stats);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 flex h-14 sm:h-16 shrink-0 items-center justify-between gap-2 sm:gap-3 border-b border-border bg-surface/85 px-3 sm:px-6 backdrop-blur-md">
@@ -63,13 +85,38 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileMenu }) => {
         </div>
       </div>
 
-      {/* Right: Daily Quote Widget & User Login */}
+      {/* Right: Visitor Counter, Daily Quote Widget & User Login */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        {/* Visitor Counter Badge (Today / Total, increments on every visit & refresh) */}
+        <div
+          title={
+            visitorStats
+              ? `오늘 방문자 ${visitorStats.today.toLocaleString()}명 · 누적 방문자 ${visitorStats.total.toLocaleString()}명 (새로고침 포함)`
+              : '방문자 집계 중...'
+          }
+          className="flex items-center gap-1 sm:gap-1.5 rounded-pill border border-border bg-surface-2 px-2 sm:px-2.5 py-1 text-[10px] sm:text-xs text-fg-secondary shrink-0 tabular-nums"
+        >
+          <Eye className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent shrink-0" />
+          <span className="whitespace-nowrap">
+            오늘{' '}
+            <strong className="font-semibold text-fg">
+              {visitorStats ? visitorStats.today.toLocaleString() : '-'}
+            </strong>
+          </span>
+          <span className="text-border-strong">·</span>
+          <span className="whitespace-nowrap">
+            누적{' '}
+            <strong className="font-semibold text-fg">
+              {visitorStats ? visitorStats.total.toLocaleString() : '-'}
+            </strong>
+          </span>
+        </div>
+
         {/* Quote box (Desktop only) */}
         <div
           onClick={nextQuote}
           title="클릭하여 다른 명언 보기"
-          className="hidden md:flex items-center gap-2 max-w-[300px] cursor-pointer rounded-pill border border-border bg-surface-2 px-3 py-1 text-xs text-fg-secondary hover:bg-surface-3 transition-colors"
+          className="hidden xl:flex items-center gap-2 max-w-[260px] cursor-pointer rounded-pill border border-border bg-surface-2 px-3 py-1 text-xs text-fg-secondary hover:bg-surface-3 transition-colors"
         >
           <QuoteIcon className="h-3.5 w-3.5 text-accent shrink-0 rotate-180" />
           <p className="truncate text-xs">

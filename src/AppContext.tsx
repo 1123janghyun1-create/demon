@@ -537,6 +537,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           const row: any = payload.new;
           if (!row) return;
 
+          // Ignore internal visitor counter row
+          if (
+            row.id === '__site_visitor_stats__' ||
+            String(row.user_id || '').trim().toUpperCase() === 'SYSTEM_STATS'
+          ) {
+            return;
+          }
+
           const currentId = (user.id || '').trim().toLowerCase();
           const currentEmail = (user.email || '').trim().toLowerCase();
           const target = (row.user_id || '').trim().toLowerCase();

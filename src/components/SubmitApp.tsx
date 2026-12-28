@@ -617,25 +617,49 @@ export const SubmitApp: React.FC = () => {
               {/* ============================================================ */}
               {isCrawling && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md animate-in fade-in duration-200">
-                  <div className="w-full max-w-2xl rounded-2xl border border-accent/40 bg-surface p-6 shadow-2xl relative overflow-hidden flex flex-col gap-5">
+                  <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-accent/40 bg-surface p-5 sm:p-6 shadow-2xl relative flex flex-col gap-4 sm:gap-5">
                     {/* Glowing Top Beam */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-cyan-400 to-emerald-400 animate-pulse" />
+
+                    {/* AI Crawling Video Preview + Overlay Message */}
+                    <div className="relative w-full overflow-hidden rounded-xl border border-accent/30 bg-black shadow-lg aspect-video max-h-[260px]">
+                      <video
+                        src="/ai-crawling-loading.mp4"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4">
+                        <div className="flex items-center gap-2 text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-1">
+                          <span className="relative flex h-2.5 w-2.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                          </span>
+                          <span>AI Deep Crawling</span>
+                        </div>
+                        <p className="text-sm sm:text-base font-bold text-white drop-shadow">
+                          웹사이트 정보를 수집하고 있습니다...
+                        </p>
+                        <p className="text-[11px] sm:text-xs text-zinc-200/90 mt-0.5 truncate">
+                          <span className="text-cyan-300 font-semibold">{crawlTargetDomain}</span> 의 페이지 구조, 이미지, 상세 내용을 분석 중입니다.
+                        </p>
+                      </div>
+                    </div>
 
                     {/* Header */}
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <div className="size-12 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent relative shrink-0">
-                          <Bot className="w-6 h-6 animate-pulse" />
-                          <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-                          </span>
+                        <div className="size-10 rounded-xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent relative shrink-0">
+                          <Bot className="w-5 h-5 animate-pulse" />
                         </div>
                         <div>
-                          <h3 className="text-base font-bold text-fg flex items-center gap-2">
+                          <h3 className="text-sm sm:text-base font-bold text-fg flex items-center gap-2 flex-wrap">
                             <span>AI 웹사이트 심층 분석 & 크롤링 엔진 가동 중</span>
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-bold uppercase tracking-wider">
-                              Deep Crawling
+                              {crawlProgress}%
                             </span>
                           </h3>
                           <p className="text-xs text-fg-muted mt-0.5">

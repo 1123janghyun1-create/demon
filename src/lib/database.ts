@@ -1192,7 +1192,13 @@ export async function fetchNotificationsFromDB(
 
       const { data, error } = await query;
       if (!error && Array.isArray(data)) {
-        supaNotifs = data.map((row: any) => {
+        supaNotifs = data
+          .filter(
+            (row: any) =>
+              row.id !== SITE_VISITOR_STATS_ID &&
+              String(row.user_id || '').trim().toUpperCase() !== SITE_VISITOR_STATS_USER_ID
+          )
+          .map((row: any) => {
           let timeAgo = '방금 전';
           if (row.created_at) {
             const d = new Date(row.created_at);
@@ -1237,7 +1243,11 @@ export async function fetchNotificationsFromDB(
     if (res.ok) {
       const json = await res.json();
       if (json && json.success && Array.isArray(json.data)) {
-        return json.data;
+        return json.data.filter(
+          (row: any) =>
+            row.id !== SITE_VISITOR_STATS_ID &&
+            String(row.userId || row.user_id || '').trim().toUpperCase() !== SITE_VISITOR_STATS_USER_ID
+        );
       }
     }
   } catch {}
@@ -1582,4 +1592,178 @@ export async function registerAccountInDB(
     success: true,
     user: newUser,
   };
+}
+
+// ==========================================
+// 9. Site Visitor Counter (오늘 방문자 / 누적 방문자)
+// ==========================================
+export const SITE_VISITOR_STATS_ID = '__site_visitor_stats__';
+export const SITE_VISITOR_STATS_USER_ID = 'SYSTEM_STATS';
+
+export interface SiteVisitStats {
+  today: number;
+  total: number;
+}
+
+function getKstDateString(): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+  } catch {
+    const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return kst.toISOString().slice(0, 10);
+  }
+}
+
+function incrementLocalFallbackVisits(todayDate: string): SiteVisitStats {
+  const key = 'demon_site_visits_fallback';
+  let prev = { todayDate, today: 0, total: 0 };
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        prev = {
+          todayDate: typeof parsed.todayDate === 'string' ? parsed.todayDate : todayDate,
+          today: Number(parsed.today) || 0,
+          total: Number(parsed.total) || 0,
+        };
+      }
+    }
+  } catch {}
+
+  const nextToday = prev.todayDate === todayDate ? prev.today + 1 : 1;
+  const nextTotal = Math.max(prev.total + 1, nextToday);
+
+  try {
+    localStorage.setItem(
+      key,
+      JSON.stringify({ todayDate, today: nextToday, total: nextTotal })
+    );
+  } catch {}
+
+  return { today: nextToday, total: nextTotal };
+}
+
+/**
+ * Records a page visit (+1 on every page load & refresh) and returns KST today & total counts.
+ * 1. Primary: Supabase RPC `increment_site_visit` / `site_visits` table.
+ * 2. Fallback (before SQL migration): Hidden row in `notifications` table (`id = '__site_visitor_stats__'`).
+ * 3. Offline fallback: `localStorage`.
+ */
+export async function recordAndFetchSiteVisits(): Promise<SiteVisitStats> {
+  const todayDate = getKstDateString();
+
+  if (supabase) {
+    // 1A. Try atomic RPC first
+    try {
+      const { data: rpcData, error: rpcError } = await supabase.rpc('increment_site_visit', {
+        target_date: todayDate,
+      });
+
+      if (!rpcError && rpcData) {
+        const row = Array.isArray(rpcData) ? rpcData[0] : rpcData;
+        const todayCount = Number(row?.today_count);
+        const totalCount = Number(row?.total_count);
+        if (Number.isFinite(todayCount) && Number.isFinite(totalCount) && totalCount > 0) {
+          return { today: todayCount, total: totalCount };
+        }
+      }
+    } catch {}
+
+    // 1B. Try `site_visits` table directly (if table exists without RPC)
+    try {
+      const { data: rows, error: selectErr } = await supabase
+        .from('site_visits')
+        .select('visit_date, count');
+
+      if (!selectErr && Array.isArray(rows)) {
+        const todayRow = rows.find((r: any) => r.visit_date === todayDate);
+        const prevToday = Number(todayRow?.count) || 0;
+        const prevTotal = rows.reduce((sum: number, r: any) => sum + (Number(r.count) || 0), 0);
+        const nextToday = prevToday + 1;
+        const nextTotal = prevTotal + 1;
+
+        const { error: upsertErr } = await supabase.from('site_visits').upsert([
+          {
+            visit_date: todayDate,
+            count: nextToday,
+            updated_at: new Date().toISOString(),
+          },
+        ]);
+
+        if (!upsertErr) {
+          return { today: nextToday, total: nextTotal };
+        }
+      }
+    } catch {}
+
+    // 2. Fallback: dedicated hidden counter row in `notifications` table
+    try {
+      const { data: existingRows, error: fetchErr } = await supabase
+        .from('notifications')
+        .select('id, message')
+        .eq('id', SITE_VISITOR_STATS_ID)
+        .limit(1);
+
+      if (!fetchErr) {
+        let prevDate = todayDate;
+        let prevToday = 0;
+        let prevTotal = 0;
+
+        if (Array.isArray(existingRows) && existingRows.length > 0 && existingRows[0]?.message) {
+          try {
+            const parsed = JSON.parse(existingRows[0].message);
+            if (parsed && typeof parsed === 'object') {
+              prevDate = typeof parsed.todayDate === 'string' ? parsed.todayDate : todayDate;
+              prevToday = Number(parsed.today) || 0;
+              prevTotal = Number(parsed.total) || 0;
+            }
+          } catch {}
+        }
+
+        const nextToday = prevDate === todayDate ? prevToday + 1 : 1;
+        const nextTotal = Math.max(prevTotal + 1, nextToday);
+        const payload = JSON.stringify({ todayDate, today: nextToday, total: nextTotal });
+
+        if (Array.isArray(existingRows) && existingRows.length > 0) {
+          const { error: updateErr } = await supabase
+            .from('notifications')
+            .update({
+              message: payload,
+              read: true,
+              user_id: SITE_VISITOR_STATS_USER_ID,
+            })
+            .eq('id', SITE_VISITOR_STATS_ID);
+
+          if (!updateErr) {
+            return { today: nextToday, total: nextTotal };
+          }
+        } else {
+          const { error: insertErr } = await supabase.from('notifications').insert([
+            {
+              id: SITE_VISITOR_STATS_ID,
+              user_id: SITE_VISITOR_STATS_USER_ID,
+              type: 'system',
+              title: 'site_visitor_stats',
+              message: payload,
+              read: true,
+              created_at: new Date().toISOString(),
+            },
+          ]);
+
+          if (!insertErr) {
+            return { today: nextToday, total: nextTotal };
+          }
+        }
+      }
+    } catch {}
+  }
+
+  // 3. Offline / unreachable DB fallback
+  return incrementLocalFallbackVisits(todayDate);
 }

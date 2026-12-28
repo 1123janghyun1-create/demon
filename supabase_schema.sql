@@ -420,4 +420,47 @@ begin
   end if;
 end $$;
 
+-- ========================================================
+-- 9. 사이트 방문자 통계 테이블 (오늘 방문자 / 누적 방문자)
+-- ========================================================
+create table if not exists public.site_visits (
+  visit_date text primary key,
+  count integer not null default 0,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+alter table public.site_visits enable row level security;
+do $$
+begin
+  drop policy if exists "Allow public read site_visits" on public.site_visits;
+  drop policy if exists "Allow insert site_visits" on public.site_visits;
+  drop policy if exists "Allow update site_visits" on public.site_visits;
+  create policy "Allow public read site_visits" on public.site_visits for select using (true);
+  create policy "Allow insert site_visits" on public.site_visits for insert with check (true);
+  create policy "Allow update site_visits" on public.site_visits for update using (true) with check (true);
+end $$;
+
+grant all on public.site_visits to anon, authenticated;
+
+create or replace function public.increment_site_visit(target_date text)
+returns table(today_count integer, total_count integer) as $$
+declare
+  v_today integer;
+  v_total integer;
+begin
+  insert into public.site_visits (visit_date, count, updated_at)
+  values (target_date, 1, timezone('utc'::text, now()))
+  on conflict (visit_date) do update
+  set count = public.site_visits.count + 1,
+      updated_at = timezone('utc'::text, now())
+  returning public.site_visits.count into v_today;
+
+  select coalesce(sum(count), 0)::integer into v_total from public.site_visits;
+
+  return query select v_today, v_total;
+end;
+$$ language plpgsql security definer;
+
+grant execute on function public.increment_site_visit(text) to anon, authenticated;
+
 
