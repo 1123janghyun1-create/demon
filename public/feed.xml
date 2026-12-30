@@ -7,7 +7,7 @@
     <link>https://demonst.vercel.app/</link>
     <description>사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트, 베타 피드백, 10초 런치패드 실시간 피드</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:48:11 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:57:12 GMT</lastBuildDate>
     <atom:link href="https://demonst.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://demonst.vercel.app/demon-mascot.png</url>
@@ -1147,7 +1147,7 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <guid isPermaLink="true">https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
       <category>인디메이커</category>
-      <pubDate>Wed, 30 Dec 2026 06:45:05 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 08:52:33 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJemdKovTQZ8nsEar4pKlyo-ysSlFeSfrjSFbjLM8ezbgUqEdk=s96-c" medium="image" />
     </item>
     <item>
@@ -1156,7 +1156,7 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <guid isPermaLink="true">https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
       <category>인디메이커</category>
-      <pubDate>Wed, 30 Dec 2026 06:35:41 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 08:32:53 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c" medium="image" />
     </item>
     <item>
@@ -1165,7 +1165,7 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <guid isPermaLink="true">https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
       <category>인디메이커</category>
-      <pubDate>Wed, 30 Dec 2026 06:06:29 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 08:03:33 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c" medium="image" />
     </item>
     <item>
@@ -1174,8 +1174,17 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <guid isPermaLink="true">https://demonst.vercel.app/builders/ba47d299-f3d6-4206-9204-756e9a3655b4</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
       <category>인디메이커</category>
-      <pubDate>Wed, 30 Dec 2026 06:00:46 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 08:03:12 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocIQSZchW3IlJ6XH-xWKs2wHy6mTRMywxYayvd5pT1GiRDx_2aVJ=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] Hawon Min (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 30 Dec 2026 07:21:55 GMT</pubDate>
+      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
     </item>
     <item>
       <title>[인디 메이커] 장현 (demonst 메이커)</title>
@@ -1185,15 +1194,6 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <category>인디메이커</category>
       <pubDate>Wed, 30 Dec 2026 02:19:26 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c" medium="image" />
-    </item>
-    <item>
-      <title>[인디 메이커] Hawon Min (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</guid>
-      <description>founder</description>
-      <category>인디메이커</category>
-      <pubDate>Tue, 29 Dec 2026 14:55:31 GMT</pubDate>
-      <media:content url="https://demonst.vercel.app/demon-mascot.png" medium="image" />
     </item>
     <item>
       <title>[인디 메이커] 정우진 (demonst 메이커)</title>

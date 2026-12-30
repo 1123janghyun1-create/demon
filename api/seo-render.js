@@ -141,6 +141,7 @@ export default async function handler(req, res) {
   const parsedUrl = new URL(req.url || '/', SITE_URL);
   const query = req.query || {};
   const firstParam = (v) => (Array.isArray(v) ? String(v[0] || '') : v ? String(v) : '');
+  const isSkyPage = /^\/sky\/?$/i.test(parsedUrl.pathname || '');
 
   let productParam = firstParam(query.product) || parsedUrl.searchParams.get('product') || '';
   if (!productParam) {
@@ -211,8 +212,39 @@ export default async function handler(req, res) {
     ? communityPosts.find((c) => c.id === postParam)
     : null;
 
-  // 1. Specific Product Page (/?product=...)
-  if (productParam) {
+  // 0. demonstSKY Planetarium Page (/sky)
+  if (isSkyPage) {
+    pageTitle = 'demonstSKY — 실시간 별자리 & 천체 시뮬레이터 | demonst';
+    pageDesc = '브라우저에서 바로 체험하는 실시간 웹 플라네타리움 demonstSKY. 실제 천문 계산으로 오늘 밤하늘의 별자리, 태양계 행성, 달의 위상, 은하수, 성운·은하(DSO), 인공위성(ISS)을 탐색하세요.';
+    canonicalUrl = `${SITE_URL}/sky`;
+    ogImage = `${SITE_URL}/demonst-sky-logo.png`;
+    ogImageAlt = 'demonstSKY 실시간 별자리 & 천체 시뮬레이터 로고';
+    structuredDataList.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'demonstSKY',
+      url: `${SITE_URL}/sky`,
+      image: `${SITE_URL}/demonst-sky-logo.png`,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      description: pageDesc,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
+    });
+    mainHtml = `
+      <article>
+        <img src="${SITE_URL}/demonst-sky-logo.png" alt="demonstSKY 로고" width="128" height="128" />
+        <h1>demonstSKY — 실시간 별자리 &amp; 천체 시뮬레이터</h1>
+        <p>${esc(pageDesc)}</p>
+        <ul>
+          <li>실시간 별자리 22종 (선 · 효과 · 이름 라벨 토글)</li>
+          <li>태양, 달(실시간 위상), 수성~해왕성 정밀 궤도 계산</li>
+          <li>메시에/NGC 심원 천체 (안드로메다 은하 M31, 오리온 대성운 M42, 플레이아데스 M45 등)</li>
+          <li>관측 위치 변경 (서울·부산·제주·전 세계 도시 및 GPS) · 시간 배속 시뮬레이션</li>
+          <li>야간 적색 모드 · 지평/적도 좌표계 · 대기 산란 · 광해(Bortle) 조절 · ISS 인공위성 추적</li>
+        </ul>
+      </article>
+    `;
+  } else if (productParam) {
     if (targetProduct) {
       const pIcon = normalizeImageUrl(targetProduct.icon) || `${SITE_URL}/demon-mascot.png`;
       const pShot = normalizeImageUrl(targetProduct.screenshot);

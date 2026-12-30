@@ -108,6 +108,19 @@ export default async function handler(req, res) {
   pushEntry({ loc: `${SITE_URL}/?tab=community`, lastmod: latestPostDate, changefreq: 'daily', priority: '0.85' });
   pushEntry({ loc: `${SITE_URL}/?tab=submit`, lastmod: latestProductDate, changefreq: 'monthly', priority: '0.7' });
   pushEntry({ loc: `${SITE_URL}/?tab=about`, lastmod: latestProductDate, changefreq: 'weekly', priority: '0.8' });
+  pushEntry({
+    loc: `${SITE_URL}/sky`,
+    lastmod: latestProductDate,
+    changefreq: 'weekly',
+    priority: '0.9',
+    images: [
+      {
+        loc: `${SITE_URL}/demonst-sky-logo.png`,
+        title: 'demonstSKY 로고',
+        caption: 'demonstSKY — 실시간 별자리 및 천체 관측 웹 플라네타리움',
+      },
+    ],
+  });
 
   // Index feedbacks by product_id / slug for O(1) lookup
   const feedbacksByProd = new Map();
