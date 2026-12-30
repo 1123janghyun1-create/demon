@@ -7,6 +7,315 @@
     <image:image><image:loc>https://demonst.vercel.app/logo.png</image:loc><image:title>demonst 공식 로고</image:title></image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/?product=app-1794438607026</loc>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>demonst 대표 스크린샷</image:title>
+      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/favicon.ico</image:loc>
+      <image:title>demonst 로고 아이콘</image:title>
+      <image:caption>demonst 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://demonst.vercel.app</image:loc>
+      <image:title>demonst 갤러리 스크린샷 #2</image:title>
+      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://demonst.vercel.app</image:loc>
+      <image:title>demonst 갤러리 스크린샷 #3</image:title>
+      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1796166153620</loc>
+    <image:image>
+      <image:loc>https://roketbox.vercel.app/og-image.png</image:loc>
+      <image:title>roket box 대표 스크린샷</image:title>
+      <image:caption>3D 로켓 제작·우주 비행 시뮬레이터</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://roketbox.vercel.app/favicon-32.png?v=2</image:loc>
+      <image:title>roket box 로고 아이콘</image:title>
+      <image:caption>roket box 로고</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795503632914</loc>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://hawonmin.base44.app</image:loc>
+      <image:title>NEON SPIRE 대표 스크린샷</image:title>
+      <image:caption>2D Canvas Platformer</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503688/ng1smkcifadsrcncr6ng.png</image:loc>
+      <image:title>NEON SPIRE 로고 아이콘</image:title>
+      <image:caption>NEON SPIRE 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503574/owg5uythrdi1c9didk4e.jpg</image:loc>
+      <image:title>NEON SPIRE 갤러리 스크린샷 #2</image:title>
+      <image:caption>2D Canvas Platformer</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503601/ppng7rhja5nz8yrxkojq.png</image:loc>
+      <image:title>NEON SPIRE 갤러리 스크린샷 #3</image:title>
+      <image:caption>2D Canvas Platformer</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798519549861</loc>
+    <image:image>
+      <image:loc>https://markmind-nu.vercel.app/icon-512.png</image:loc>
+      <image:title>MarkMind 대표 스크린샷</image:title>
+      <image:caption>URL만 넣으면 북마크를 정리해 주는 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://markmind-nu.vercel.app/favicon.ico</image:loc>
+      <image:title>MarkMind 로고 아이콘</image:title>
+      <image:caption>MarkMind 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://markmind-nu.vercel.app/</image:loc>
+      <image:title>MarkMind 갤러리 스크린샷 #2</image:title>
+      <image:caption>URL만 넣으면 북마크를 정리해 주는 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://markmind-nu.vercel.app/</image:loc>
+      <image:title>MarkMind 갤러리 스크린샷 #3</image:title>
+      <image:caption>URL만 넣으면 북마크를 정리해 주는 도구</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798519397178</loc>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://keywave-ashy.vercel.app/</image:loc>
+      <image:title>KEYWAVE 대표 스크린샷</image:title>
+      <image:caption>네이버 실제 데이터로 확인하는 키워드 분석 도구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://keywave-ashy.vercel.app/</image:loc>
+      <image:title>KEYWAVE 갤러리 스크린샷 #2</image:title>
+      <image:caption>네이버 실제 데이터로 확인하는 키워드 분석 도구</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798519238776</loc>
+    <image:image>
+      <image:loc>https://freedomai-app.vercel.app/og-image.png</image:loc>
+      <image:title>Freedom AI 대표 스크린샷</image:title>
+      <image:caption>설치·가입 없이 함께 그리는 무료 협업 화이트보드</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://freedomai-app.vercel.app/logo.png</image:loc>
+      <image:title>Freedom AI 로고 아이콘</image:title>
+      <image:caption>Freedom AI 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://freedomai-app.vercel.app/logo-mark.png</image:loc>
+      <image:title>Freedom AI 갤러리 스크린샷 #2</image:title>
+      <image:caption>설치·가입 없이 함께 그리는 무료 협업 화이트보드</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://freedomai-app.vercel.app/</image:loc>
+      <image:title>Freedom AI 갤러리 스크린샷 #3</image:title>
+      <image:caption>설치·가입 없이 함께 그리는 무료 협업 화이트보드</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://freedomai-app.vercel.app/</image:loc>
+      <image:title>Freedom AI 갤러리 스크린샷 #4</image:title>
+      <image:caption>설치·가입 없이 함께 그리는 무료 협업 화이트보드</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1794447209771</loc>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/27abee040_1000013899.jpg/v1/fill/w_1200,h_630/27abee040_1000013899.jpg</image:loc>
+      <image:title>SchoolEcho 대표 스크린샷</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/87f66421f_2026-09-11190505.png</image:loc>
+      <image:title>SchoolEcho 로고 아이콘</image:title>
+      <image:caption>SchoolEcho 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://schoolecho.base44.app</image:loc>
+      <image:title>SchoolEcho 갤러리 스크린샷 #2</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://schoolecho.base44.app</image:loc>
+      <image:title>SchoolEcho 갤러리 스크린샷 #3</image:title>
+      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795006990/fnpqzqjx7yu7ldpdryo1.png</image:loc>
+      <image:title>SchoolEcho 테스터 피드백 캡처 #3</image:title>
+      <image:caption>수정완료 되었습니다.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794453413/ocdkrtohwynxnsvpitth.png</image:loc>
+      <image:title>SchoolEcho 테스터 피드백 캡처 #5</image:title>
+      <image:caption>짱이에요!</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1795640249987</loc>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/eJD-yTjpAdx_dGD6zNAU9Nq9JKb5gOC8ny0HTcfpywG7mSUgFr6p-ABzMhTCUJ83oNQJFuh0lMYAAAJjeHCM_w=s0-br30</image:loc>
+      <image:title>세이챗 (SayChat) 대표 스크린샷</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795640291/apgkhlba9ab1knh8dw0j.png</image:loc>
+      <image:title>세이챗 (SayChat) 로고 아이콘</image:title>
+      <image:caption>세이챗 (SayChat) 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/5Z0vY-jarFW5J_U5sm9msmo8wDqmTeGC8phhP7i-kXvBpKi4w_n1JGILfgFOGqUO4Zxe1-io4xGJvwpEZNgm=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #2</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/jboUslyxaOcooPu5ujRFm7etdtreAc4JlPOA9EDHPfT-750qKFXxvywn4NO_bR0beO3bQXGnPMkNTOnZsvvqGA=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #3</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/FbkN3B-ZY7BFNBBIM8WK8Qw8lQXwjubb2NOKXysgWIoxdyTsJ7lBa9sOw1uhTd9OkVrw0h2T4eL7QgHDg_hTkX8=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #4</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://play-lh.googleusercontent.com/Y5VbCX0fa1IAjKWW4AXzsRuVjk_sHVFKN7NTLKc3Fikgel2DAKyZEZOl9XGuEGecfzKb-QwzJSn6KPZeKldHBw=w526-h296-rw</image:loc>
+      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #5</image:title>
+      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798478762595</loc>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1798478737/fyxiewx1lmjgbdy9kx1a.png</image:loc>
+      <image:title>offr 대표 스크린샷</image:title>
+      <image:caption>면접 질문을 실시간으로 감지하고 이력서에 맞춰 답변을 제안하는 AI 면접 도우미</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1797227148437</loc>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_1.png</image:loc>
+      <image:title>차트 감 잡기 대표 스크린샷</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797227011/a1wsvquuj2wbscwbsbnu.png</image:loc>
+      <image:title>차트 감 잡기 로고 아이콘</image:title>
+      <image:caption>차트 감 잡기 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_7.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #2</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_5.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #3</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_8.png</image:loc>
+      <image:title>차트 감 잡기 갤러리 스크린샷 #4</image:title>
+      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798424317922</loc>
+    <image:image>
+      <image:loc>https://pickle.com/s/yOLaQpqtjTFK3eGJgg9T9Q/og</image:loc>
+      <image:title>내 마음대로 무한 보드 대표 스크린샷</image:title>
+      <image:caption>가입·공유 없이 피클 안에서 혼자 막 쓰고 지우는 무료 무한 화이트보드 미니앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://d3h202kifjtcwm.cloudfront.net/mini-app-store/art/97722de215ed9587d83d0d767e356ffb18ccd5da783e1aa6cadf63bbed9a330d.jpg</image:loc>
+      <image:title>내 마음대로 무한 보드 로고 아이콘</image:title>
+      <image:caption>내 마음대로 무한 보드 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://pickle.com/s/yOLaQpqtjTFK3eGJgg9T9Q</image:loc>
+      <image:title>내 마음대로 무한 보드 갤러리 스크린샷 #3</image:title>
+      <image:caption>가입·공유 없이 피클 안에서 혼자 막 쓰고 지우는 무료 무한 화이트보드 미니앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://pickle.com/s/yOLaQpqtjTFK3eGJgg9T9Q</image:loc>
+      <image:title>내 마음대로 무한 보드 갤러리 스크린샷 #4</image:title>
+      <image:caption>가입·공유 없이 피클 안에서 혼자 막 쓰고 지우는 무료 무한 화이트보드 미니앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1798424124/cyvxkmphfux6hspeszn0.png</image:loc>
+      <image:title>내 마음대로 무한 보드 갤러리 스크린샷 #5</image:title>
+      <image:caption>가입·공유 없이 피클 안에서 혼자 막 쓰고 지우는 무료 무한 화이트보드 미니앱</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798396702039</loc>
+    <image:image>
+      <image:loc>https://www.bestell.info/fotomosaik/assets/feature-ko-fotomosaik-20261225.jpg</image:loc>
+      <image:title>Fotomosaik – Photo Wall Pro 대표 스크린샷</image:title>
+      <image:caption>사진으로 포토 모자이크와 인쇄용 포스터를 만드는 Android 앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.bestell.info/fotomosaik/assets/app-icon.jpg?v=20261126-approved-icon</image:loc>
+      <image:title>Fotomosaik – Photo Wall Pro 로고 아이콘</image:title>
+      <image:caption>Fotomosaik – Photo Wall Pro 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://www.bestell.info/ko-kr/</image:loc>
+      <image:title>Fotomosaik – Photo Wall Pro 갤러리 스크린샷 #2</image:title>
+      <image:caption>사진으로 포토 모자이크와 인쇄용 포스터를 만드는 Android 앱</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://www.bestell.info/ko-kr/</image:loc>
+      <image:title>Fotomosaik – Photo Wall Pro 갤러리 스크린샷 #3</image:title>
+      <image:caption>사진으로 포토 모자이크와 인쇄용 포스터를 만드는 Android 앱</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/?product=app-1798374954988</loc>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1798374782/woxu6qtel3vrgrytq0vh.jpg</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 대표 스크린샷</image:title>
+      <image:caption>조건 선택으로 제품 후보 비교·옵션 호환성·예상 견적·도입 상담까지 안내하는 B2B 제품 추천 솔루션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1798374856/gdylehlurdbxzoelo1uy.png</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 로고 아이콘</image:title>
+      <image:caption>똑디 스마트 제품 컨설턴트 로고</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ddokd.com/assets/solutions/selector-car-results.webp?v=20261210-three-models</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 갤러리 스크린샷 #2</image:title>
+      <image:caption>조건 선택으로 제품 후보 비교·옵션 호환성·예상 견적·도입 상담까지 안내하는 B2B 제품 추천 솔루션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://ddokd.com/solution-selector</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 갤러리 스크린샷 #3</image:title>
+      <image:caption>조건 선택으로 제품 후보 비교·옵션 호환성·예상 견적·도입 상담까지 안내하는 B2B 제품 추천 솔루션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://ddokd.com/solution-selector</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 갤러리 스크린샷 #4</image:title>
+      <image:caption>조건 선택으로 제품 후보 비교·옵션 호환성·예상 견적·도입 상담까지 안내하는 B2B 제품 추천 솔루션</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1798374793/t7rrku04nhl4lfvvjse6.jpg</image:loc>
+      <image:title>똑디 스마트 제품 컨설턴트 갤러리 스크린샷 #5</image:title>
+      <image:caption>조건 선택으로 제품 후보 비교·옵션 호환성·예상 견적·도입 상담까지 안내하는 B2B 제품 추천 솔루션</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/?product=app-1798364222212</loc>
     <image:image>
       <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://pagerivet.app/</image:loc>
@@ -203,98 +512,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1794438607026</loc>
-    <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>demonst 대표 스크린샷</image:title>
-      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://demonst.vercel.app/favicon.ico</image:loc>
-      <image:title>demonst 로고 아이콘</image:title>
-      <image:caption>demonst 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://demonst.vercel.app</image:loc>
-      <image:title>demonst 갤러리 스크린샷 #2</image:title>
-      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://demonst.vercel.app</image:loc>
-      <image:title>demonst 갤러리 스크린샷 #3</image:title>
-      <image:caption>인디 메이커 앱 테스트 &amp; 런치패드</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1796166153620</loc>
-    <image:image>
-      <image:loc>https://roketbox.vercel.app/og-image.png</image:loc>
-      <image:title>roket box 대표 스크린샷</image:title>
-      <image:caption>3D 로켓 제작·우주 비행 시뮬레이터</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://roketbox.vercel.app/favicon-32.png?v=2</image:loc>
-      <image:title>roket box 로고 아이콘</image:title>
-      <image:caption>roket box 로고</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1795503632914</loc>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://hawonmin.base44.app</image:loc>
-      <image:title>NEON SPIRE 대표 스크린샷</image:title>
-      <image:caption>2D Canvas Platformer</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503688/ng1smkcifadsrcncr6ng.png</image:loc>
-      <image:title>NEON SPIRE 로고 아이콘</image:title>
-      <image:caption>NEON SPIRE 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503574/owg5uythrdi1c9didk4e.jpg</image:loc>
-      <image:title>NEON SPIRE 갤러리 스크린샷 #2</image:title>
-      <image:caption>2D Canvas Platformer</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795503601/ppng7rhja5nz8yrxkojq.png</image:loc>
-      <image:title>NEON SPIRE 갤러리 스크린샷 #3</image:title>
-      <image:caption>2D Canvas Platformer</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1795640249987</loc>
-    <image:image>
-      <image:loc>https://play-lh.googleusercontent.com/eJD-yTjpAdx_dGD6zNAU9Nq9JKb5gOC8ny0HTcfpywG7mSUgFr6p-ABzMhTCUJ83oNQJFuh0lMYAAAJjeHCM_w=s0-br30</image:loc>
-      <image:title>세이챗 (SayChat) 대표 스크린샷</image:title>
-      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795640291/apgkhlba9ab1knh8dw0j.png</image:loc>
-      <image:title>세이챗 (SayChat) 로고 아이콘</image:title>
-      <image:caption>세이챗 (SayChat) 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://play-lh.googleusercontent.com/5Z0vY-jarFW5J_U5sm9msmo8wDqmTeGC8phhP7i-kXvBpKi4w_n1JGILfgFOGqUO4Zxe1-io4xGJvwpEZNgm=w526-h296-rw</image:loc>
-      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #2</image:title>
-      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://play-lh.googleusercontent.com/jboUslyxaOcooPu5ujRFm7etdtreAc4JlPOA9EDHPfT-750qKFXxvywn4NO_bR0beO3bQXGnPMkNTOnZsvvqGA=w526-h296-rw</image:loc>
-      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #3</image:title>
-      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://play-lh.googleusercontent.com/FbkN3B-ZY7BFNBBIM8WK8Qw8lQXwjubb2NOKXysgWIoxdyTsJ7lBa9sOw1uhTd9OkVrw0h2T4eL7QgHDg_hTkX8=w526-h296-rw</image:loc>
-      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #4</image:title>
-      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://play-lh.googleusercontent.com/Y5VbCX0fa1IAjKWW4AXzsRuVjk_sHVFKN7NTLKc3Fikgel2DAKyZEZOl9XGuEGecfzKb-QwzJSn6KPZeKldHBw=w526-h296-rw</image:loc>
-      <image:title>세이챗 (SayChat) 갤러리 스크린샷 #5</image:title>
-      <image:caption>30~70대 연령대별·동네친구, 수락한 사람과만 대화하는 100% 수락제 채팅앱</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/?product=app-1798201746683</loc>
     <image:image>
       <image:loc>https://saju.xipicks.com/og.jpg</image:loc>
@@ -361,34 +578,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/?product=app-1797227148437</loc>
-    <image:image>
-      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_1.png</image:loc>
-      <image:title>차트 감 잡기 대표 스크린샷</image:title>
-      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1797227011/a1wsvquuj2wbscwbsbnu.png</image:loc>
-      <image:title>차트 감 잡기 로고 아이콘</image:title>
-      <image:caption>차트 감 잡기 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_7.png</image:loc>
-      <image:title>차트 감 잡기 갤러리 스크린샷 #2</image:title>
-      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_5.png</image:loc>
-      <image:title>차트 감 잡기 갤러리 스크린샷 #3</image:title>
-      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://raw.githubusercontent.com/sah3579-netizen/appsintoss-promo/main/%EC%86%8C%EC%9E%AC/%EC%9D%B4%EB%AF%B8%EC%A7%80/%E2%91%A4_%EC%B0%A8%ED%8A%B8/pupuri-chart_8.png</image:loc>
-      <image:title>차트 감 잡기 갤러리 스크린샷 #4</image:title>
-      <image:caption>지난 차트로 다음 봉을 맞혀 보는 차트 감 연습 앱 (토스 미니앱·무료)</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/?product=app-1798123970901</loc>
     <image:image>
       <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/https://simrisangdamsil-app.onrender.com</image:loc>
@@ -404,39 +593,6 @@
       <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/https://simrisangdamsil-app.onrender.com</image:loc>
       <image:title>파랑새 상담실 갤러리 스크린샷 #2</image:title>
       <image:caption>하루 한 번, 하고 싶은 이야기부터 천천히 들어줘요</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/?product=app-1794447209771</loc>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/27abee040_1000013899.jpg/v1/fill/w_1200,h_630/27abee040_1000013899.jpg</image:loc>
-      <image:title>SchoolEcho 대표 스크린샷</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://media.base44.com/images/public/6aa3c992c70511d2f2a7de18/87f66421f_2026-09-11190505.png</image:loc>
-      <image:title>SchoolEcho 로고 아이콘</image:title>
-      <image:caption>SchoolEcho 로고</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/1280/crop/800/noanimate/http://schoolecho.base44.app</image:loc>
-      <image:title>SchoolEcho 갤러리 스크린샷 #2</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://image.thum.io/get/width/480/crop/854/noanimate/http://schoolecho.base44.app</image:loc>
-      <image:title>SchoolEcho 갤러리 스크린샷 #3</image:title>
-      <image:caption>중학생 개발자 Hyun이 만든 전국 초·중·고교생을 위한 필수 학교 생활 도우미.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1795006990/fnpqzqjx7yu7ldpdryo1.png</image:loc>
-      <image:title>SchoolEcho 테스터 피드백 캡처 #3</image:title>
-      <image:caption>수정완료 되었습니다.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://res.cloudinary.com/xi7gmxxu/image/upload/v1794453413/ocdkrtohwynxnsvpitth.png</image:loc>
-      <image:title>SchoolEcho 테스터 피드백 캡처 #5</image:title>
-      <image:caption>짱이에요!</image:caption>
     </image:image>
   </url>
   <url>
@@ -1533,38 +1689,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/c22c963f-ad94-4bb7-9c97-e4ed757bfdce</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJqS9uSVwaxvHd2KfzvFV5Th5WI_R55kQJsJzlGjGY0NCD4Ig=s96-c</image:loc>
-      <image:title>H.S KIM 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/e8671322-25a8-4276-87d1-cdf8e350eed3</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKj2_BK3-s78sxFBPGfll1NwJFzqgpJblD6msIM8DX4UDqlNg=s96-c</image:loc>
-      <image:title>윤여훈 빌더 프로필</image:title>
-      <image:caption>하루글방 운영팀</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
-      <image:title>장현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
-    <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>Hawon Min 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJemdKovTQZ8nsEar4pKlyo-ysSlFeSfrjSFbjLM8ezbgUqEdk=s96-c</image:loc>
@@ -1581,11 +1705,107 @@
     </image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/builders/ba47d299-f3d6-4206-9204-756e9a3655b4</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocIQSZchW3IlJ6XH-xWKs2wHy6mTRMywxYayvd5pT1GiRDx_2aVJ=s96-c</image:loc>
+      <image:title>guha kim 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
+      <image:title>장현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/c9cfe311-84b4-45fd-ae02-acce6d28ff0a</loc>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Hawon Min 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c</image:loc>
+      <image:title>정우진 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/c34d560c-806f-4ddf-aa0b-bf29e390c84d</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKsdRz25K0Nl9MEn4PJJcNEY8NyCtIPcNnC90kfk0SNofWaw1c=s96-c</image:loc>
+      <image:title>Martin 빌더 프로필</image:title>
+      <image:caption>Maker</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
+      <image:title>장현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/builders/b1bc604e-3e5d-4b1c-9acd-4ef98584390d</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKPkWW_Wq4PyFpN_A5LN0NhDfALuOUTv7jrv3pva9DiEAZYdrc=s96-c</image:loc>
       <image:title>종신계약 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKYm6PZQaM6a4HgkCT5mwkbiF7Tfa5FybUVXpbDIiNimIlecw=s96-c</image:loc>
+      <image:title>신상협 빌더 프로필</image:title>
+      <image:caption>1인 개발자</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/user-1798396597902-slyz</loc>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>Most Wanted Solutions 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/7c05d114-4c72-43e9-b130-9e046f4cdec2</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocI80jIy5YlLOBRN0VFSwRrLpR-x3-7WCQ9Zi3k_Sk_mS9hBxgE=s96-c</image:loc>
+      <image:title>해머터틀랩 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/user-1798251259201-24h8</loc>
+    <image:image>
+      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
+      <image:title>DDOK&apos;D 빌더 프로필</image:title>
+      <image:caption>인디 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/c22c963f-ad94-4bb7-9c97-e4ed757bfdce</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJqS9uSVwaxvHd2KfzvFV5Th5WI_R55kQJsJzlGjGY0NCD4Ig=s96-c</image:loc>
+      <image:title>H.S KIM 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://demonst.vercel.app/builders/e8671322-25a8-4276-87d1-cdf8e350eed3</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKj2_BK3-s78sxFBPGfll1NwJFzqgpJblD6msIM8DX4UDqlNg=s96-c</image:loc>
+      <image:title>윤여훈 빌더 프로필</image:title>
+      <image:caption>하루글방 운영팀</image:caption>
     </image:image>
   </url>
   <url>
@@ -1613,35 +1833,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://demonst.vercel.app/builders/user-1798251259201-24h8</loc>
-    <image:image>
-      <image:loc>https://demonst.vercel.app/demon-mascot.png</image:loc>
-      <image:title>DDOK&apos;D 빌더 프로필</image:title>
-      <image:caption>인디 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/ca163f04-7723-4422-b3f7-222751d193aa</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXyAJuU4sW5uYiML1xz3bFFYJe04lVbdHyfFl088jCllbJ8w=s96-c</image:loc>
-      <image:title>정우진 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
     <loc>https://demonst.vercel.app/builders/9410898a-4ddb-445e-862b-851877d8b19c</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKXmYBbdY-SuEQ2rENnE7lG-RvB6eMvjrHqzTLbnaOy5SMNVct9=s96-c</image:loc>
       <image:title>일레븐테크놀로지 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/60936d9b-d83c-4147-aa30-0c619778e4e3</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKYm6PZQaM6a4HgkCT5mwkbiF7Tfa5FybUVXpbDIiNimIlecw=s96-c</image:loc>
-      <image:title>신상협 빌더 프로필</image:title>
-      <image:caption>1인 개발자</image:caption>
     </image:image>
   </url>
   <url>
@@ -1657,14 +1853,6 @@
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocJ0fJadT8rN-CBT2M0kJxssZKXJRY8EvjrkI7HRS0_W6HCWYp-V=s96-c</image:loc>
       <image:title>1학년 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/0ad5aa4c-c1e4-4a27-b750-051369fa04ab</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKIY-OfEnQ35IPnWavrvY7cg2tiOZ7uaurnvM-14uCHAvvXQQ=s96-c</image:loc>
-      <image:title>장현 빌더 프로필</image:title>
       <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>

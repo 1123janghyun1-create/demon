@@ -336,6 +336,19 @@ export default async function handler(req, res) {
         })
         .join('');
 
+      const pComments = communityComments.filter(
+        (c) => c.post_id === `product:${targetProduct.id}`
+      );
+      const pCommentsHtml = pComments
+        .map(
+          (c) => `
+            <article>
+              <h4>${esc(c.author || '인디 테스터')}</h4>
+              <p>${esc(c.content)}</p>
+            </article>`
+        )
+        .join('');
+
       mainHtml = `
         <article itemscope itemtype="https://schema.org/SoftwareApplication">
           <header>
@@ -361,6 +374,11 @@ export default async function handler(req, res) {
             <h2>테스터 피드백 및 리뷰 (${pFeedbacks.length}건)</h2>
             ${fbHtml || '<p>아직 등록된 피드백이 없습니다. 첫 번째 테스터가 되어주세요!</p>'}
           </section>
+          ${
+            pComments.length > 0
+              ? `<section><h2>프로젝트 댓글 (${pComments.length}건)</h2>${pCommentsHtml}</section>`
+              : ''
+          }
         </article>
       `;
     } else {
@@ -774,6 +792,8 @@ export default async function handler(req, res) {
   <meta name="description" content="${esc(pageDesc)}" />
   <meta name="robots" content="${esc(robotsDirective)}" />
   <meta name="googlebot" content="${esc(robotsDirective)}" />
+  <meta name="googlebot-image" content="${statusCode === 404 ? 'noindex' : 'index, follow'}" />
+  <meta name="bingbot" content="${esc(robotsDirective)}" />
   <meta name="google-site-verification" content="iZ6VZNowD0Vd0tA5xgO_Djd5W5j0domZLYzSkZ4ZN84" />
   <link rel="canonical" href="${esc(canonicalUrl)}" />
   <link rel="alternate" hreflang="ko" href="${esc(canonicalUrl)}" />
@@ -874,6 +894,7 @@ export default async function handler(req, res) {
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Robots-Tag', robotsDirective);
+  res.setHeader('Vary', 'User-Agent');
   res.setHeader('Cache-Control', statusCode === 404 ? 'no-store' : 'public, s-maxage=60, stale-while-revalidate=300');
   return res.status(statusCode).send(html);
 }
