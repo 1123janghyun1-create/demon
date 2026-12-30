@@ -2208,7 +2208,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return next;
     });
 
-    // 2. Permanent Supabase DB insert!
+    // 2. Permanent Supabase DB insert -> then trigger Search Engine & Googlebot Auto-Crawl Ping!
     insertProductToDB(created)
       .then((success) => {
         if (success) {
@@ -2217,10 +2217,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           console.log('ℹ️ 로컬스토리지에 저장됨 (Supabase 테이블 생성 후 자동 동기화 가능)');
         }
       })
-      .catch((err: any) => console.warn('Supabase insertProduct error:', err));
-
-    // 3. Search Engine & Googlebot Auto-Crawl Ping
-    pingSearchEngines(created.id).catch(() => {});
+      .catch((err: any) => console.warn('Supabase insertProduct error:', err))
+      .finally(() => {
+        // 3. Fire crawl notifications ONLY after DB insert settles so sitemap/feed/SSR immediately include it
+        pingSearchEngines(created.id).catch(() => {});
+      });
 
     // 4. Live platform activity
     addNotification({
