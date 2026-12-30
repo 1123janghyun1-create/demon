@@ -29,6 +29,8 @@ import {
   insertCommunityPostToDB,
   deleteCommunityPostFromDB,
   updateCommunityPostLikesInDB,
+  updateCommunityPostCommentsCountInDB,
+  PRODUCT_COMMENT_PREFIX,
   fetchDirectMessagesFromDB,
   sendDirectMessageToDB,
   markDirectMessagesAsReadInDB,
@@ -925,6 +927,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (!error && Array.isArray(data) && data.length > 0) {
             const remoteMap: Record<string, CommunityComment[]> = {};
             data.forEach((row: any) => {
+              if (!row?.post_id || String(row.post_id).startsWith(PRODUCT_COMMENT_PREFIX)) return;
               const c: CommunityComment = {
                 id: row.id,
                 postId: row.post_id,
@@ -1961,7 +1964,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return next;
       });
 
-      // Best-effort sync to Supabase community_comments table if created
+      // Persist to Supabase community_comments table & update post comment count
       if (supabase) {
         supabase
           .from('community_comments')
@@ -1978,7 +1981,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               content: newComment.content,
             },
           ])
-          .then(() => {}, () => {});
+          .then(({ error }) => {
+            if (error) {
+              console.warn('community_comments insert error:', error.message);
+              showToast('⚠️ 댓글 서버 저장 중 오류가 발생했습니다. 다시 시도해주세요.');
+            } else {
+              updateCommunityPostCommentsCountInDB(postId, 1).catch(() => {});
+            }
+          });
       }
 
       // Notify post author if not self
@@ -2005,7 +2015,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       showToast(parentId ? '↩️ 답글이 등록되었습니다!' : '💬 댓글이 성공적으로 등록되었습니다!');
     },
-    [user, showToast]
+    [user, communityPosts, addNotification, showToast]
   );
 
   const deleteCommunityComment = useCallback(
@@ -2036,7 +2046,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
 
       if (supabase) {
-        supabase.from('community_comments').delete().or(`id.eq.${commentId},parent_id.eq.${commentId}`).then(() => {}, () => {});
+        supabase
+          .from('community_comments')
+          .delete()
+          .or(`id.eq.${commentId},parent_id.eq.${commentId}`)
+          .then(({ error }) => {
+            if (error) {
+              console.warn('community_comments delete error:', error.message);
+            } else {
+              updateCommunityPostCommentsCountInDB(postId, -removedCount).catch(() => {});
+            }
+          });
       }
 
       showToast('댓글을 삭제했습니다.');
@@ -2104,7 +2124,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               is_maker: newReply.isMaker,
             },
           ])
-          .then(() => {}, () => {});
+          .then(({ error }) => {
+            if (error) {
+              console.warn('feedback_replies insert error:', error.message);
+              showToast('⚠️ 답글 서버 저장 중 오류가 발생했습니다. 다시 시도해주세요.');
+            }
+          });
       }
 
       // Notify original feedback author if not self
@@ -2134,7 +2159,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       showToast('↩️ 피드백에 답글이 등록되었습니다!');
     },
-    [user, products, showToast]
+    [user, products, feedbacks, addNotification, showToast]
   );
 
   const deleteFeedbackReply = useCallback(

@@ -34,7 +34,13 @@ import { ProductLogo } from './ProductLogo';
 import { Product, ProductComment } from '../types';
 import { ImageUploader } from './ImageUploader';
 import { MarkdownRenderer } from './MarkdownRenderer';
-import { fetchProductUpvotersFromDB, ProductUpvoterEntry } from '../lib/database';
+import {
+  fetchProductUpvotersFromDB,
+  ProductUpvoterEntry,
+  fetchProductCommentsFromDB,
+  insertProductCommentToDB,
+  deleteProductCommentFromDB,
+} from '../lib/database';
 import { resolveBuilder } from '../lib/builderUtils';
 
 interface ProductDetailModalProps {
@@ -119,7 +125,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   const [feedbackScreenshot, setFeedbackScreenshot] = useState('');
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
 
-  // Product Comments states (persisted in localStorage)
+  // Product Comments states (Synced with Supabase DB + localStorage cache)
   const [comments, setComments] = useState<ProductComment[]>(() => {
     try {
       const saved = localStorage.getItem(`demon_comments_${product.id}`);
@@ -136,11 +142,41 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
     } catch {}
   };
 
+  // Load real persisted comments from Supabase whenever product changes
+  useEffect(() => {
+    let cancelled = false;
+
+    // Reset to cached comments for the newly selected product immediately
+    let localCache: ProductComment[] = [];
+    try {
+      const saved = localStorage.getItem(`demon_comments_${product.id}`);
+      if (saved) localCache = JSON.parse(saved);
+    } catch {}
+    setComments(localCache);
+
+    fetchProductCommentsFromDB(product.id)
+      .then((remoteComments) => {
+        if (cancelled || !remoteComments) return;
+        const remoteIds = new Set(remoteComments.map((c) => c.id));
+        const localOnly = localCache.filter((c) => !remoteIds.has(c.id));
+        const merged = [...remoteComments, ...localOnly];
+        setComments(merged);
+        try {
+          localStorage.setItem(`demon_comments_${product.id}`, JSON.stringify(merged));
+        } catch {}
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [product.id]);
+
   const handlePostComment = () => {
     const text = commentInput.trim();
     if (!text) return;
 
-    requireAuth(() => {
+    requireAuth(async () => {
       const newComment: ProductComment = {
         id: 'pc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         productId: product.id,
@@ -153,9 +189,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         likes: 0,
         userLiked: false,
       };
-      saveComments([newComment, ...comments]);
+      const updated = [newComment, ...comments];
+      saveComments(updated);
       setCommentInput('');
-      showToast('💬 댓글이 성공적으로 등록되었습니다!');
+
+      const saved = await insertProductCommentToDB(newComment);
+      if (saved) {
+        showToast('💬 댓글이 성공적으로 등록 및 저장되었습니다!');
+      } else {
+        showToast('⚠️ 댓글 서버 저장에 실패했습니다. 잠시 후 다시 시도해주세요.');
+      }
     }, '댓글을 작성하려면 로그인이 필요합니다.');
   };
 
@@ -180,6 +223,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
     if (window.confirm('댓글을 삭제하시겠습니까?')) {
       const updated = comments.filter((c) => c.id !== commentId);
       saveComments(updated);
+      deleteProductCommentFromDB(commentId).catch(() => {});
       showToast('댓글이 삭제되었습니다.');
     }
   };

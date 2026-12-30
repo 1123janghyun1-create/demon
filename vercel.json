@@ -21,11 +21,20 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/(sync|crawl|ping)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/api/(seo-render|sitemap|image-sitemap|feed)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
         }
       ]
     },
@@ -108,7 +117,7 @@
       "destination": "/api/seo-render"
     },
     {
-      "source": "/((?!api/|assets/|spa\\.html|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|json|xml|txt|woff2?|ttf|map)$).*)",
+      "source": "/((?!api/|assets/|spa\\.html|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|css|js|json|xml|txt|woff2?|ttf|map|mp4|webm|pdf)$).*)",
       "has": [
         {
           "type": "header",

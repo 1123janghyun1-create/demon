@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import { Product, Feedback, Builder, CommunityPost, DirectMessage, AppNotification } from '../types';
+import { Product, ProductComment, Feedback, Builder, CommunityPost, DirectMessage, AppNotification } from '../types';
 import { loadBuilderExtendedSocials, saveBuilderExtendedSocials } from './builderUtils';
 
 // ==========================================
@@ -1766,4 +1766,111 @@ export async function recordAndFetchSiteVisits(): Promise<SiteVisitStats> {
 
   // 3. Offline / unreachable DB fallback
   return incrementLocalFallbackVisits(todayDate);
+}
+
+// ==========================================
+// 10. Product Comments (프로젝트 댓글 - Supabase community_comments 공용 저장)
+// ==========================================
+export const PRODUCT_COMMENT_PREFIX = 'product:';
+
+export async function fetchProductCommentsFromDB(productId: string): Promise<ProductComment[] | null> {
+  if (!supabase || !productId) return null;
+  try {
+    const { data, error } = await supabase
+      .from('community_comments')
+      .select('*')
+      .eq('post_id', `${PRODUCT_COMMENT_PREFIX}${productId}`)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.warn('fetchProductCommentsFromDB warning:', error.message);
+      return null;
+    }
+    if (!Array.isArray(data)) return null;
+
+    return data.map((row: any) => ({
+      id: row.id,
+      productId,
+      author: row.author || '인디 테스터',
+      authorId: row.author_id || '',
+      authorEmail: row.author_email || '',
+      avatar: row.avatar || '/demon-mascot.png',
+      content: row.content || '',
+      createdAt: row.created_at ? new Date(row.created_at).toLocaleDateString('ko-KR') : '방금 전',
+      likes: 0,
+      userLiked: false,
+    }));
+  } catch (err) {
+    console.warn('fetchProductCommentsFromDB error:', err);
+    return null;
+  }
+}
+
+export async function insertProductCommentToDB(comment: ProductComment): Promise<boolean> {
+  if (!supabase || !comment?.id || !comment?.productId) return false;
+  try {
+    const { error } = await supabase.from('community_comments').insert([
+      {
+        id: comment.id,
+        post_id: `${PRODUCT_COMMENT_PREFIX}${comment.productId}`,
+        parent_id: null,
+        reply_to_author: null,
+        author: comment.author || '인디 테스터',
+        author_id: comment.authorId || null,
+        author_email: comment.authorEmail || null,
+        avatar: comment.avatar || '/demon-mascot.png',
+        content: comment.content,
+      },
+    ]);
+    if (error) {
+      console.warn('insertProductCommentToDB error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('insertProductCommentToDB error:', err);
+    return false;
+  }
+}
+
+export async function deleteProductCommentFromDB(commentId: string): Promise<boolean> {
+  if (!supabase || !commentId) return false;
+  try {
+    const { error } = await supabase
+      .from('community_comments')
+      .delete()
+      .eq('id', commentId);
+    if (error) {
+      console.warn('deleteProductCommentFromDB error:', error.message);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('deleteProductCommentFromDB error:', err);
+    return false;
+  }
+}
+
+export async function updateCommunityPostCommentsCountInDB(
+  postId: string,
+  delta: number
+): Promise<boolean> {
+  if (!supabase || !postId) return false;
+  try {
+    const { data, error: fetchErr } = await supabase
+      .from('community_posts')
+      .select('comments')
+      .eq('id', postId)
+      .single();
+    if (fetchErr || !data) return false;
+
+    const nextCount = Math.max(0, (Number(data.comments) || 0) + delta);
+    const { error: updateErr } = await supabase
+      .from('community_posts')
+      .update({ comments: nextCount })
+      .eq('id', postId);
+    return !updateErr;
+  } catch {
+    return false;
+  }
 }
