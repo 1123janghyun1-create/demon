@@ -142,6 +142,29 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
                   </a>
                 );
               })}
+
+              {/* demonstSKY Planetarium Link */}
+              <a
+                href="/sky"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState(null, '', '/sky');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  if (onCloseMobile) onCloseMobile();
+                }}
+                className="mt-1 flex items-center gap-3 rounded-btn px-3 py-2.5 text-sm font-semibold text-sky-600 dark:text-sky-300 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 transition-all text-left"
+                title="demonstSKY 실시간 별자리 시뮬레이터 열기"
+              >
+                <img
+                  src="/demonst-sky-logo.png"
+                  alt="demonstSKY"
+                  className="w-[18px] h-[18px] rounded-full object-cover shrink-0 ring-1 ring-sky-400/40"
+                />
+                <span className="flex-1">demonstSKY</span>
+                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-200">
+                  NEW
+                </span>
+              </a>
             </nav>
           </div>
 

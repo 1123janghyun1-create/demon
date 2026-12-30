@@ -21,7 +21,7 @@
       ]
     },
     {
-      "source": "/api/(sync|crawl|ping)(.*)",
+      "source": "/api/(sync|crawl|ping|sky-ai)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

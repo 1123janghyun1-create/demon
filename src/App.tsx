@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useApp } from './AppContext';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
@@ -17,6 +17,30 @@ import { LoginModal } from './components/LoginModal';
 import { LegalModals, LegalModalType } from './components/LegalModals';
 import { Toast } from './components/Toast';
 import { SeoStructuredData } from './components/SeoStructuredData';
+import { DemonstSky } from './components/sky/DemonstSky';
+import { SkyGatewayModal } from './components/sky/SkyGatewayModal';
+
+function isSkyPath(): boolean {
+  if (typeof window === 'undefined') return false;
+  return /^\/sky\/?$/i.test(window.location.pathname || '');
+}
+
+function shouldShowInitialSkyGateway(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (isSkyPath()) return false;
+  const path = window.location.pathname || '/';
+  const params = new URLSearchParams(window.location.search);
+  // Do not interrupt deep links to specific products, builders, or community posts
+  if (params.get('product') || params.get('post') || params.get('builder') || /^\/(?:builders|profile)\//i.test(path)) {
+    return false;
+  }
+  try {
+    if (sessionStorage.getItem('demonst_sky_gateway_seen') === '1') {
+      return false;
+    }
+  } catch {}
+  return true;
+}
 
 export const AppContent: React.FC = () => {
   const {
@@ -37,6 +61,42 @@ export const AppContent: React.FC = () => {
   } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalModalType>(null);
+  const [isSkyRoute, setIsSkyRoute] = useState<boolean>(() => isSkyPath());
+  const [showSkyGateway, setShowSkyGateway] = useState<boolean>(() => shouldShowInitialSkyGateway());
+
+  useEffect(() => {
+    const onPopState = () => setIsSkyRoute(isSkyPath());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const dismissSkyGateway = useCallback(() => {
+    setShowSkyGateway(false);
+    try {
+      sessionStorage.setItem('demonst_sky_gateway_seen', '1');
+    } catch {}
+  }, []);
+
+  const handleGoToSky = useCallback(() => {
+    dismissSkyGateway();
+    window.history.pushState(null, '', '/sky');
+    setIsSkyRoute(true);
+  }, [dismissSkyGateway]);
+
+  const handleBackFromSky = useCallback(() => {
+    window.history.pushState(null, '', '/');
+    setIsSkyRoute(false);
+    setCurrentTab('test');
+  }, [setCurrentTab]);
+
+  if (isSkyRoute) {
+    return (
+      <>
+        <DemonstSky onBackHome={handleBackFromSky} />
+        <Toast />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-surface text-fg flex">
@@ -157,6 +217,14 @@ export const AppContent: React.FC = () => {
 
       {/* Googlebot & SEO Structured Data (JSON-LD) */}
       <SeoStructuredData />
+
+      {/* First-visit demonstSKY Gateway Overlay */}
+      {showSkyGateway && (
+        <SkyGatewayModal
+          onGoToSky={handleGoToSky}
+          onContinueDemonst={dismissSkyGateway}
+        />
+      )}
     </div>
   );
 };
