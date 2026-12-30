@@ -261,11 +261,18 @@ export default async function handler(req, res) {
           operatingSystem: 'Web, iOS, Android',
           ...(publishedTime ? { datePublished: publishedTime } : {}),
           ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+          logo: {
+            '@type': 'ImageObject',
+            contentUrl: pIcon,
+            url: pIcon,
+            name: `${targetProduct.title} 공식 로고`,
+            caption: `${targetProduct.title} 로고 아이콘`,
+          },
           image: uniqueImgs.map((imgUrl, idx) => ({
             '@type': 'ImageObject',
             contentUrl: imgUrl,
             url: imgUrl,
-            name: `${targetProduct.title} 이미지 #${idx + 1}`,
+            name: imgUrl === pIcon ? `${targetProduct.title} 로고` : `${targetProduct.title} 소개 이미지 #${idx + 1}`,
             caption: `${targetProduct.title} — ${targetProduct.tagline || 'demonst 사이드 프로젝트'}`,
           })),
           author: {
@@ -316,11 +323,17 @@ export default async function handler(req, res) {
 
       const galleryHtml = uniqueImgs
         .map(
-          (imgUrl, i) => `
+          (imgUrl, i) => {
+            const isLogo = imgUrl === pIcon;
+            const imgLabel = isLogo
+              ? `${targetProduct.title} 공식 로고`
+              : `${targetProduct.title} 소개 이미지 #${i + 1}`;
+            return `
           <figure>
-            <img src="${esc(imgUrl)}" alt="${esc(targetProduct.title)} 화면 스크린샷 및 미리보기 #${i + 1}" title="${esc(targetProduct.title)} - ${esc(targetProduct.tagline)}" loading="${i === 0 ? 'eager' : 'lazy'}"${i === 0 ? ' fetchpriority="high"' : ''} />
-            <figcaption>${esc(targetProduct.title)} 실제 서비스 이미지 #${i + 1}</figcaption>
-          </figure>`
+            <img src="${esc(imgUrl)}" alt="${esc(imgLabel)} - ${esc(targetProduct.tagline || targetProduct.category || '웹 서비스')}" title="${esc(imgLabel)}" loading="eager"${i === 0 ? ' fetchpriority="high"' : ''} />
+            <figcaption>${esc(imgLabel)}</figcaption>
+          </figure>`;
+          }
         )
         .join('');
 
@@ -625,17 +638,19 @@ export default async function handler(req, res) {
     `;
   }
 
-  // Default / Full Site Directory HTML (includes ALL live products, images, builders, community posts & topics)
+  // Default / Full Site Directory HTML (includes ALL live products, logos, intro images, builders, community posts & topics)
   const allProductsHtml = products
     .map((p) => {
       const pIcon = normalizeImageUrl(p.icon) || `${SITE_URL}/demon-mascot.png`;
       const pShot = normalizeImageUrl(p.screenshot);
       const pGallery = Array.isArray(p.gallery) ? p.gallery.map(normalizeImageUrl).filter(Boolean) : [];
-      const imgs = Array.from(new Set([pShot, ...pGallery, pIcon].filter(Boolean)));
+      // Always include logo (pIcon) FIRST, then intro screenshot & ALL gallery images (no slicing!)
+      const imgs = Array.from(new Set([pIcon, pShot, ...pGallery].filter(Boolean)));
       imgs.forEach((u, idx) => {
+        const isLogo = u === pIcon;
         allImageObjects.push({
           url: u,
-          name: `${p.title} 이미지 ${idx + 1}`,
+          name: isLogo ? `${p.title} 공식 로고` : `${p.title} 소개 이미지 ${idx}`,
           caption: p.tagline || p.title,
         });
       });
@@ -652,7 +667,15 @@ export default async function handler(req, res) {
               : esc(p.author || '인디 메이커')
           } · 업보트: ${p.upvotes || 0} · 피드백: ${pFeedbacks.length}건</p>
           <div>
-            ${imgs.slice(0, 4).map((imgUrl, i) => `<img src="${esc(imgUrl)}" alt="${esc(p.title)} 스크린샷 ${i + 1} - ${esc(p.tagline)}" loading="lazy" />`).join('')}
+            ${imgs
+              .map((imgUrl, i) => {
+                const isLogo = imgUrl === pIcon;
+                const altText = isLogo
+                  ? `${p.title} 로고 - ${p.tagline || p.category || '웹 서비스'}`
+                  : `${p.title} 소개 이미지 ${i} - ${p.tagline || p.category || '웹 서비스'}`;
+                return `<img src="${esc(imgUrl)}" alt="${esc(altText)}" title="${esc(altText)}" loading="eager"${isLogo ? ' itemprop="image"' : ''} />`;
+              })
+              .join('')}
           </div>
           <p>${esc((p.description || p.instructions || '').slice(0, 350))}</p>
         </article>`;
@@ -766,8 +789,8 @@ export default async function handler(req, res) {
         {
           '@context': 'https://schema.org',
           '@type': 'ImageGallery',
-          name: 'demonst 앱 스크린샷 및 인디 메이커 이미지 갤러리',
-          associatedMedia: dedupedImages.slice(0, 60).map((img) => ({
+          name: 'demonst 앱 로고 및 소개 이미지 갤러리',
+          associatedMedia: dedupedImages.slice(0, 500).map((img) => ({
             '@type': 'ImageObject',
             contentUrl: img.url,
             url: img.url,

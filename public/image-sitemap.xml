@@ -1697,6 +1697,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
+    <image:image>
+      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
+      <image:title>장현 빌더 프로필</image:title>
+      <image:caption>demonst 메이커</image:caption>
+    </image:image>
+  </url>
+  <url>
     <loc>https://demonst.vercel.app/builders/70df7dee-c1c6-42a0-b2a2-00b956781c38</loc>
     <image:image>
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKOur0PtUCdr_jboXuBvHOF2h72E-SNEnlDhjeoQLXMr0VWqQ=s96-c</image:loc>
@@ -1742,14 +1750,6 @@
       <image:loc>https://lh3.googleusercontent.com/a/ACg8ocKsdRz25K0Nl9MEn4PJJcNEY8NyCtIPcNnC90kfk0SNofWaw1c=s96-c</image:loc>
       <image:title>Martin 빌더 프로필</image:title>
       <image:caption>Maker</image:caption>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</loc>
-    <image:image>
-      <image:loc>https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c</image:loc>
-      <image:title>장현 빌더 프로필</image:title>
-      <image:caption>demonst 메이커</image:caption>
     </image:image>
   </url>
   <url>

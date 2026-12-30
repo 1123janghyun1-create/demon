@@ -126,6 +126,29 @@ export default async function handler(req, res) {
     results.yandex = { ok: false, error: err.message };
   }
 
+  // 4. Warm up priority SSR pages & dynamic sitemaps/feed for instant crawler discovery
+  const warmUrls = Array.from(
+    new Set([
+      ...priorityUrls,
+      `${SITE_URL}/sitemap.xml`,
+      `${SITE_URL}/image-sitemap.xml`,
+      `${SITE_URL}/feed.xml`,
+    ])
+  ).slice(0, 6);
+
+  try {
+    await Promise.allSettled(
+      warmUrls.map((u) =>
+        fetch(u, {
+          headers: { 'User-Agent': 'Googlebot/2.1 (+http://www.google.com/bot.html)' },
+        })
+      )
+    );
+    results.warmup = { ok: true, count: warmUrls.length };
+  } catch (err) {
+    results.warmup = { ok: false, error: err.message };
+  }
+
   return res.status(200).json({
     success: true,
     message: `Auto-crawl notifications processed for ${dedupedUrls.length} URLs.`,

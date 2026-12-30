@@ -128,12 +128,12 @@ export default async function handler(req, res) {
       images.push({ loc: u, title, caption });
     };
 
-    addImg(p.screenshot, `${p.title} 대표 스크린샷`, p.tagline || p.title);
-    addImg(p.icon, `${p.title} 앱 아이콘 로고`, `${p.title} 로고`);
+    addImg(p.icon, `${p.title} 로고`, `${p.title} 공식 앱 아이콘 로고`);
+    addImg(p.screenshot, `${p.title} 대표 소개 이미지`, p.tagline || p.title);
 
     if (Array.isArray(p.gallery)) {
       p.gallery.forEach((gUrl, i) => {
-        addImg(gUrl, `${p.title} 갤러리 화면 #${i + 1}`, p.tagline || p.title);
+        addImg(gUrl, `${p.title} 소개 이미지 #${i + 1}`, p.tagline || p.title);
       });
     }
 

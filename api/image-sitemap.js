@@ -63,12 +63,12 @@ export default async function handler(req, res) {
       imgEntries.push({ url: u, title, caption });
     };
 
-    addImg(p.screenshot, `${p.title} 대표 스크린샷`, p.tagline || p.title);
-    addImg(p.icon, `${p.title} 앱 아이콘 로고`, `${p.title} (${p.category || '웹앱'}) 공식 로고`);
+    addImg(p.icon, `${p.title} 로고`, `${p.title} (${p.category || '웹앱'}) 공식 로고 아이콘`);
+    addImg(p.screenshot, `${p.title} 대표 소개 이미지`, p.tagline || p.title);
 
     if (Array.isArray(p.gallery)) {
       p.gallery.forEach((gUrl, idx) => {
-        addImg(gUrl, `${p.title} 서비스 화면 갤러리 #${idx + 1}`, `${p.title} - ${p.tagline || '미리보기 스크린샷'}`);
+        addImg(gUrl, `${p.title} 소개 이미지 #${idx + 1}`, `${p.title} - ${p.tagline || '미리보기 소개 이미지'}`);
       });
     }
 

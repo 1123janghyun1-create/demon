@@ -7,7 +7,7 @@
     <link>https://demonst.vercel.app/</link>
     <description>사이드 프로젝트와 인디 메이커를 위한 무료 앱 테스트, 베타 피드백, 10초 런치패드 실시간 피드</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 30 Dec 2026 06:22:58 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:48:11 GMT</lastBuildDate>
     <atom:link href="https://demonst.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://demonst.vercel.app/demon-mascot.png</url>
@@ -1147,8 +1147,17 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <guid isPermaLink="true">https://demonst.vercel.app/builders/0f3ad274-e282-4a43-bc7e-9c123a3cc9be</guid>
       <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
       <category>인디메이커</category>
-      <pubDate>Wed, 30 Dec 2026 06:20:16 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 06:45:05 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocJemdKovTQZ8nsEar4pKlyo-ysSlFeSfrjSFbjLM8ezbgUqEdk=s96-c" medium="image" />
+    </item>
+    <item>
+      <title>[인디 메이커] 장현 (demonst 메이커)</title>
+      <link>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</link>
+      <guid isPermaLink="true">https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</guid>
+      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
+      <category>인디메이커</category>
+      <pubDate>Wed, 30 Dec 2026 06:35:41 GMT</pubDate>
+      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c" medium="image" />
     </item>
     <item>
       <title>[인디 메이커] euics (demonst 메이커)</title>
@@ -1203,15 +1212,6 @@ GitHub 저장소를 연결하면 Donevio가 코드 전체를 읽어요. 그리�
       <category>인디메이커</category>
       <pubDate>Mon, 28 Dec 2026 17:25:14 GMT</pubDate>
       <media:content url="https://lh3.googleusercontent.com/a/ACg8ocKsdRz25K0Nl9MEn4PJJcNEY8NyCtIPcNnC90kfk0SNofWaw1c=s96-c" medium="image" />
-    </item>
-    <item>
-      <title>[인디 메이커] 장현 (demonst 메이커)</title>
-      <link>https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</link>
-      <guid isPermaLink="true">https://demonst.vercel.app/builders/a7891563-3766-443f-a51d-59607febed63</guid>
-      <description>새로운 사이드 프로젝트를 코딩하는 메이커입니다.</description>
-      <category>인디메이커</category>
-      <pubDate>Mon, 28 Dec 2026 13:22:54 GMT</pubDate>
-      <media:content url="https://lh3.googleusercontent.com/a/ACg8ocLggCrPg9ZNm6406VyydoFZM4akABLU22lvRux6LDnVW-UoTq8=s96-c" medium="image" />
     </item>
     <item>
       <title>[인디 메이커] 종신계약 (demonst 메이커)</title>
